@@ -1,6 +1,7 @@
-from sqlalchemy import Column, Integer, String, Boolean, Enum,ForeignKey
-from database import Base
+from sqlalchemy import Column, Integer, String, Boolean, Enum, ForeignKey
 from sqlalchemy.orm import relationship
+from database import Base
+
 
 class User(Base):
     __tablename__ = "users"
@@ -14,27 +15,30 @@ class User(Base):
         nullable=False,
     )
     is_active = Column(Boolean, default=True, nullable=False)
-    
+
+    customer = relationship("Customer", back_populates="user", uselist=False)
+    staff = relationship("Staff", back_populates="user", uselist=False)
 
 
 class Customer(Base):
     __tablename__ = "customers"
 
     id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(Integer,ForeignKey("users.id"), unique=True, nullable=False)
+    user_id = Column(Integer, ForeignKey("users.id"), unique=True, nullable=False)
     full_name = Column(String(100), nullable=False)
     phone = Column(String(20), nullable=False)
     address = Column(String(255))
 
     user = relationship("User", back_populates="customer")
-    
 
-class staff(Base):
-    __tablename__="staff"
-    id=Column(Integer,primary_key=True,index=True)
-    user_id=Column(Integer,ForeignKey("user.id"),unique=True,nullable=False)
-    full_name=Column(String(20),nullable=False)
-    designation=Column(String(50))
-    
-    user=relationship("User",back_populates="staff")
-    
+
+class Staff(Base):
+    __tablename__ = "staff"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), unique=True, nullable=False)
+    full_name = Column(String(100), nullable=False)
+    phone = Column(String(20), nullable=False)
+    designation = Column(String(50))
+
+    user = relationship("User", back_populates="staff")
