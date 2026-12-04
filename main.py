@@ -1,16 +1,39 @@
-from fastapi import FastAPI
-from database import Base,engine
-import models
-from routers import auth,admin
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 
+from database import Base, engine
+import models  # noqa: F401
+from routers import auth, admin, customer
 
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Construction Company Management System")
 
+app.mount("/static", StaticFiles(directory="static"), name="static")
+templates = Jinja2Templates(directory="templates")
+
 app.include_router(auth.router)
 app.include_router(admin.router)
+app.include_router(customer.router)
 
-@app.get("/")
-def home():
-    return {"message": "Construction Company Management System is running"}
+
+@app.get("/", response_class=HTMLResponse)
+def home(request: Request):
+    return templates.TemplateResponse(request, "home.html")
+
+
+@app.get("/login", response_class=HTMLResponse)
+def login_page(request: Request):
+    return templates.TemplateResponse(request, "login.html")
+
+
+@app.get("/customer/dashboard", response_class=HTMLResponse)
+def customer_dashboard_page(request: Request):
+    return templates.TemplateResponse(request, "customer_dashboard.html")
+
+
+@app.get("/admin/dashboard-page", response_class=HTMLResponse)
+def admin_dashboard_page(request: Request):
+    return templates.TemplateResponse(request, "admin_dashboard.html")

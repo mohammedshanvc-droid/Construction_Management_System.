@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h2>Login</h2>
+    <form id="login-form">
+        <label>Username</label>
+        <input type="text" id="username" required>
+
+        <label>Password</label>
+        <input type="password" id="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+    <p id="message"></p>
+</section>
+
+<script src="/static/js/login.js"></script>
+{% endblock %}
