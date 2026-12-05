@@ -59,4 +59,16 @@ class Project(Base):
     status = Column(String(20), nullable=False, default="Planning")
 
     customer = relationship("Customer")
-    
+
+
+
+class ProjectStage(Base):
+    __tablename__ = "project_stages"
+
+    id = Column(Integer, primary_key=True, index=True)
+    project_id = Column(Integer, ForeignKey("projects.id"), nullable=False)
+    stage_no = Column(Integer, nullable=False)
+    name = Column(String(100), nullable=False)
+    status = Column(String(20), nullable=False, default="Pending")
+
+    project = relationship("Project", back_populates="stages")

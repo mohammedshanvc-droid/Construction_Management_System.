@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Project Detail{% endblock %}
+
+{% block role %}admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/dashboard.css">
+{% endblock %}
+
+{% block content %}
+<div class="dash-layout">
+    <aside class="dash-sidebar">
+        <div class="dash-brand">BuildRight<span>Admin Panel</span></div>
+        <nav class="dash-menu">
+            <a href="/admin/dashboard-page">Overview</a>
+            <a href="/admin/staff-page">Staff</a>
+            <a href="/admin/customers-page">Customers</a>
+            <a href="/admin/projects-page" class="active">Projects</a>
+            <a href="#">Payments</a>
+        </nav>
+        <button id="logout-btn" class="dash-logout">Logout</button>
+    </aside>
+
+    <section class="dash-content" id="project-root" data-project-id="{{ project_id }}">
+        <p class="dash-eyebrow"><a href="/admin/projects-page">&larr; All projects</a></p>
+        <h2 id="project-title">Loading project...</h2>
+        <p id="project-meta"></p>
+
+        <div class="card-dash">
+            <h3>Construction stages</h3>
+            <table class="staff-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Stage</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="stage-body">
+                    <tr><td colspan="3">Loading...</td></tr>
+                </tbody>
+            </table>
+            <p id="stage-message"></p>
+        </div>
+    </section>
+</div>
+
+<script src="/static/js/admin_project_detail.js"></script>
+{% endblock %}

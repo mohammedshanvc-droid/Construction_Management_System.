@@ -53,7 +53,7 @@ async function loadProjects() {
     }
     body.innerHTML = rows.map((p) => `
         <tr>
-            <td>${escapeHtml(p.name)}</td>
+                        <td><a href="/admin/projects-page/${p.id}">${escapeHtml(p.name)}</a></td>
             <td>${escapeHtml(p.customer_name)}</td>
             <td>${escapeHtml(p.location)}</td>
             <td>&#8377; ${Number(p.budget).toLocaleString("en-IN")}</td>

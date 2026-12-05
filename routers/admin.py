@@ -2,14 +2,40 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from database import get_database
-from models import User, Staff, Customer, Project
-from schemas import StaffCreateRequest, ProjectCreateRequest
+from models import User, Staff, Customer, Project, ProjectStage
+from schemas import StaffCreateRequest, ProjectCreateRequest, StageUpdateRequest
 from utils.dependencies import require_role
 from utils.security import hash_password
 
 router = APIRouter(prefix="/admin", tags=["Admin"])
 
 PROJECT_STATUSES = ["Planning", "Active", "On hold", "Completed"]
+STAGE_STATUSES = ["Pending", "In progress", "Completed"]
+STAGE_NAMES = [
+    "Planning and Design",
+    "Site Preparation",
+    "Foundation Work",
+    "Basement Work",
+    "Pillar and Wall Construction",
+    "Roofing",
+    "Electrical Work",
+    "Plumbing Work",
+    "Plastering",
+    "Flooring",
+    "Painting",
+    "Final Inspection",
+    "Project Completion",
+]
+
+
+def create_default_stages(database: Session, project_id: int):
+    for number, name in enumerate(STAGE_NAMES, start=1):
+        database.add(ProjectStage(
+            project_id=project_id,
+            stage_no=number,
+            name=name,
+            status="Pending",
+        ))
 
 
 @router.get("/dashboard")
@@ -154,5 +180,60 @@ def create_project(
         status=data.status,
     )
     database.add(project)
+    database.flush()
+    create_default_stages(database, project.id)
     database.commit()
     return {"message": "Project created", "id": project.id}
+
+
+@router.get("/projects/{project_id}/stages")
+def project_stages(
+    project_id: int,
+    user: User = Depends(require_role("admin")),
+    database: Session = Depends(get_database),
+):
+    project = database.query(Project).filter(Project.id == project_id).first()
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+
+    # Projects created before this update get their stages added on first view
+    if database.query(ProjectStage).filter(ProjectStage.project_id == project.id).count() == 0:
+        create_default_stages(database, project.id)
+        database.commit()
+
+    stages = (
+        database.query(ProjectStage)
+        .filter(ProjectStage.project_id == project.id)
+        .order_by(ProjectStage.stage_no)
+        .all()
+    )
+    return {
+        "project": {
+            "id": project.id,
+            "name": project.name,
+            "location": project.location,
+            "status": project.status,
+            "customer_name": project.customer.full_name,
+        },
+        "stages": [
+            {"id": s.id, "stage_no": s.stage_no, "name": s.name, "status": s.status}
+            for s in stages
+        ],
+    }
+
+
+@router.patch("/stages/{stage_id}")
+def update_stage(
+    stage_id: int,
+    data: StageUpdateRequest,
+    user: User = Depends(require_role("admin")),
+    database: Session = Depends(get_database),
+):
+    stage = database.query(ProjectStage).filter(ProjectStage.id == stage_id).first()
+    if not stage:
+        raise HTTPException(status_code=404, detail="Stage not found")
+    if data.status not in STAGE_STATUSES:
+        raise HTTPException(status_code=400, detail="Invalid stage status")
+    stage.status = data.status
+    database.commit()
+    return {"message": "Stage updated", "status": stage.status}

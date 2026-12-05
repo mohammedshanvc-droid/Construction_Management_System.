@@ -29,3 +29,7 @@ class ProjectCreateRequest(BaseModel):
     location: str = Field(min_length=3, max_length=255)
     budget: int = Field(gt=0)
     status: str = Field(default="Planning", max_length=20)
+
+
+class StageUpdateRequest(BaseModel):
+    status: str = Field(max_length=20)
