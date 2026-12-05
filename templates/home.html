@@ -3,8 +3,114 @@
 {% block title %}Home{% endblock %}
 
 {% block content %}
-<section class="card">
-    <h2>Welcome</h2>
-    <p>Manage your construction projects in one place.</p>
+<nav class="topnav">
+    <a href="/" class="brand">BuildRight<span>Constructions</span></a>
+    <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#process">Process</a>
+        <a href="/staff/login">Staff Login</a>
+        <a href="/customer/login" class="nav-btn">Customer Login</a>
+    </div>
+</nav>
+
+<section class="hero" id="top">
+    <div class="hero-inner">
+        <p class="eyebrow reveal">Custom house construction</p>
+        <h1 class="reveal">Creating Personal Homes</h1>
+        <span class="hero-divider reveal"></span>
+        <p class="hero-sub reveal">BuildRight Constructions</p>
+        <div class="hero-buttons reveal">
+            <a href="/register" class="btn btn-primary">Start your project</a>
+            <a href="/customer/login" class="btn btn-outline">Customer login</a>
+        </div>
+    </div>
+    <a href="#intro" class="scroll-cue" aria-label="Scroll down">&#8964;</a>
 </section>
+
+<section class="intro" id="intro">
+    <p class="eyebrow reveal">Since our first project</p>
+    <span class="gold-line reveal"></span>
+    <p class="intro-text reveal">
+        BuildRight Constructions builds custom homes with careful planning, honest communication, and
+        quality workmanship. From the first sketch to the final inspection, every stage of your house is
+        planned, tracked, and shared with you, so you always know where your project stands.
+    </p>
+</section>
+
+<section class="projects" id="projects">
+    <p class="eyebrow reveal">Our work</p>
+    <h2 class="section-title reveal">What we have created</h2>
+    <span class="gold-line reveal"></span>
+    <div class="project-grid">
+        <div class="project-card reveal p1">
+            <div class="project-img"></div>
+            <h3>Valley Vista</h3>
+            <p>Desert residence with pool and open living</p>
+        </div>
+        <div class="project-card reveal p2">
+            <div class="project-img"></div>
+            <h3>Dancing Light</h3>
+            <p>Contemporary home with sculpted roofline</p>
+        </div>
+        <div class="project-card reveal p3">
+            <div class="project-img"></div>
+            <h3>The Craftsman</h3>
+            <p>Traditional family home with timber details</p>
+        </div>
+        <div class="project-card reveal p4">
+            <div class="project-img"></div>
+            <h3>Strata</h3>
+            <p>Modern home built around natural light</p>
+        </div>
+    </div>
+</section>
+
+<section class="quote-band reveal">
+    <blockquote>
+        &ldquo;Throughout the process, the team guided us from beginning to end, with clear suggestions
+        and a solution for every challenge.&rdquo;
+    </blockquote>
+    <p class="quote-by">Happy homeowner</p>
+</section>
+
+<section class="process" id="process">
+    <p class="eyebrow reveal">How it works</p>
+    <h2 class="section-title reveal">Three steps to your new home</h2>
+    <span class="gold-line reveal"></span>
+    <div class="steps">
+        <div class="step reveal p1">
+            <span class="step-num">1</span>
+            <h3>Send an enquiry</h3>
+            <p>Share your requirements, location, and budget.</p>
+        </div>
+        <div class="step reveal p2">
+            <span class="step-num">2</span>
+            <h3>Plan and build</h3>
+            <p>We build stage by stage and keep you updated.</p>
+        </div>
+        <div class="step reveal p3">
+            <span class="step-num">3</span>
+            <h3>Handover</h3>
+            <p>Final inspection, documents, and your finished home.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta-band reveal" id="contact">
+    <p class="eyebrow">Build with us</p>
+    <h2>Ready to start your dream house?</h2>
+    <p>Create a customer account and follow your project from day one.</p>
+    <a href="/register" class="btn btn-primary">Create an account</a>
+</section>
+
+<footer class="footer">
+    <div>
+        <strong>BuildRight Constructions</strong>
+        <p>Phone: +91 00000 00000 &nbsp;|&nbsp; Email: info@buildright.local</p>
+        <p><a href="/staff/login" class="footer-link">Staff login</a> &nbsp;|&nbsp; <a href="/admin/login" class="footer-link">Admin login</a></p>
+    </div>
+    <p class="copy">&copy; 2026 BuildRight Constructions. All rights reserved.</p>
+</footer>
+
+<script src="/static/js/animations.js"></script>
 {% endblock %}

@@ -1,21 +1,33 @@
 {% extends "base.html" %}
 
-{% block title %}Login{% endblock %}
+{% block title %}{{ login_title }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/auth.css">
+{% endblock %}
 
 {% block content %}
-<section class="card">
-    <h2>Login</h2>
-    <form id="login-form">
-        <label>Username</label>
-        <input type="text" id="username" required>
+<div class="auth-page">
+    <a href="/" class="auth-back">&larr; Back to home</a>
+    <section class="auth-card">
+        <p class="auth-eyebrow">{% if expected_role == "admin" %}Staff and management{% elif expected_role == "customer" %}Customer portal{% else %}Sign in{% endif %}</p>
+        <h2>{{ login_title }}</h2>
+        <form id="login-form" data-expected="{{ expected_role }}">
+            <label for="username">Username</label>
+            <input type="text" id="username" required>
 
-        <label>Password</label>
-        <input type="password" id="password" required>
+            <label for="password">Password</label>
+            <input type="password" id="password" required>
 
-        <button type="submit">Login</button>
-    </form>
-    <p id="message"></p>
-</section>
+            <button type="submit">Login</button>
+        </form>
+        <p id="message"></p>
+        {% if expected_role == "customer" %}
+        <p class="auth-switch">New customer? <a href="/register">Create an account</a></p>
+        {% endif %}
+        <p class="auth-switch"><a href="/">Back to home</a></p>
+    </section>
+</div>
 
 <script src="/static/js/login.js"></script>
 {% endblock %}

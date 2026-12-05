@@ -1,23 +1,26 @@
-import os 
+import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
 load_dotenv()
 
-DATABASE_URL=os.getenv("DATABASE_URL")
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-engine=create_engine(DATABASE_URL,pool_pre_ping=True)
+engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 
-sessionlocal=sessionmaker(autocommit=False,autoflush=False,bind=engine)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
-Base=declarative_base()
+Base = declarative_base()
 
 
 def get_database():
-    database=sessionlocal()
+    db = SessionLocal()
     try:
-        yield database
+        yield db
     finally:
-        database.close()
-        
+        db.close()
+
+
+
+get_db = get_database

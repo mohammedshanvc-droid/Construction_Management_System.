@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Staff Dashboard{% endblock %}
+
+{% block role %}staff{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/dashboard.css">
+{% endblock %}
+
+{% block content %}
+<div class="dash-layout">
+    <aside class="dash-sidebar">
+        <div class="dash-brand">BuildRight<span>Staff Portal</span></div>
+        <nav class="dash-menu">
+            <a href="#" class="active">Overview</a>
+            <a href="#">My Projects</a>
+            <a href="#">Progress Updates</a>
+            <a href="#">Upload Photos</a>
+            <a href="#">Materials</a>
+            <a href="#">Complaints</a>
+            <a href="#">Work Report</a>
+        </nav>
+        <button id="logout-btn" class="dash-logout">Logout</button>
+    </aside>
+
+    <section class="dash-content">
+        <p class="dash-eyebrow">Overview</p>
+        <h2>Your assignments today</h2>
+
+        <div class="card-dash dash-welcome">
+            <p id="greeting">Checking access...</p>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <span class="stat-label">Assigned projects</span>
+                <span class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Pending tasks</span>
+                <span class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Open complaints</span>
+                <span class="stat-value">0</span>
+            </div>
+        </div>
+
+        <div class="dash-grid">
+            <div class="card-dash">
+                <h3>Assigned projects</h3>
+                <p>No projects assigned yet. Your assigned projects will show here.</p>
+            </div>
+            <div class="card-dash">
+                <h3>Recent updates</h3>
+                <p>No updates yet. Progress you record will show here.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

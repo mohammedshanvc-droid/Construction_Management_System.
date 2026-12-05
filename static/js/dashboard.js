@@ -1,11 +1,12 @@
 const token = localStorage.getItem("token");
-const role = localStorage.getItem("role");
-const greeting = document.getElementById("greeting");
 const pageRole = document.body.dataset.role;
+const greeting = document.getElementById("greeting");
 
-if (!token) {
-    window.location.href = "/login";
-}
+const dataEndpoints = {
+    admin: "/admin/dashboard",
+    staff: "/staff/dashboard-data",
+    customer: "/customer/dashboard-data",
+};
 
 document.getElementById("logout-btn").addEventListener("click", () => {
     localStorage.removeItem("token");
@@ -13,16 +14,20 @@ document.getElementById("logout-btn").addEventListener("click", () => {
     window.location.href = "/login";
 });
 
-fetch(pageRole === "admin" ? "/admin/dashboard" : "/customer/dashboard-data", {
-    headers: { Authorization: `Bearer ${token}` },
-})
-    .then((response) => {
-        if (response.status === 403 || response.status === 401) {
-            greeting.textContent = "Access denied for your role.";
-            return null;
-        }
-        return response.json();
+if (!token) {
+    window.location.href = "/login";
+} else {
+    fetch(dataEndpoints[pageRole], {
+        headers: { Authorization: `Bearer ${token}` },
     })
-    .then((data) => {
-        if (data) greeting.textContent = data.message;
-    });
+        .then((response) => {
+            if (response.status === 401 || response.status === 403) {
+                greeting.textContent = "Access denied for your role.";
+                return null;
+            }
+            return response.json();
+        })
+        .then((data) => {
+            if (data) greeting.textContent = data.message;
+        });
+}

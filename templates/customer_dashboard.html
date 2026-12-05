@@ -2,12 +2,66 @@
 
 {% block title %}Customer Dashboard{% endblock %}
 
+{% block role %}customer{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/dashboard.css">
+{% endblock %}
+
 {% block content %}
-<section class="card">
-    <h2>Customer Dashboard</h2>
-    <p id="greeting">Checking access...</p>
-    <button id="logout-btn">Logout</button>
-</section>
+<div class="dash-layout">
+    <aside class="dash-sidebar">
+        <div class="dash-brand">BuildRight<span>Customer Portal</span></div>
+        <nav class="dash-menu">
+            <a href="#" class="active">Overview</a>
+            <a href="#">My Project</a>
+            <a href="#">Construction Progress</a>
+            <a href="#">Project Gallery</a>
+            <a href="#">Payments</a>
+            <a href="#">Documents</a>
+            <a href="#">Complaints</a>
+        </nav>
+        <button id="logout-btn" class="dash-logout">Logout</button>
+    </aside>
+
+    <section class="dash-content">
+        <p class="dash-eyebrow">Overview</p>
+        <h2>Your home at a glance</h2>
+
+        <div class="card-dash dash-welcome">
+            <p id="greeting">Checking access...</p>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <span class="stat-label">Current stage</span>
+                <span class="stat-value">Not started</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Amount paid</span>
+                <span class="stat-value">&#8377; 0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Remaining balance</span>
+                <span class="stat-value">&#8377; 0</span>
+            </div>
+        </div>
+
+        <div class="dash-grid">
+            <div class="card-dash">
+                <h3>Project progress</h3>
+                <div class="progress-track">
+                    <div class="progress-fill"></div>
+                </div>
+                <p>0% complete. Progress will appear here once your project starts.</p>
+            </div>
+            <div class="card-dash">
+                <h3>Recent updates</h3>
+                <p>No updates yet. Site updates from our team will show here.</p>
+            </div>
+        </div>
+    </section>
+</div>
 
 <script src="/static/js/dashboard.js"></script>
 {% endblock %}

@@ -2,12 +2,64 @@
 
 {% block title %}Admin Dashboard{% endblock %}
 
+{% block role %}admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/dashboard.css">
+{% endblock %}
+
 {% block content %}
-<section class="card">
-    <h2>Admin Dashboard</h2>
-    <p id="greeting">Checking access...</p>
-    <button id="logout-btn">Logout</button>
-</section>
+<div class="dash-layout">
+    <aside class="dash-sidebar">
+        <div class="dash-brand">BuildRight<span>Admin Panel</span></div>
+        <nav class="dash-menu">
+            <a href="#" class="active">Overview</a>
+            <a href="#">Customers</a>
+            <a href="#">Enquiries</a>
+            <a href="#">Projects</a>
+            <a href="#">Staff</a>
+            <a href="#">Payments</a>
+            <a href="#">Materials</a>
+            <a href="#">Reports</a>
+        </nav>
+        <button id="logout-btn" class="dash-logout">Logout</button>
+    </aside>
+
+    <section class="dash-content">
+        <p class="dash-eyebrow">Overview</p>
+        <h2>Company at a glance</h2>
+
+        <div class="card-dash dash-welcome">
+            <p id="greeting">Checking access...</p>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <span class="stat-label">Active projects</span>
+                <span class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Customers</span>
+                <span class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Pending enquiries</span>
+                <span class="stat-value">0</span>
+            </div>
+        </div>
+
+        <div class="dash-grid">
+            <div class="card-dash">
+                <h3>Recent enquiries</h3>
+                <p>No enquiries yet. New customer enquiries will show here.</p>
+            </div>
+            <div class="card-dash">
+                <h3>Staff activity</h3>
+                <p>No staff accounts yet. Staff management will be added in the next phase.</p>
+            </div>
+        </div>
+    </section>
+</div>
 
 <script src="/static/js/dashboard.js"></script>
 {% endblock %}

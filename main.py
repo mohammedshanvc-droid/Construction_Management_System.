@@ -26,7 +26,32 @@ def home(request: Request):
 
 @app.get("/login", response_class=HTMLResponse)
 def login_page(request: Request):
-    return templates.TemplateResponse(request, "login.html")
+    return templates.TemplateResponse(
+        request, "login.html", {"expected_role": "any", "login_title": "Welcome back"}
+    )
+
+
+@app.get("/customer/login", response_class=HTMLResponse)
+def customer_login_page(request: Request):
+    return templates.TemplateResponse(
+        request, "login.html", {"expected_role": "customer", "login_title": "Customer Login"}
+    )
+
+
+@app.get("/admin/login", response_class=HTMLResponse)
+def admin_login_page(request: Request):
+    return templates.TemplateResponse(
+        request, "login.html", {"expected_role": "admin", "login_title": "Admin Login"}
+    )
+@app.get("/staff/login", response_class=HTMLResponse)
+def staff_login_page(request: Request):
+    return templates.TemplateResponse(
+        request, "login.html", {"expected_role": "staff", "login_title": "Staff Login"}
+    )
+
+@app.get("/register", response_class=HTMLResponse)
+def register_page(request: Request):
+    return templates.TemplateResponse(request, "register.html")
 
 
 @app.get("/customer/dashboard", response_class=HTMLResponse)
@@ -37,3 +62,8 @@ def customer_dashboard_page(request: Request):
 @app.get("/admin/dashboard-page", response_class=HTMLResponse)
 def admin_dashboard_page(request: Request):
     return templates.TemplateResponse(request, "admin_dashboard.html")
+
+
+@app.get("/staff/dashboard", response_class=HTMLResponse)
+def staff_dashboard_page(request: Request):
+    return templates.TemplateResponse(request, "staff_dashboard.html")
