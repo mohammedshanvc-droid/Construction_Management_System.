@@ -2,16 +2,37 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from database import get_database
+from models import User, Staff, Customer
 from schemas import StaffCreateRequest
 from utils.dependencies import require_role
 from utils.security import hash_password
-from models import User, Staff, Customer
+
 router = APIRouter(prefix="/admin", tags=["Admin"])
 
 
 @router.get("/dashboard")
 def admin_dashboard(user: User = Depends(require_role("admin"))):
     return {"message": f"Welcome to the admin dashboard, {user.username}"}
+
+
+@router.get("/customers")
+def list_customers(
+    user: User = Depends(require_role("admin")),
+    database: Session = Depends(get_database),
+):
+    rows = database.query(Customer).all()
+    return [
+        {
+            "id": c.id,
+            "full_name": c.full_name,
+            "username": c.user.username,
+            "email": c.user.email,
+            "phone": c.phone,
+            "address": c.address or "",
+            "is_active": c.user.is_active,
+        }
+        for c in rows
+    ]
 
 
 @router.get("/staff")
@@ -77,25 +98,3 @@ def set_staff_status(
     staff_row.user.is_active = active
     database.commit()
     return {"message": "Staff status updated", "is_active": active}
-
-
-@router.get("/customer")
-def list_customer(
-    user:User=Depends(require_role("admin")),
-    database:Session=Depends(get_database),
-    
-    
-):
-    rows=database.query(Customer).all()
-    return[
-       {
-            "id": c.id,
-            "full_name": c.full_name,
-            "username": c.user.username,
-            "email": c.user.email,
-            "phone": c.phone,
-            "address": c.address or "",
-            "is_active": c.user.is_active,
-        }
-        for c in rows
-    ]

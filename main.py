@@ -4,7 +4,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from database import Base, engine
-import models  
+import models  # noqa: F401
 from routers import auth, admin, customer, staff
 
 Base.metadata.create_all(bind=engine)
@@ -31,6 +31,8 @@ def login_page(request: Request):
         request, "login.html", {"expected_role": "any", "login_title": "Welcome back"}
     )
 
+
+# Old role-specific login links now go to the single login page
 @app.get("/customer/login")
 def customer_login_redirect():
     return RedirectResponse(url="/login")
@@ -61,11 +63,16 @@ def admin_dashboard_page(request: Request):
     return templates.TemplateResponse(request, "admin_dashboard.html")
 
 
-@app.get("/staff/dashboard", response_class=HTMLResponse)
-def staff_dashboard_page(request: Request):
-    return templates.TemplateResponse(request, "staff_dashboard.html")
+@app.get("/admin/staff-page", response_class=HTMLResponse)
+def admin_staff_page(request: Request):
+    return templates.TemplateResponse(request, "admin_staff.html")
 
 
 @app.get("/admin/customers-page", response_class=HTMLResponse)
 def admin_customers_page(request: Request):
     return templates.TemplateResponse(request, "admin_customers.html")
+
+
+@app.get("/staff/dashboard", response_class=HTMLResponse)
+def staff_dashboard_page(request: Request):
+    return templates.TemplateResponse(request, "staff_dashboard.html")
