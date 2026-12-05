@@ -64,3 +64,8 @@ def admin_dashboard_page(request: Request):
 @app.get("/staff/dashboard", response_class=HTMLResponse)
 def staff_dashboard_page(request: Request):
     return templates.TemplateResponse(request, "staff_dashboard.html")
+
+
+@app.get("/admin/customers-page", response_class=HTMLResponse)
+def admin_customers_page(request: Request):
+    return templates.TemplateResponse(request, "admin_customers.html")
