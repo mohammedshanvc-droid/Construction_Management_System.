@@ -11,3 +11,11 @@ class LoginRequest(BaseModel):
     username:str
     password:str
     
+
+class StaffCreateRequest(BaseModel):
+    username: str = Field(min_length=3, max_length=50)
+    email: str = Field(max_length=100)
+    password: str = Field(min_length=6, max_length=72)
+    full_name: str = Field(max_length=100)
+    phone: str = Field(max_length=20)
+    designation: str = Field(max_length=50)

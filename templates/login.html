@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ login_title }}{% endblock %}
+{% block title %}Login{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="/static/css/auth.css">
@@ -10,7 +10,7 @@
 <div class="auth-page">
     <a href="/" class="auth-back">&larr; Back to home</a>
     <section class="auth-card">
-        <p class="auth-eyebrow">{% if expected_role == "admin" %}Staff and management{% elif expected_role == "customer" %}Customer portal{% else %}Sign in{% endif %}</p>
+        <p class="auth-eyebrow">Sign in</p>
         <h2>{{ login_title }}</h2>
         <form id="login-form" data-expected="{{ expected_role }}">
             <label for="username">Username</label>
@@ -22,9 +22,7 @@
             <button type="submit">Login</button>
         </form>
         <p id="message"></p>
-        {% if expected_role == "customer" %}
         <p class="auth-switch">New customer? <a href="/register">Create an account</a></p>
-        {% endif %}
         <p class="auth-switch"><a href="/">Back to home</a></p>
     </section>
 </div>

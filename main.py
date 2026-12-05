@@ -1,11 +1,11 @@
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from database import Base, engine
-import models  # noqa: F401
-from routers import auth, admin, customer
+import models  
+from routers import auth, admin, customer, staff
 
 Base.metadata.create_all(bind=engine)
 
@@ -17,6 +17,7 @@ templates = Jinja2Templates(directory="templates")
 app.include_router(auth.router)
 app.include_router(admin.router)
 app.include_router(customer.router)
+app.include_router(staff.router)
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -30,24 +31,20 @@ def login_page(request: Request):
         request, "login.html", {"expected_role": "any", "login_title": "Welcome back"}
     )
 
-
-@app.get("/customer/login", response_class=HTMLResponse)
-def customer_login_page(request: Request):
-    return templates.TemplateResponse(
-        request, "login.html", {"expected_role": "customer", "login_title": "Customer Login"}
-    )
+@app.get("/customer/login")
+def customer_login_redirect():
+    return RedirectResponse(url="/login")
 
 
-@app.get("/admin/login", response_class=HTMLResponse)
-def admin_login_page(request: Request):
-    return templates.TemplateResponse(
-        request, "login.html", {"expected_role": "admin", "login_title": "Admin Login"}
-    )
-@app.get("/staff/login", response_class=HTMLResponse)
-def staff_login_page(request: Request):
-    return templates.TemplateResponse(
-        request, "login.html", {"expected_role": "staff", "login_title": "Staff Login"}
-    )
+@app.get("/admin/login")
+def admin_login_redirect():
+    return RedirectResponse(url="/login")
+
+
+@app.get("/staff/login")
+def staff_login_redirect():
+    return RedirectResponse(url="/login")
+
 
 @app.get("/register", response_class=HTMLResponse)
 def register_page(request: Request):

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Staff Management{% endblock %}
+
+{% block role %}admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/dashboard.css">
+{% endblock %}
+
+{% block content %}
+<div class="dash-layout">
+    <aside class="dash-sidebar">
+        <div class="dash-brand">BuildRight<span>Admin Panel</span></div>
+        <nav class="dash-menu">
+            <a href="/admin/dashboard-page">Overview</a>
+            <a href="/admin/staff-page" class="active">Staff</a>
+            <a href="#">Customers</a>
+            <a href="#">Projects</a>
+            <a href="#">Payments</a>
+        </nav>
+        <button id="logout-btn" class="dash-logout">Logout</button>
+    </aside>
+
+    <section class="dash-content">
+        <p class="dash-eyebrow">Staff management</p>
+        <h2>Create and manage staff</h2>
+
+        <div class="card-dash" style="margin-bottom:24px">
+            <h3>Add a staff member</h3>
+            <form id="staff-form">
+                <label for="s_full_name">Full name</label>
+                <input type="text" id="s_full_name" required maxlength="100">
+
+                <label for="s_designation">Designation</label>
+                <input type="text" id="s_designation" required maxlength="50" placeholder="e.g. Site Engineer">
+
+                <label for="s_phone">Phone</label>
+                <input type="text" id="s_phone" required maxlength="20">
+
+                <label for="s_email">Email</label>
+                <input type="email" id="s_email" required maxlength="100">
+
+                <label for="s_username">Username</label>
+                <input type="text" id="s_username" required minlength="3" maxlength="50">
+
+                <label for="s_password">Temporary password (at least 6 characters)</label>
+                <input type="password" id="s_password" required minlength="6" maxlength="72">
+
+                <button type="submit">Create staff account</button>
+            </form>
+            <p id="staff-message"></p>
+        </div>
+
+        <div class="card-dash">
+            <h3>Staff list</h3>
+            <table class="staff-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Username</th>
+                        <th>Designation</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="staff-body">
+                    <tr><td colspan="6">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<script src="/static/js/admin_staff.js"></script>
+{% endblock %}
