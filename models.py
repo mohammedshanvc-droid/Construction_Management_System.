@@ -42,3 +42,21 @@ class Staff(Base):
     designation = Column(String(50))
 
     user = relationship("User", back_populates="staff")
+    
+    
+    
+    
+    
+
+class Project(Base):
+    __tablename__ = "projects"
+
+    id = Column(Integer, primary_key=True, index=True)
+    customer_id = Column(Integer, ForeignKey("customers.id"), nullable=False)
+    name = Column(String(100), nullable=False)
+    location = Column(String(255), nullable=False)
+    budget = Column(Integer, nullable=False)
+    status = Column(String(20), nullable=False, default="Planning")
+
+    customer = relationship("Customer")
+    

@@ -13,14 +13,11 @@
     <aside class="dash-sidebar">
         <div class="dash-brand">BuildRight<span>Admin Panel</span></div>
         <nav class="dash-menu">
-            <a href="#" class="active">Overview</a>
-            <a href="/admin/customers-page">Customers</a>
-            <a href="#">Enquiries</a>
-            <a href="#">Projects</a>
+            <a href="/admin/dashboard-page" class="active">Overview</a>
             <a href="/admin/staff-page">Staff</a>
+            <a href="/admin/customers-page">Customers</a>
+            <a href="/admin/projects-page">Projects</a>
             <a href="#">Payments</a>
-            <a href="#">Materials</a>
-            <a href="#">Reports</a>
         </nav>
         <button id="logout-btn" class="dash-logout">Logout</button>
     </aside>
@@ -35,31 +32,33 @@
 
         <div class="stat-grid">
             <div class="stat-card">
-                <span class="stat-label">Active projects</span>
-                <span class="stat-value">0</span>
+                <span class="stat-label">Projects</span>
+                <span class="stat-value" id="stat-projects">0</span>
+                <span class="stat-sub" id="stat-active">0 active</span>
             </div>
             <div class="stat-card">
                 <span class="stat-label">Customers</span>
-                <span class="stat-value">0</span>
+                <span class="stat-value" id="stat-customers">0</span>
             </div>
             <div class="stat-card">
-                <span class="stat-label">Pending enquiries</span>
-                <span class="stat-value">0</span>
+                <span class="stat-label">Staff</span>
+                <span class="stat-value" id="stat-staff">0</span>
             </div>
         </div>
 
         <div class="dash-grid">
             <div class="card-dash">
-                <h3>Recent enquiries</h3>
-                <p>No enquiries yet. New customer enquiries will show here.</p>
+                <h3>Projects</h3>
+                <p>View and create projects on the <a href="/admin/projects-page">Projects page</a>.</p>
             </div>
             <div class="card-dash">
-                <h3>Staff activity</h3>
-                <p>No staff accounts yet. Staff management will be added in the next phase.</p>
+                <h3>Staff</h3>
+                <p>Create and activate staff accounts on the <a href="/admin/staff-page">Staff page</a>.</p>
             </div>
         </div>
     </section>
 </div>
 
 <script src="/static/js/dashboard.js"></script>
+<script src="/static/js/admin_stats.js"></script>
 {% endblock %}

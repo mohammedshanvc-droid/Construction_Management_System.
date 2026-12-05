@@ -4,7 +4,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from database import Base, engine
-import models  # noqa: F401
+import models  
 from routers import auth, admin, customer, staff
 
 Base.metadata.create_all(bind=engine)
@@ -71,6 +71,11 @@ def admin_staff_page(request: Request):
 @app.get("/admin/customers-page", response_class=HTMLResponse)
 def admin_customers_page(request: Request):
     return templates.TemplateResponse(request, "admin_customers.html")
+
+
+@app.get("/admin/projects-page", response_class=HTMLResponse)
+def admin_projects_page(request: Request):
+    return templates.TemplateResponse(request, "admin_projects.html")
 
 
 @app.get("/staff/dashboard", response_class=HTMLResponse)

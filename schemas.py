@@ -1,16 +1,18 @@
-from pydantic import BaseModel,Field
+from pydantic import BaseModel, Field
+
+
 class RegisterRequest(BaseModel):
-    username:str=Field(min_length=3,max_length=50)
-    email:str=Field(max_length=100)
-    password:str=Field(min_length=6,max_length=72)
-    full_name:str = Field(max_length=100)
-    phone:str = Field(max_length=20)
-    
+    username: str = Field(min_length=3, max_length=50)
+    email: str = Field(max_length=100)
+    password: str = Field(min_length=6, max_length=72)
+    full_name: str = Field(max_length=100)
+    phone: str = Field(max_length=20)
+
 
 class LoginRequest(BaseModel):
-    username:str
-    password:str
-    
+    username: str
+    password: str
+
 
 class StaffCreateRequest(BaseModel):
     username: str = Field(min_length=3, max_length=50)
@@ -19,3 +21,11 @@ class StaffCreateRequest(BaseModel):
     full_name: str = Field(max_length=100)
     phone: str = Field(max_length=20)
     designation: str = Field(max_length=50)
+
+
+class ProjectCreateRequest(BaseModel):
+    customer_id: int
+    name: str = Field(min_length=3, max_length=100)
+    location: str = Field(min_length=3, max_length=255)
+    budget: int = Field(gt=0)
+    status: str = Field(default="Planning", max_length=20)
