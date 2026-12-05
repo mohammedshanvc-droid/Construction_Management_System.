@@ -5,7 +5,7 @@ from fastapi.templating import Jinja2Templates
 
 from database import Base, engine
 import models  # noqa: F401
-from routers import auth, admin, customer, staff
+from routers import auth, admin, customer, staff, projects
 
 Base.metadata.create_all(bind=engine)
 
@@ -16,6 +16,7 @@ templates = Jinja2Templates(directory="templates")
 
 app.include_router(auth.router)
 app.include_router(admin.router)
+app.include_router(projects.router)
 app.include_router(customer.router)
 app.include_router(staff.router)
 

@@ -27,7 +27,7 @@
         <h2>Create and manage projects</h2>
 
         <div class="card-dash" style="margin-bottom:24px">
-            <h3>Add a project</h3>
+            <h3 id="form-title">Add a project</h3>
             <form id="project-form">
                 <label for="p_customer">Customer</label>
                 <select id="p_customer" required>
@@ -51,7 +51,8 @@
                     <option value="Completed">Completed</option>
                 </select>
 
-                <button type="submit">Create project</button>
+                <button type="submit" id="submit-btn">Create project</button>
+                <button type="button" id="cancel-edit" class="cancel-btn" hidden>Cancel edit</button>
             </form>
             <p id="project-message"></p>
         </div>
@@ -66,10 +67,11 @@
                         <th>Location</th>
                         <th>Budget</th>
                         <th>Status</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody id="project-body">
-                    <tr><td colspan="5">Loading...</td></tr>
+                    <tr><td colspan="6">Loading...</td></tr>
                 </tbody>
             </table>
         </div>

@@ -1,3 +1,5 @@
+from typing import Optional
+
 from pydantic import BaseModel, Field
 
 
@@ -29,6 +31,13 @@ class ProjectCreateRequest(BaseModel):
     location: str = Field(min_length=3, max_length=255)
     budget: int = Field(gt=0)
     status: str = Field(default="Planning", max_length=20)
+
+
+class ProjectUpdateRequest(BaseModel):
+    name: Optional[str] = Field(default=None, min_length=3, max_length=100)
+    location: Optional[str] = Field(default=None, min_length=3, max_length=255)
+    budget: Optional[int] = Field(default=None, gt=0)
+    status: Optional[str] = Field(default=None, max_length=20)
 
 
 class StageUpdateRequest(BaseModel):

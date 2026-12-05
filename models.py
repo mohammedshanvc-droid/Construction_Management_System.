@@ -42,11 +42,7 @@ class Staff(Base):
     designation = Column(String(50))
 
     user = relationship("User", back_populates="staff")
-    
-    
-    
-    
-    
+
 
 class Project(Base):
     __tablename__ = "projects"
@@ -59,7 +55,12 @@ class Project(Base):
     status = Column(String(20), nullable=False, default="Planning")
 
     customer = relationship("Customer")
-
+    stages = relationship(
+        "ProjectStage",
+        back_populates="project",
+        order_by="ProjectStage.stage_no",
+        cascade="all, delete-orphan",
+    )
 
 
 class ProjectStage(Base):
