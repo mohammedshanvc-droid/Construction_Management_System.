@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Boolean, Enum, ForeignKey
+from sqlalchemy import Column, Integer, String, Boolean, Enum, ForeignKey, UniqueConstraint
 from sqlalchemy.orm import relationship
 from database import Base
 
@@ -61,6 +61,11 @@ class Project(Base):
         order_by="ProjectStage.stage_no",
         cascade="all, delete-orphan",
     )
+    assignments = relationship(
+        "ProjectAssignment",
+        back_populates="project",
+        cascade="all, delete-orphan",
+    )
 
 
 class ProjectStage(Base):
@@ -73,3 +78,15 @@ class ProjectStage(Base):
     status = Column(String(20), nullable=False, default="Pending")
 
     project = relationship("Project", back_populates="stages")
+
+
+class ProjectAssignment(Base):
+    __tablename__ = "project_assignments"
+    __table_args__ = (UniqueConstraint("project_id", "staff_id", name="uq_project_staff"),)
+
+    id = Column(Integer, primary_key=True, index=True)
+    project_id = Column(Integer, ForeignKey("projects.id"), nullable=False)
+    staff_id = Column(Integer, ForeignKey("staff.id"), nullable=False)
+
+    project = relationship("Project", back_populates="assignments")
+    staff = relationship("Staff")

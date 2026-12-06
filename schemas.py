@@ -42,3 +42,7 @@ class ProjectUpdateRequest(BaseModel):
 
 class StageUpdateRequest(BaseModel):
     status: str = Field(max_length=20)
+
+
+class AssignStaffRequest(BaseModel):
+    staff_id: int

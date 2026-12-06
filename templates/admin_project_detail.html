@@ -43,8 +43,33 @@
             </table>
             <p id="stage-message"></p>
         </div>
+
+        <div class="card-dash" style="margin-top:24px">
+            <h3>Assigned staff</h3>
+            <div style="display:flex; gap:10px; align-items:center; margin-bottom:16px">
+                <select id="assign-select" style="flex:1; padding:8px; border:1px solid #cbd5e1; border-radius:6px">
+                    <option value="">Loading staff...</option>
+                </select>
+                <button type="button" id="assign-btn" class="toggle-btn">Assign</button>
+            </div>
+            <p id="assign-message"></p>
+            <table class="staff-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Username</th>
+                        <th>Designation</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="assign-body">
+                    <tr><td colspan="4">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
     </section>
 </div>
 
 <script src="/static/js/admin_project_detail.js"></script>
+<script src="/static/js/project_staff.js"></script>
 {% endblock %}

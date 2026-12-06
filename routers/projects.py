@@ -1,9 +1,9 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from database import get_database
-from models import User, Project
-from schemas import ProjectUpdateRequest
+from models import User, Project, Staff, ProjectAssignment
+from schemas import ProjectUpdateRequest, AssignStaffRequest
 from utils.dependencies import require_role
 
 router = APIRouter(prefix="/admin/projects", tags=["Admin Projects"])
@@ -31,3 +31,90 @@ def update_project(
 
     database.commit()
     return {"message": "Project updated", "id": project.id}
+
+
+@router.get("/{project_id}/assignments")
+def list_assignments(
+    project_id: int,
+    user: User = Depends(require_role("admin")),
+    database: Session = Depends(get_database),
+):
+    rows = database.query(ProjectAssignment).filter(
+        ProjectAssignment.project_id == project_id
+    ).all()
+    return [
+        {
+            "id": a.id,
+            "staff_id": a.staff.id,
+            "full_name": a.staff.full_name,
+            "username": a.staff.user.username,
+            "designation": a.staff.designation or "",
+            "is_active": a.staff.user.is_active,
+        }
+        for a in rows
+    ]
+
+
+@router.get("/{project_id}/available-staff")
+def available_staff(
+    project_id: int,
+    user: User = Depends(require_role("admin")),
+    database: Session = Depends(get_database),
+):
+    assigned_ids = [
+        a.staff_id for a in database.query(ProjectAssignment)
+        .filter(ProjectAssignment.project_id == project_id).all()
+    ]
+    rows = database.query(Staff).all()
+    return [
+        {"id": s.id, "full_name": s.full_name, "username": s.user.username}
+        for s in rows
+        if s.id not in assigned_ids and s.user.is_active
+    ]
+
+
+@router.post("/{project_id}/assignments", status_code=status.HTTP_201_CREATED)
+def assign_staff(
+    project_id: int,
+    data: AssignStaffRequest,
+    user: User = Depends(require_role("admin")),
+    database: Session = Depends(get_database),
+):
+    project = database.query(Project).filter(Project.id == project_id).first()
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+
+    staff_row = database.query(Staff).filter(Staff.id == data.staff_id).first()
+    if not staff_row:
+        raise HTTPException(status_code=404, detail="Staff not found")
+    if not staff_row.user.is_active:
+        raise HTTPException(status_code=400, detail="This staff account is deactivated")
+
+    exists = database.query(ProjectAssignment).filter(
+        ProjectAssignment.project_id == project_id,
+        ProjectAssignment.staff_id == data.staff_id,
+    ).first()
+    if exists:
+        raise HTTPException(status_code=400, detail="Staff already assigned to this project")
+
+    database.add(ProjectAssignment(project_id=project_id, staff_id=data.staff_id))
+    database.commit()
+    return {"message": "Staff assigned"}
+
+
+@router.delete("/{project_id}/assignments/{assignment_id}")
+def remove_assignment(
+    project_id: int,
+    assignment_id: int,
+    user: User = Depends(require_role("admin")),
+    database: Session = Depends(get_database),
+):
+    assignment = database.query(ProjectAssignment).filter(
+        ProjectAssignment.id == assignment_id,
+        ProjectAssignment.project_id == project_id,
+    ).first()
+    if not assignment:
+        raise HTTPException(status_code=404, detail="Assignment not found")
+    database.delete(assignment)
+    database.commit()
+    return {"message": "Staff removed from project"}
