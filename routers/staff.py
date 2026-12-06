@@ -63,3 +63,32 @@ def update_my_stage(
     stage.status = data.status
     database.commit()
     return {"message": "Stage updated", "status": stage.status}
+
+
+@router.get("/projects/{project_id}/stages")
+def my_project_stages(
+    project_id: int,
+    user: User = Depends(require_role("staff")),
+    database: Session = Depends(get_database),
+):
+    staff_row = database.query(Staff).filter(Staff.user_id == user.id).first()
+    if not staff_row:
+        raise HTTPException(status_code=403, detail="No staff profile found")
+
+    assigned = database.query(ProjectAssignment).filter(
+        ProjectAssignment.project_id == project_id,
+        ProjectAssignment.staff_id == staff_row.id,
+    ).first()
+    if not assigned:
+        raise HTTPException(status_code=403, detail="You are not assigned to this project")
+
+    stages = (
+        database.query(ProjectStage)
+        .filter(ProjectStage.project_id == project_id)
+        .order_by(ProjectStage.stage_no)
+        .all()
+    )
+    return [
+        {"id": s.id, "stage_no": s.stage_no, "name": s.name, "status": s.status}
+        for s in stages
+    ]
