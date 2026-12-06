@@ -1,11 +1,14 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from database import get_database
-from models import User, Staff, ProjectAssignment
+from models import User, Staff, ProjectAssignment, ProjectStage
+from schemas import StageUpdateRequest
 from utils.dependencies import require_role
 
 router = APIRouter(prefix="/staff", tags=["Staff"])
+
+STAGE_STATUSES = ["Pending", "In progress", "Completed"]
 
 
 @router.get("/projects")
@@ -30,3 +33,33 @@ def my_projects(
         }
         for a in assignments
     ]
+
+
+@router.patch("/stages/{stage_id}")
+def update_my_stage(
+    stage_id: int,
+    data: StageUpdateRequest,
+    user: User = Depends(require_role("staff")),
+    database: Session = Depends(get_database),
+):
+    staff_row = database.query(Staff).filter(Staff.user_id == user.id).first()
+    if not staff_row:
+        raise HTTPException(status_code=403, detail="No staff profile found")
+
+    stage = database.query(ProjectStage).filter(ProjectStage.id == stage_id).first()
+    if not stage:
+        raise HTTPException(status_code=404, detail="Stage not found")
+
+    assigned = database.query(ProjectAssignment).filter(
+        ProjectAssignment.project_id == stage.project_id,
+        ProjectAssignment.staff_id == staff_row.id,
+    ).first()
+    if not assigned:
+        raise HTTPException(status_code=403, detail="You are not assigned to this project")
+
+    if data.status not in STAGE_STATUSES:
+        raise HTTPException(status_code=400, detail="Invalid stage status")
+
+    stage.status = data.status
+    database.commit()
+    return {"message": "Stage updated", "status": stage.status}
