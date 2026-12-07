@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Payment Management{% endblock %}
+
+{% block role %}admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/dashboard.css">
+{% endblock %}
+
+{% block content %}
+<div class="dash-layout">
+
+    <aside class="dash-sidebar">
+        <div class="dash-brand">BuildRight<span>Admin Panel</span></div>
+
+        <nav class="dash-menu">
+            <a href="/admin/dashboard-page">Overview</a>
+            <a href="/admin/staff-page">Staff</a>
+            <a href="/admin/customers-page">Customers</a>
+            <a href="/admin/projects-page">Projects</a>
+            <a href="/admin/payments-page" class="active">Payments</a>
+        </nav>
+
+        <button id="logout-btn" class="dash-logout">Logout</button>
+    </aside>
+
+    <section class="dash-content">
+
+        <p class="dash-eyebrow">Finance Management</p>
+        <h2>Payment Management</h2>
+
+        <div class="card-dash dash-welcome">
+            <p>Create payment requests and manage customer payments.</p>
+        </div>
+
+        <div class="card-dash">
+            <h3>Create Payment Request</h3>
+
+            <form id="payment-form">
+
+                <label for="project_id">Select Project</label>
+                <select id="project_id" required>
+                    <option value="">Loading projects...</option>
+                </select>
+
+                <label for="payment-title">Payment Title</label>
+                <input
+                    type="text"
+                    id="payment-title"
+                    placeholder="Example: Foundation Payment"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="payment-amount">Amount (₹)</label>
+                <input
+                    type="number"
+                    id="payment-amount"
+                    placeholder="Enter amount"
+                    min="1"
+                    required
+                >
+
+                <button type="submit">Create Payment Request</button>
+
+            </form>
+
+            <p id="payment-message"></p>
+        </div>
+
+        <div class="card-dash">
+            <h3>All Payment Requests</h3>
+
+            <div class="payment-table-wrapper">
+                <table class="staff-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Project</th>
+                            <th>Customer</th>
+                            <th>Payment</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="payments-table-body">
+                        <tr>
+                            <td colspan="7">Loading payments...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+</div>
+
+
+<script src="/static/js/admin_payments.js"></script>
+{% endblock %}

@@ -89,3 +89,14 @@ def admin_project_detail_page(request: Request, project_id: int):
 @app.get("/staff/dashboard", response_class=HTMLResponse)
 def staff_dashboard_page(request: Request):
     return templates.TemplateResponse(request, "staff_dashboard.html")
+
+
+
+@app.get("/admin/payments-page", response_class=HTMLResponse)
+def admin_payments_page(request: Request):
+    return templates.TemplateResponse(request, "admin_payments.html")
+
+
+@app.get("/customer/payments-page", response_class=HTMLResponse)
+def customer_payments_page(request: Request):
+    return templates.TemplateResponse(request, "customer_payments.html")

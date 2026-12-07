@@ -1,0 +1,64 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Payments{% endblock %}
+
+{% block role %}customer{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/dashboard.css">
+{% endblock %}
+
+{% block content %}
+<div class="dash-layout">
+
+    <aside class="dash-sidebar">
+        <div class="dash-brand">BuildRight<span>Customer Portal</span></div>
+
+        <nav class="dash-menu">
+            <a href="/customer/dashboard">My Project</a>
+            <a href="/customer/payments-page" class="active">Payments</a>
+        </nav>
+
+        <button id="logout-btn" class="dash-logout">Logout</button>
+    </aside>
+
+    <section class="dash-content">
+
+        <p class="dash-eyebrow">Finance Overview</p>
+        <h2>My Payments</h2>
+
+        <div class="card-dash dash-welcome">
+            <p>View your project payment requests and their current status.</p>
+        </div>
+
+        <div class="card-dash">
+            <h3>Payment History</h3>
+
+            <div class="payment-table-wrapper">
+                <table class="staff-table">
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th>Payment Title</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Rejection Reason</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="customer-payments-body">
+                        <tr>
+                            <td colspan="5">Loading your payments...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+</div>
+
+
+<script src="/static/js/customer_payments.js"></script>
+{% endblock %}
