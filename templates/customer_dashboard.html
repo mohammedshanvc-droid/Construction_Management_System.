@@ -13,13 +13,7 @@
     <aside class="dash-sidebar">
         <div class="dash-brand">BuildRight<span>Customer Portal</span></div>
         <nav class="dash-menu">
-            <a href="#" class="active">Overview</a>
-            <a href="#">My Project</a>
-            <a href="#">Construction Progress</a>
-            <a href="#">Project Gallery</a>
-            <a href="#">Payments</a>
-            <a href="#">Documents</a>
-            <a href="#">Complaints</a>
+            <a href="/customer/dashboard" class="active">My Project</a>
         </nav>
         <button id="logout-btn" class="dash-logout">Logout</button>
     </aside>
@@ -29,39 +23,12 @@
         <h2>Your home at a glance</h2>
 
         <div class="card-dash dash-welcome">
-            <p id="greeting">Checking access...</p>
+            <p id="greeting">Loading your project...</p>
         </div>
 
-        <div class="stat-grid">
-            <div class="stat-card">
-                <span class="stat-label">Current stage</span>
-                <span class="stat-value">Not started</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-label">Amount paid</span>
-                <span class="stat-value">&#8377; 0</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-label">Remaining balance</span>
-                <span class="stat-value">&#8377; 0</span>
-            </div>
-        </div>
-
-        <div class="dash-grid">
-            <div class="card-dash">
-                <h3>Project progress</h3>
-                <div class="progress-track">
-                    <div class="progress-fill"></div>
-                </div>
-                <p>0% complete. Progress will appear here once your project starts.</p>
-            </div>
-            <div class="card-dash">
-                <h3>Recent updates</h3>
-                <p>No updates yet. Site updates from our team will show here.</p>
-            </div>
-        </div>
+        <div id="project-area"></div>
     </section>
 </div>
 
-<script src="/static/js/dashboard.js"></script>
+<script src="/static/js/customer_projects.js"></script>
 {% endblock %}

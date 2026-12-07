@@ -1,0 +1,87 @@
+(function () {
+    const token = localStorage.getItem("token");
+    if (!token) {
+        window.location.href = "/login";
+        return;
+    }
+
+    const greeting = document.getElementById("greeting");
+    const area = document.getElementById("project-area");
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("role");
+        window.location.href = "/login";
+    });
+
+    function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text ?? "";
+        return div.innerHTML;
+    }
+
+    function statusColor(status) {
+        if (status === "Completed") return "#15803d";
+        if (status === "In progress") return "#b8900f";
+        return "#64748b";
+    }
+
+    function renderProject(p) {
+        const stageRows = p.stages.map((s) => `
+            <tr>
+                <td>${s.stage_no}</td>
+                <td>${escapeHtml(s.name)}</td>
+                <td style="color:${statusColor(s.status)}; font-weight:600">${escapeHtml(s.status)}</td>
+            </tr>`).join("");
+
+        return `
+            <div class="card-dash" style="margin-bottom:24px">
+                <h3>${escapeHtml(p.name)}</h3>
+                <p>${escapeHtml(p.location)} &middot; Project status: ${escapeHtml(p.status)} &middot; Budget &#8377; ${Number(p.budget).toLocaleString("en-IN")}</p>
+
+                <p style="margin-top:18px; font-size:14px; color:#334155">Overall progress: <strong>${p.progress_percent}%</strong></p>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width:${p.progress_percent}%"></div>
+                </div>
+            </div>
+
+            <div class="card-dash">
+                <h3>Construction stages</h3>
+                <table class="staff-table">
+                    <thead>
+                        <tr><th>#</th><th>Stage</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>${stageRows}</tbody>
+                </table>
+            </div>`;
+    }
+
+    async function loadProject() {
+        const response = await fetch("/customer/projects", {
+            headers: { Authorization: `Bearer ${token}` },
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            greeting.textContent = "Access denied for your role.";
+            return;
+        }
+        if (!response.ok) {
+            greeting.textContent = `Could not load your project (${response.status}).`;
+            return;
+        }
+
+        const projects = await response.json();
+        if (projects.length === 0) {
+            greeting.textContent = "You have no project yet. Our team will add it once your enquiry is confirmed.";
+            area.innerHTML = "";
+            return;
+        }
+
+        greeting.textContent = projects.length === 1
+            ? "Here is the progress of your house."
+            : `You have ${projects.length} projects.`;
+        area.innerHTML = projects.map(renderProject).join("");
+    }
+
+    loadProject();
+})();
