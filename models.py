@@ -90,3 +90,17 @@ class ProjectAssignment(Base):
 
     project = relationship("Project", back_populates="assignments")
     staff = relationship("Staff")
+
+
+class Payment(Base):
+    __tablename__ = "payments"
+
+    id = Column(Integer, primary_key=True, index=True)
+    project_id = Column(Integer, ForeignKey("projects.id"), nullable=False)
+    title = Column(String(100), nullable=False)
+    amount = Column(Integer, nullable=False)
+    status = Column(String(20), nullable=False, default="Pending")
+    rejection_reason = Column(String(255))
+    decided_by_id = Column(Integer, ForeignKey("users.id"))
+
+    project = relationship("Project")
