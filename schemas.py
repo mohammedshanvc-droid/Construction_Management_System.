@@ -74,3 +74,21 @@ class MaterialCreate(BaseModel):
     unit: str = Field(min_length=1, max_length=20)
     price: int = Field(ge=0)
     supplier: Optional[str] = Field(default=None, max_length=100)
+    
+    
+    
+    
+class ComplaintCreate(BaseModel):
+    project_id: int
+    title: str = Field(min_length=3, max_length=150)
+    description: str = Field(min_length=10, max_length=1000)
+
+
+class ComplaintUpdate(BaseModel):
+    status: str = Field(
+        pattern="^(In Progress|Resolved|Rejected)$"
+    )
+    response: Optional[str] = Field(
+        default=None,
+        max_length=1000
+    )

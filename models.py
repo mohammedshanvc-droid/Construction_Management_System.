@@ -134,3 +134,33 @@ class Material(Base):
     supplier = Column(String(100))
 
     project = relationship("Project")
+
+
+
+
+class Complaint(Base):
+    __tablename__ = "complaints"
+
+    id = Column(Integer, primary_key=True, index=True)
+    project_id = Column(Integer, ForeignKey("projects.id"), nullable=False)
+    customer_id = Column(Integer, ForeignKey("customers.id"), nullable=False)
+    title = Column(String(150), nullable=False)
+    description = Column(String(1000), nullable=False)
+    status = Column(
+        Enum(
+            "Pending",
+            "In Progress",
+            "Resolved",
+            "Rejected",
+            name="complaint_status",
+        ),
+        nullable=False,
+        default="Pending",
+    )
+    response = Column(String(1000))
+    created_at = Column(Date, nullable=False)
+    updated_by_id = Column(Integer, ForeignKey("users.id"))
+
+    project = relationship("Project")
+    customer = relationship("Customer")
+    updated_by = relationship("User")

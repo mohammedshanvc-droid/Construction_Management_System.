@@ -5,7 +5,7 @@ from fastapi.templating import Jinja2Templates
 
 from database import Base, engine
 import models  # noqa: F401
-from routers import auth, admin, customer, staff, projects,payments,progress,materials
+from routers import auth, admin, customer, staff, projects,payments,progress,materials,complaints
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Construction Company Management System")
@@ -21,7 +21,7 @@ app.include_router(staff.router)
 app.include_router(payments.router)
 app.include_router(progress.router)
 app.include_router(materials.router)
-
+app.include_router(complaints.router)
 
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request):
