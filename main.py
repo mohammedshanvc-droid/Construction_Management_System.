@@ -102,3 +102,11 @@ def admin_payments_page(request: Request):
 @app.get("/customer/payments-page", response_class=HTMLResponse)
 def customer_payments_page(request: Request):
     return templates.TemplateResponse(request, "customer_payments.html")
+
+
+
+
+
+@app.get("/admin/materials-page", response_class=HTMLResponse)
+def admin_materials_page(request: Request):
+    return templates.TemplateResponse(request, "admin_materials.html")
