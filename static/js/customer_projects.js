@@ -26,7 +26,7 @@
         return "#64748b";
     }
 
-    function renderProject(p) {
+    function renderStages(p) {
         const stageRows = p.stages.map((s) => `
             <tr>
                 <td>${s.stage_no}</td>
@@ -34,6 +34,43 @@
                 <td style="color:${statusColor(s.status)}; font-weight:600">${escapeHtml(s.status)}</td>
             </tr>`).join("");
 
+        return `
+            <div class="card-dash">
+                <h3>Construction stages</h3>
+                <table class="staff-table">
+                    <thead>
+                        <tr><th>#</th><th>Stage</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>${stageRows}</tbody>
+                </table>
+            </div>`;
+    }
+
+    function renderUpdates(updates) {
+        if (updates.length === 0) {
+            return `<p>No progress updates yet.</p>`;
+        }
+        return updates.map((u) => `
+            <div style="border-left:3px solid #f0c94d; padding:8px 14px; margin-bottom:14px">
+                <strong style="color:#1f3a5f">${escapeHtml(u.title)}</strong>
+                <span style="color:#64748b; font-size:13px; margin-left:8px">${escapeHtml(u.update_date)}</span>
+                <p style="margin:6px 0 0; color:#334155">${escapeHtml(u.description)}</p>
+            </div>`).join("");
+    }
+
+    async function loadUpdates(projectId, container) {
+        const response = await fetch(`/progress/project/${projectId}`, {
+            headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!response.ok) {
+            container.innerHTML = `<p>Could not load progress updates (${response.status}).</p>`;
+            return;
+        }
+        const updates = await response.json();
+        container.innerHTML = renderUpdates(updates);
+    }
+
+    function renderProject(p) {
         return `
             <div class="card-dash" style="margin-bottom:24px">
                 <h3>${escapeHtml(p.name)}</h3>
@@ -45,15 +82,12 @@
                 </div>
             </div>
 
-            <div class="card-dash">
-                <h3>Construction stages</h3>
-                <table class="staff-table">
-                    <thead>
-                        <tr><th>#</th><th>Stage</th><th>Status</th></tr>
-                    </thead>
-                    <tbody>${stageRows}</tbody>
-                </table>
-            </div>`;
+            <div class="card-dash" style="margin-bottom:24px">
+                <h3>Progress updates</h3>
+                <div class="updates-container" data-project="${p.id}">Loading updates...</div>
+            </div>
+
+            ${renderStages(p)}`;
     }
 
     async function loadProject() {
@@ -81,6 +115,10 @@
             ? "Here is the progress of your house."
             : `You have ${projects.length} projects.`;
         area.innerHTML = projects.map(renderProject).join("");
+
+        area.querySelectorAll(".updates-container").forEach((container) => {
+            loadUpdates(container.dataset.project, container);
+        });
     }
 
     loadProject();
