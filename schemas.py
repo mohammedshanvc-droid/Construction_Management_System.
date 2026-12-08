@@ -1,5 +1,5 @@
 from typing import Optional
-
+from datetime import date
 from pydantic import BaseModel, Field
 
 
@@ -49,8 +49,6 @@ class AssignStaffRequest(BaseModel):
     
     
     
-    
-
 
 class PaymentCreateRequest(BaseModel):
     project_id: int
@@ -61,3 +59,9 @@ class PaymentCreateRequest(BaseModel):
 class PaymentDecisionRequest(BaseModel):
     status: str = Field(pattern="^(Paid|Rejected)$")
     rejection_reason: Optional[str] = Field(default=None, max_length=255)
+    
+class ProgressUpdateCreate(BaseModel):
+    project_id: int
+    title: str = Field(min_length=3, max_length=100)
+    description: str = Field(min_length=5, max_length=500)
+    update_date: date

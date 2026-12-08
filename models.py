@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Boolean, Enum, ForeignKey, UniqueConstraint
+from sqlalchemy import Column, Integer, String, Boolean, Enum, ForeignKey, UniqueConstraint, Date
 from sqlalchemy.orm import relationship
 from database import Base
 
@@ -102,5 +102,20 @@ class Payment(Base):
     status = Column(String(20), nullable=False, default="Pending")
     rejection_reason = Column(String(255))
     decided_by_id = Column(Integer, ForeignKey("users.id"))
+
+    project = relationship("Project")
+    
+    
+    
+class ProgressUpdate(Base):
+    __tablename__ = "progress_updates"
+    
+
+    id = Column(Integer, primary_key=True, index=True)
+    project_id = Column(Integer, ForeignKey("projects.id"), nullable=False)
+    title = Column(String(100), nullable=False)
+    description = Column(String(500), nullable=False)
+    update_date = Column(Date, nullable=False)
+    created_by_id = Column(Integer, ForeignKey("users.id"), nullable=False)
 
     project = relationship("Project")
