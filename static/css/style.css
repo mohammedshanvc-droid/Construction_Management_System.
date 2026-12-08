@@ -17,7 +17,7 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Hide the admin header on the public home page */
+/* Hide the plain admin header on the public home page */
 body:has(.topnav) header {
     display: none;
 }
@@ -151,9 +151,6 @@ main {
 
 .topnav.scrolled .nav-btn:hover {
     color: white !important;
-}
-
-.topnav.scrolled .nav-btn:hover {
     background: #1f3a5f;
 }
 
@@ -166,11 +163,10 @@ main {
     justify-content: center;
     background:
         linear-gradient(180deg, rgba(10, 25, 44, 0.45) 0%, rgba(10, 25, 44, 0.75) 100%),
-        url("/static/images/const-hero.jpg") center / cover no-repeat;
+       url("/static/images/homes.jpg") center / cover no-repeat;
     color: white;
     text-align: center;
     padding: 140px 24px 100px;
-    background-attachment: scroll;
 }
 
 .hero-inner {
@@ -184,6 +180,7 @@ main {
     line-height: 1.1;
     margin: 0;
     letter-spacing: 0.5px;
+    color: white;
     text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
 }
 
@@ -492,48 +489,13 @@ main {
     color: #64748b;
 }
 
-/* ===== Login and register forms ===== */
-form label {
-    display: block;
-    margin-top: 14px;
-    font-weight: 600;
-    font-size: 14px;
+.footer-link {
+    color: #cbd5e1;
+    text-decoration: underline;
 }
 
-form input {
-    width: 100%;
-    padding: 10px;
-    margin-top: 6px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 15px;
-}
-
-form input:focus {
-    outline: none;
-    border-color: #1f3a5f;
-    box-shadow: 0 0 0 3px rgba(31, 58, 95, 0.15);
-}
-
-form button {
-    margin-top: 20px;
-    padding: 11px 22px;
-    background: #1f3a5f;
+.footer-link:hover {
     color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-form button:hover {
-    background: #163050;
-}
-
-#message {
-    color: #b00020;
-    font-size: 14px;
 }
 
 /* ===== Small screens ===== */
@@ -574,12 +536,4 @@ form button:hover {
         opacity: 1;
         transform: none;
     }
-}
-.footer-link {
-    color: #cbd5e1;
-    text-decoration: underline;
-}
-
-.footer-link:hover {
-    color: white;
 }

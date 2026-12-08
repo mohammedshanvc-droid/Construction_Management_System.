@@ -14,7 +14,7 @@ body:has(.auth-page) header {
     padding: 80px 16px;
     background:
         linear-gradient(180deg, rgba(10, 25, 44, 0.65) 0%, rgba(10, 25, 44, 0.85) 100%),
-        url("/static/images/const-hero.jpg") center / cover no-repeat;
+        url("/static/images/login.jpg") center / cover no-repeat;
 }
 
 .auth-back {
