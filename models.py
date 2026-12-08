@@ -164,3 +164,22 @@ class Complaint(Base):
     project = relationship("Project")
     customer = relationship("Customer")
     updated_by = relationship("User")
+    
+    
+    
+    
+class Notification(Base):
+    __tablename__ = "notifications"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+
+    title = Column(String(150), nullable=False)
+    message = Column(String(500), nullable=False)
+
+    is_read = Column(Boolean, nullable=False, default=False)
+
+    created_at = Column(Date, nullable=False)
+
+    user = relationship("User")
+
