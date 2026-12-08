@@ -119,3 +119,18 @@ class ProgressUpdate(Base):
     created_by_id = Column(Integer, ForeignKey("users.id"), nullable=False)
 
     project = relationship("Project")
+
+
+
+class Material(Base):
+    __tablename__ = "materials"
+
+    id = Column(Integer, primary_key=True, index=True)
+    project_id = Column(Integer, ForeignKey("projects.id"), nullable=False)
+    name = Column(String(100), nullable=False)
+    quantity = Column(Integer, nullable=False)
+    unit = Column(String(20), nullable=False)
+    price = Column(Integer, nullable=False)
+    supplier = Column(String(100))
+
+    project = relationship("Project")

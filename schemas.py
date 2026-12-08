@@ -65,3 +65,12 @@ class ProgressUpdateCreate(BaseModel):
     title: str = Field(min_length=3, max_length=100)
     description: str = Field(min_length=5, max_length=500)
     update_date: date
+
+
+class MaterialCreate(BaseModel):
+    project_id: int
+    name: str = Field(min_length=2, max_length=100)
+    quantity: int = Field(gt=0)
+    unit: str = Field(min_length=1, max_length=20)
+    price: int = Field(ge=0)
+    supplier: Optional[str] = Field(default=None, max_length=100)
