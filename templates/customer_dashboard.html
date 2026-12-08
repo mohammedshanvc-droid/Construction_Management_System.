@@ -7,6 +7,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="/static/css/dashboard.css">
+<link rel="stylesheet" href="/static/css/complaints.css">
 {% endblock %}
 
 {% block content %}
@@ -18,6 +19,7 @@
             <a href="/customer/dashboard" class="active">My Project</a>
             <a href="/customer/payments-page">Payments</a>
             <a href="/customer/dashboard#materials">Materials</a>
+            <a href="/customer/dashboard#complaints">Complaints</a>
         </nav>
 
         <button id="logout-btn" class="dash-logout">Logout</button>
@@ -32,8 +34,22 @@
         </div>
 
         <div id="project-area"></div>
+
+        
+        <section id="complaints" class="complaints-section">
+            <div class="complaints-heading">
+                <p class="dash-eyebrow">Customer Support</p>
+                <h2>Complaints Management</h2>
+                <p>Submit an issue and track the response from our team.</p>
+            </div>
+
+            <div id="complaints-area">
+                Loading complaints...
+            </div>
+        </section>
     </section>
 </div>
 
 <script src="/static/js/customer_projects.js"></script>
+<script src="/static/js/customer_complaints.js"></script>
 {% endblock %}

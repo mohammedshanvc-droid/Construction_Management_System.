@@ -1,0 +1,204 @@
+
+/* Complaints Section */
+
+.complaints-section {
+    margin-top: 40px;
+    scroll-margin-top: 20px;
+}
+
+.complaints-heading {
+    margin-bottom: 24px;
+}
+
+.complaints-heading h2 {
+    margin-bottom: 10px;
+}
+
+.complaints-heading > p:last-child {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.complaint-form-card {
+    margin-bottom: 28px;
+}
+
+.complaint-form-card h3,
+.complaint-history h3 {
+    color: #1f3a5f;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 400;
+    margin: 0 0 20px;
+}
+
+#complaint-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#complaint-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 8px;
+}
+
+#complaint-form input,
+#complaint-form select,
+#complaint-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    background: white;
+}
+
+#complaint-form textarea {
+    resize: vertical;
+}
+
+#complaint-form input:focus,
+#complaint-form select:focus,
+#complaint-form textarea:focus {
+    outline: none;
+    border-color: #b8900f;
+    box-shadow: 0 0 0 3px rgba(240, 201, 77, 0.15);
+}
+
+#complaint-form button {
+    margin-top: 12px;
+    padding: 13px;
+    background: #13294b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#complaint-form button:hover {
+    background: #1f3a5f;
+}
+
+#complaint-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#complaint-message {
+    font-size: 14px;
+    margin: 8px 0 0;
+}
+
+.complaint-success {
+    color: #15803d;
+}
+
+.complaint-error {
+    color: #dc2626;
+}
+
+.complaint-history {
+    margin-top: 30px;
+}
+
+.complaint-card {
+    margin-bottom: 18px;
+    border-left: 4px solid #f0c94d;
+}
+
+.complaint-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 14px;
+}
+
+.complaint-card h3 {
+    color: #1f3a5f;
+    font-size: 18px;
+    margin: 0 0 7px;
+}
+
+.complaint-project,
+.complaint-date {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.complaint-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.complaint-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.complaint-progress {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.complaint-resolved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.complaint-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.complaint-card > p {
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.complaint-response {
+    background: #f8fafc;
+    border-radius: 6px;
+    padding: 14px;
+    margin-top: 18px;
+}
+
+.complaint-response strong {
+    color: #1f3a5f;
+    font-size: 14px;
+}
+
+.complaint-response p {
+    color: #475569;
+    font-size: 14px;
+    margin: 8px 0 0;
+    line-height: 1.5;
+}
+
+.complaint-empty {
+    color: #64748b;
+    font-size: 14px;
+    padding: 15px 0;
+}
+
+@media (max-width: 600px) {
+    .complaint-card-top {
+        flex-direction: column;
+    }
+
+    .complaint-status {
+        align-self: flex-start;
+    }
+}

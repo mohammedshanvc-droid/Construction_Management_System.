@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}Staff Dashboard{% endblock %}
@@ -6,15 +7,19 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="/static/css/dashboard.css">
+<link rel="stylesheet" href="/static/css/complaints.css">
 {% endblock %}
 
 {% block content %}
 <div class="dash-layout">
     <aside class="dash-sidebar">
         <div class="dash-brand">BuildRight<span>Staff Portal</span></div>
+
         <nav class="dash-menu">
             <a href="/staff/dashboard" class="active">My Projects</a>
+            <a href="#staff-complaints">Complaints</a>
         </nav>
+
         <button id="logout-btn" class="dash-logout">Logout</button>
     </aside>
 
@@ -28,8 +33,21 @@
 
         <p id="stage-message"></p>
         <div id="project-list"></div>
+
+        <section id="staff-complaints" class="complaints-section">
+            <div class="complaints-heading">
+                <p class="dash-eyebrow">Customer Support</p>
+                <h2>Manage Complaints</h2>
+                <p>View customer complaints and update their status.</p>
+            </div>
+
+            <div id="staff-complaints-area">
+                Loading complaints...
+            </div>
+        </section>
     </section>
 </div>
 
 <script src="/static/js/staff_projects.js"></script>
+<script src="/static/js/staff_complaints.js"></script>
 {% endblock %}

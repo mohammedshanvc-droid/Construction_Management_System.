@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}Admin Dashboard{% endblock %}
@@ -6,12 +7,14 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="/static/css/dashboard.css">
+<link rel="stylesheet" href="/static/css/complaints.css">
 {% endblock %}
 
 {% block content %}
 <div class="dash-layout">
     <aside class="dash-sidebar">
         <div class="dash-brand">BuildRight<span>Admin Panel</span></div>
+
         <nav class="dash-menu">
             <a href="/admin/dashboard-page" class="active">Overview</a>
             <a href="/admin/staff-page">Staff</a>
@@ -19,7 +22,9 @@
             <a href="/admin/projects-page">Projects</a>
             <a href="/admin/payments-page">Payments</a>
             <a href="/admin/materials-page">Materials</a>
+            <a href="#admin-complaints">Complaints</a>
         </nav>
+
         <button id="logout-btn" class="dash-logout">Logout</button>
     </aside>
 
@@ -37,10 +42,12 @@
                 <span class="stat-value" id="stat-projects">0</span>
                 <span class="stat-sub" id="stat-active">0 active</span>
             </div>
+
             <div class="stat-card">
                 <span class="stat-label">Customers</span>
                 <span class="stat-value" id="stat-customers">0</span>
             </div>
+
             <div class="stat-card">
                 <span class="stat-label">Staff</span>
                 <span class="stat-value" id="stat-staff">0</span>
@@ -52,14 +59,29 @@
                 <h3>Projects</h3>
                 <p>View and create projects on the <a href="/admin/projects-page">Projects page</a>.</p>
             </div>
+
             <div class="card-dash">
                 <h3>Staff</h3>
                 <p>Create and activate staff accounts on the <a href="/admin/staff-page">Staff page</a>.</p>
             </div>
         </div>
+
+        <!-- Admin Complaints Section -->
+        <section id="admin-complaints" class="complaints-section">
+            <div class="complaints-heading">
+                <p class="dash-eyebrow">Customer Support</p>
+                <h2>Complaints Management</h2>
+                <p>View and manage complaints from all customers.</p>
+            </div>
+
+            <div id="admin-complaints-area">
+                Loading complaints...
+            </div>
+        </section>
     </section>
 </div>
 
 <script src="/static/js/dashboard.js"></script>
 <script src="/static/js/admin_stats.js"></script>
+<script src="/static/js/admin_complaints.js"></script>
 {% endblock %}
