@@ -5,6 +5,7 @@ from database import get_database
 from models import User, Staff, ProjectAssignment, ProjectStage
 from schemas import StageUpdateRequest
 from utils.dependencies import require_role
+from utils.notifications import create_notification
 
 router = APIRouter(prefix="/staff", tags=["Staff"])
 
@@ -61,6 +62,12 @@ def update_my_stage(
         raise HTTPException(status_code=400, detail="Invalid stage status")
 
     stage.status = data.status
+    create_notification(
+        database,
+        stage.project.customer.user_id,
+        "Construction Stage Updated",
+        f"Stage '{stage.name}' for '{stage.project.name}' was updated to '{stage.status}'.",
+    )
     database.commit()
     return {"message": "Stage updated", "status": stage.status}
 

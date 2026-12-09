@@ -15,6 +15,7 @@ from models import (
 )
 from schemas import ComplaintCreate, ComplaintUpdate
 from utils.dependencies import require_role
+from utils.notifications import create_notification, notify_admins, notify_project_staff
 
 
 router = APIRouter(prefix="/complaints", tags=["Complaints"])
@@ -67,6 +68,17 @@ def create_complaint(
     )
 
     database.add(complaint)
+    notify_project_staff(
+        database,
+        project.id,
+        "New Customer Complaint",
+        f"{customer.full_name} submitted complaint '{data.title}' for {project.name}.",
+    )
+    notify_admins(
+        database,
+        "New Customer Complaint",
+        f"{customer.full_name} submitted complaint '{data.title}' for {project.name}.",
+    )
     database.commit()
     database.refresh(complaint)
 
@@ -170,6 +182,13 @@ def update_complaint(
     complaint.status = data.status
     complaint.response = data.response
     complaint.updated_by_id = user.id
+
+    create_notification(
+        database,
+        complaint.customer.user_id,
+        f"Complaint {complaint.status}",
+        f"Your complaint '{complaint.title}' for {complaint.project.name} was updated to '{complaint.status}'.",
+    )
 
     database.commit()
     database.refresh(complaint)

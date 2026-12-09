@@ -1,55 +1,269 @@
 
 {% extends "base.html" %}
 
-{% block title %}Customer Dashboard{% endblock %}
+{% block title %}Customer Dashboard | BuildRight{% endblock %}
 
 {% block role %}customer{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="/static/css/dashboard.css">
 <link rel="stylesheet" href="/static/css/complaints.css">
+<link rel="stylesheet" href="/static/css/customer_dashboard.css">
 {% endblock %}
 
 {% block content %}
-<div class="dash-layout">
-    <aside class="dash-sidebar">
-        <div class="dash-brand">BuildRight<span>Customer Portal</span></div>
 
-        <nav class="dash-menu">
-            <a href="/customer/dashboard" class="active">My Project</a>
-            <a href="/customer/payments-page">Payments</a>
-            <a href="/customer/dashboard#materials">Materials</a>
-            <a href="/customer/dashboard#complaints">Complaints</a>
-        </nav>
+<div class="customer-portal">
 
-        <button id="logout-btn" class="dash-logout">Logout</button>
-    </aside>
+    <section class="customer-landing" id="customer-landing">
 
-    <section class="dash-content">
-        <p class="dash-eyebrow">Overview</p>
-        <h2>Your home at a glance</h2>
+        <header class="customer-hero-header">
+            <div class="customer-hero-brand">
+                BuildRight
+                <span>CONSTRUCTIONS</span>
+            </div>
 
-        <div class="card-dash dash-welcome">
-            <p id="greeting">Loading your project...</p>
+            <div class="customer-hero-label">CUSTOMER PORTAL</div>
+        </header>
+
+        <div class="customer-hero-content">
+
+            <span class="customer-hero-tag">
+                YOUR HOME. YOUR DREAM. OUR COMMITMENT.
+            </span>
+
+            <h1>Creating Your Dream Home</h1>
+
+            <div class="customer-hero-line"></div>
+
+            <p>
+                Welcome to your personal construction dashboard.
+                Follow your project journey, track progress, manage
+                payments and stay connected with our team.
+            </p>
+
+            <button
+                type="button"
+                class="customer-explore-btn"
+                id="explore-dashboard-btn">
+                EXPLORE MY DASHBOARD
+                <span>→</span>
+            </button>
+
         </div>
 
-        <div id="project-area"></div>
+        <div class="customer-hero-bottom">
+            <span>BUILDRIGHT CUSTOMER EXPERIENCE</span>
+            <span class="customer-scroll-indicator">↓</span>
+        </div>
 
-        
-        <section id="complaints" class="complaints-section">
-            <div class="complaints-heading">
-                <p class="dash-eyebrow">Customer Support</p>
-                <h2>Complaints Management</h2>
-                <p>Submit an issue and track the response from our team.</p>
-            </div>
-
-            <div id="complaints-area">
-                Loading complaints...
-            </div>
-        </section>
     </section>
+
+
+    <section class="customer-app" id="customer-app">
+
+        <header class="customer-topbar">
+
+            <a href="/customer/dashboard" class="customer-brand">
+                BuildRight
+                <span>Customer Portal</span>
+            </a>
+
+            <div class="customer-topbar-right">
+                <span class="customer-account-label">
+                    MY ACCOUNT
+                </span>
+
+                <button
+                    type="button"
+                    id="logout-btn"
+                    class="customer-logout">
+                    Logout <span>↗</span>
+                </button>
+            </div>
+
+        </header>
+
+
+        <div class="customer-workspace">
+
+            <div class="customer-welcome-banner">
+                <div>
+                    <span class="customer-banner-tag">
+                        BUILDRIGHT CUSTOMER SPACE
+                    </span>
+
+                    <h1>Welcome to Your Dashboard</h1>
+
+                    <p>
+                        Everything about your dream home,
+                        organised in one place.
+                    </p>
+                </div>
+
+                <div class="customer-banner-decoration">
+                    <span>BR</span>
+                </div>
+            </div>
+
+
+            <nav class="customer-feature-nav">
+
+                <div class="customer-nav-heading">
+                    <span>YOUR WORKSPACE</span>
+                    <p>Manage your construction journey</p>
+                </div>
+
+                <div class="customer-nav-actions">
+
+                    <button
+                        type="button"
+                        class="customer-feature-btn active"
+                        data-panel="project-panel">
+                        <span class="customer-nav-icon">⌂</span>
+                        My Project
+                    </button>
+
+                    <button
+                        type="button"
+                        class="customer-feature-btn"
+                        data-panel="complaints-panel">
+                        <span class="customer-nav-icon">✉</span>
+                        Complaints
+                    </button>
+
+                    <button
+                        type="button"
+                        class="customer-feature-btn"
+                        onclick="window.location.href='/customer/payments-page'">
+                        <span class="customer-nav-icon">₹</span>
+                        Payments
+                    </button>
+
+                </div>
+
+            </nav>
+
+
+            <main class="customer-dashboard-content">
+
+                <section
+                    class="customer-feature-panel active"
+                    id="project-panel">
+
+                    <div class="customer-section-heading">
+                        <div>
+                            <span class="customer-heading-label">
+                                PROJECT OVERVIEW
+                            </span>
+
+                            <h2>My Construction Project</h2>
+
+                            <p>
+                                Stay updated with your home construction,
+                                monitor progress and explore project details.
+                            </p>
+                        </div>
+
+                        <div class="customer-heading-status">
+                            <span class="customer-status-dot"></span>
+                            Project Workspace
+                        </div>
+                    </div>
+
+
+                    <div class="customer-project-content">
+
+                        <div class="customer-intro-card">
+                            <div class="customer-intro-icon">⌂</div>
+
+                            <div>
+                                <span>YOUR DREAM HOME</span>
+                                <p id="greeting">
+                                    Loading your project...
+                                </p>
+                            </div>
+                        </div>
+
+                        <div id="project-area"></div>
+
+                    </div>
+
+                </section>
+
+
+                <section
+                    class="customer-feature-panel"
+                    id="complaints-panel">
+
+                    <div class="customer-section-heading">
+                        <div>
+                            <span class="customer-heading-label">
+                                CUSTOMER SUPPORT
+                            </span>
+
+                            <h2>Complaints & Support</h2>
+
+                            <p>
+                                Share your concerns and follow the
+                                responses from our construction team.
+                            </p>
+                        </div>
+
+                        <div class="customer-heading-status">
+                            <span class="customer-status-dot"></span>
+                            Support Centre
+                        </div>
+                    </div>
+
+                    <section class="complaints-section">
+
+                        <div class="customer-intro-card">
+                            <div class="customer-intro-icon">✉</div>
+
+                            <div>
+                                <span>WE ARE HERE TO HELP</span>
+                                <p>
+                                    Submit a complaint and track its status.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div id="complaints-area">
+                            Loading complaints...
+                        </div>
+
+                    </section>
+
+                </section>
+
+            </main>
+
+        </div>
+
+
+        <footer class="customer-footer">
+            <div>
+                <strong>BuildRight</strong>
+                <span>CONSTRUCTIONS</span>
+            </div>
+
+            <p>
+                Building dreams with trust and quality.
+            </p>
+
+            <small>
+                © 2026 BuildRight Constructions. All rights reserved.
+            </small>
+        </footer>
+
+    </section>
+
 </div>
 
+
+<script src="/static/js/customer_dashboard_ui.js"></script>
 <script src="/static/js/customer_projects.js"></script>
 <script src="/static/js/customer_complaints.js"></script>
+
 {% endblock %}

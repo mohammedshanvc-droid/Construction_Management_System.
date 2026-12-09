@@ -5,6 +5,7 @@ from database import get_database
 from models import User, Project, Staff, ProjectAssignment
 from schemas import ProjectUpdateRequest, AssignStaffRequest
 from utils.dependencies import require_role
+from utils.notifications import create_notification
 
 router = APIRouter(prefix="/admin/projects", tags=["Admin Projects"])
 
@@ -98,6 +99,12 @@ def assign_staff(
         raise HTTPException(status_code=400, detail="Staff already assigned to this project")
 
     database.add(ProjectAssignment(project_id=project_id, staff_id=data.staff_id))
+    create_notification(
+        database,
+        staff_row.user_id,
+        "New Project Assignment",
+        f"You have been assigned to project '{project.name}' at {project.location}.",
+    )
     database.commit()
     return {"message": "Staff assigned"}
 

@@ -57,6 +57,14 @@ def list_materials(
         customer_row = database.query(Customer).filter(Customer.user_id == user.id).first()
         if not customer_row or project.customer_id != customer_row.id:
             raise HTTPException(status_code=403, detail="Not your project")
+    elif user.role == "staff":
+        staff_row = database.query(Staff).filter(Staff.user_id == user.id).first()
+        assigned = staff_row and database.query(ProjectAssignment).filter(
+            ProjectAssignment.project_id == project.id,
+            ProjectAssignment.staff_id == staff_row.id,
+        ).first()
+        if not assigned:
+            raise HTTPException(status_code=403, detail="You are not assigned to this project")
 
     materials = database.query(Material).filter(Material.project_id == project_id).all()
     return [

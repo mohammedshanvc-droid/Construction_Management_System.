@@ -1,14 +1,14 @@
-from database import sessionlocal
+from database import SessionLocal
 from models import User
 from utils.security import hash_password
 
-database=sessionlocal()
+database = SessionLocal()
 
 try:
-    if database.query(User).filter(User.role=="admin").first():
+    if database.query(User).filter(User.role == "admin").first():
         print("An admin account already exists")
     else:
-        admin=User(
+        admin = User(
             username="admin",
             email="admin@construction.local",
             password_hash=hash_password("admin@123"),
@@ -16,7 +16,7 @@ try:
         )
         database.add(admin)
         database.commit()
-        print("Admin created: username=admin,passeord=admin@123")
-        
+        print("Admin created: username=admin, password=admin@123")
+
 finally:
     database.close()

@@ -1,42 +1,115 @@
 
 {% extends "base.html" %}
 
-{% block title %}My Payments{% endblock %}
+{% block title %}My Payments | BuildRight{% endblock %}
 
 {% block role %}customer{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="/static/css/dashboard.css">
+<link rel="stylesheet" href="/static/css/customer_dashboard.css">
 {% endblock %}
 
 {% block content %}
-<div class="dash-layout">
 
-    <aside class="dash-sidebar">
-        <div class="dash-brand">BuildRight<span>Customer Portal</span></div>
+<div class="customer-portal customer-payments-page">
 
-        <nav class="dash-menu">
-            <a href="/customer/dashboard">My Project</a>
-            <a href="/customer/payments-page" class="active">Payments</a>
-        </nav>
+    <header class="customer-topbar">
 
-        <button id="logout-btn" class="dash-logout">Logout</button>
-    </aside>
+        <a href="/customer/dashboard" class="customer-brand">
+            BuildRight
+            <span>Customer Portal</span>
+        </a>
 
-    <section class="dash-content">
+        <div class="customer-topbar-right">
 
-        <p class="dash-eyebrow">Finance Overview</p>
-        <h2>My Payments</h2>
+            <a href="/customer/dashboard" class="payments-back-link">
+                ← My Dashboard
+            </a>
 
-        <div class="card-dash dash-welcome">
-            <p>View your project payment requests and their current status.</p>
+            <button
+                type="button"
+                id="logout-btn"
+                class="customer-logout">
+                Logout
+            </button>
+
         </div>
 
-        <div class="card-dash">
-            <h3>Payment History</h3>
+    </header>
+
+
+    <main class="customer-workspace">
+
+        <section class="customer-welcome-banner payments-banner">
+
+            <div>
+                <span class="customer-banner-tag">
+                    FINANCIAL OVERVIEW
+                </span>
+
+                <h1>My Payments</h1>
+
+                <p>
+                    Track your construction payments, review payment
+                    requests and monitor their current status.
+                </p>
+            </div>
+
+            <div class="customer-banner-decoration">
+                ₹
+            </div>
+
+        </section>
+
+
+        <section class="payments-intro">
+
+            <div class="payments-intro-icon">₹</div>
+
+            <div>
+                <span>PAYMENT MANAGEMENT</span>
+
+                <h2>Your Payment History</h2>
+
+                <p>
+                    All payment requests related to your construction
+                    project are available below.
+                </p>
+            </div>
+
+        </section>
+
+
+        <section class="payments-history-card">
+
+            <div class="payments-card-heading">
+
+                <div>
+                    <span class="customer-heading-label">
+                        TRANSACTION RECORDS
+                    </span>
+
+                    <h2>Payment History</h2>
+
+                    <p>
+                        View payment amounts, payment titles and
+                        verification status.
+                    </p>
+                </div>
+
+                <div class="payments-record-label">
+                    <span></span>
+                    Payment Records
+                </div>
+
+            </div>
+
 
             <div class="payment-table-wrapper">
-                <table class="staff-table">
+
+                <table class="staff-table payments-table">
+
                     <thead>
                         <tr>
                             <th>Project</th>
@@ -48,17 +121,55 @@
                     </thead>
 
                     <tbody id="customer-payments-body">
+
                         <tr>
-                            <td colspan="5">Loading your payments...</td>
+                            <td colspan="5">
+                                Loading your payments...
+                            </td>
                         </tr>
+
                     </tbody>
+
                 </table>
+
             </div>
+
+        </section>
+
+
+        <div class="payments-help">
+            <span>NEED ASSISTANCE?</span>
+
+            <p>
+                If you have a question about a payment, please contact
+                our construction team.
+            </p>
+
+            <a href="/customer/dashboard">
+                Return to Dashboard →
+            </a>
         </div>
 
-    </section>
+    </main>
+
+
+    <footer class="customer-footer">
+
+        <div>
+            <strong>BuildRight</strong>
+            <span>CONSTRUCTIONS</span>
+        </div>
+
+        <p>Building dreams with trust and quality.</p>
+
+        <small>
+            © 2026 BuildRight Constructions. All rights reserved.
+        </small>
+
+    </footer>
+
 </div>
 
-
 <script src="/static/js/customer_payments.js"></script>
+
 {% endblock %}

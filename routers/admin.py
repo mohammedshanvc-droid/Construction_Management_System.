@@ -2,9 +2,10 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from database import get_database
-from models import User, Staff, Customer, Project, ProjectStage
+from models import User, Staff, Customer, Project, ProjectStage, Payment, Complaint
 from schemas import StaffCreateRequest, ProjectCreateRequest, StageUpdateRequest
 from utils.dependencies import require_role
+from utils.notifications import create_notification
 from utils.security import hash_password
 
 router = APIRouter(prefix="/admin", tags=["Admin"])
@@ -53,7 +54,24 @@ def admin_stats(
         "staff": database.query(Staff).count(),
         "projects": database.query(Project).count(),
         "active_projects": database.query(Project).filter(Project.status == "Active").count(),
+        "pending_payments": database.query(Payment).filter(Payment.status == "Pending").count(),
+        "open_complaints": database.query(Complaint).filter(Complaint.status.in_(["Pending", "In Progress"])).count(),
     }
+
+
+@router.patch("/customers/{customer_id}/status")
+def set_customer_status(
+    customer_id: int,
+    active: bool,
+    user: User = Depends(require_role("admin")),
+    database: Session = Depends(get_database),
+):
+    customer_row = database.query(Customer).filter(Customer.id == customer_id).first()
+    if not customer_row:
+        raise HTTPException(status_code=404, detail="Customer not found")
+    customer_row.user.is_active = active
+    database.commit()
+    return {"message": "Customer status updated", "is_active": active}
 
 
 @router.get("/customers")
@@ -182,6 +200,12 @@ def create_project(
     database.add(project)
     database.flush()
     create_default_stages(database, project.id)
+    create_notification(
+        database,
+        customer.user_id,
+        "New Project Created",
+        f"Your project '{project.name}' at {project.location} has been created ({project.status}).",
+    )
     database.commit()
     return {"message": "Project created", "id": project.id}
 
@@ -235,5 +259,11 @@ def update_stage(
     if data.status not in STAGE_STATUSES:
         raise HTTPException(status_code=400, detail="Invalid stage status")
     stage.status = data.status
+    create_notification(
+        database,
+        stage.project.customer.user_id,
+        "Construction Stage Updated",
+        f"Stage '{stage.name}' for '{stage.project.name}' is now '{stage.status}'.",
+    )
     database.commit()
     return {"message": "Stage updated", "status": stage.status}

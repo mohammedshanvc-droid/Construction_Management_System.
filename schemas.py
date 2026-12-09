@@ -92,3 +92,10 @@ class ComplaintUpdate(BaseModel):
         default=None,
         max_length=1000
     )
+
+
+class NotificationCreate(BaseModel):
+    target: str = Field(pattern="^(user|customers|staff|all)$")
+    user_id: Optional[int] = None
+    title: str = Field(min_length=3, max_length=150)
+    message: str = Field(min_length=5, max_length=500)
