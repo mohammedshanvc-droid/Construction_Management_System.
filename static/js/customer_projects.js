@@ -58,12 +58,12 @@
         }
 
         return updates.map((u) => `
-            <div style="border-left:3px solid #f0c94d; padding:8px 14px; margin-bottom:14px">
-                <strong style="color:#1f3a5f">${escapeHtml(u.title)}</strong>
-                <span style="color:#64748b; font-size:13px; margin-left:8px">
+            <div style="border-left:3px solid #e9c46a; padding:10px 14px; margin-bottom:14px; background:#fbfcfb; border-radius:0 6px 6px 0;">
+                <strong style="color:#142d25">${escapeHtml(u.title)}</strong>
+                <span style="color:#758078; font-size:13px; margin-left:8px">
                     ${escapeHtml(u.update_date)}
                 </span>
-                <p style="margin:6px 0 0; color:#334155">
+                <p style="margin:6px 0 0; color:#26372f">
                     ${escapeHtml(u.description)}
                 </p>
             </div>
@@ -139,6 +139,46 @@
         }
     }
 
+    function renderProjectImages(images) {
+        if (images.length === 0) {
+            return `<p>No house or property photos have been uploaded yet.</p>`;
+        }
+
+        return `
+            <div class="property-gallery">
+                ${images.map((img) => `
+                    <div class="property-photo-card">
+                        <a href="${escapeHtml(img.image_url)}" target="_blank" rel="noopener" class="property-photo-link">
+                            <img src="${escapeHtml(img.image_url)}" alt="${escapeHtml(img.title)}" class="property-photo-img">
+                        </a>
+                        <div class="property-photo-meta">
+                            <strong>${escapeHtml(img.title)}</strong>
+                            <small>Uploaded: ${escapeHtml(img.uploaded_at)}</small>
+                        </div>
+                    </div>
+                `).join("")}
+            </div>
+        `;
+    }
+
+    async function loadProjectImages(projectId, container) {
+        try {
+            const response = await fetch(`/project-images/project/${projectId}`, {
+                headers: { Authorization: `Bearer ${token}` },
+            });
+
+            if (!response.ok) {
+                container.innerHTML = `<p>Could not load property photos (${response.status}).</p>`;
+                return;
+            }
+
+            const images = await response.json();
+            container.innerHTML = renderProjectImages(images);
+        } catch {
+            container.innerHTML = `<p>Could not connect to the server.</p>`;
+        }
+    }
+
     function renderProject(p) {
         return `
             <div class="card-dash" style="margin-bottom:24px">
@@ -171,6 +211,13 @@
                 <h3>Materials used</h3>
                 <div class="materials-container" data-project="${p.id}">
                     Loading materials...
+                </div>
+            </div>
+
+            <div class="card-dash" style="margin-top:24px">
+                <h3>House &amp; Property Photos</h3>
+                <div class="photos-container" data-project="${p.id}">
+                    Loading photos...
                 </div>
             </div>
         `;
@@ -213,6 +260,10 @@
 
             area.querySelectorAll(".materials-container").forEach((container) => {
                 loadMaterials(container.dataset.project, container);
+            });
+
+            area.querySelectorAll(".photos-container").forEach((container) => {
+                loadProjectImages(container.dataset.project, container);
             });
         } catch {
             greeting.textContent = "Could not connect to the server.";

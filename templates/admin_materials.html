@@ -1,79 +1,115 @@
 {% extends "base.html" %}
 
-{% block title %}Materials{% endblock %}
+{% block title %}Material Management | BuildRight{% endblock %}
 
 {% block role %}admin{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="/static/css/dashboard.css">
+<link rel="stylesheet" href="/static/css/portal.css">
 {% endblock %}
 
 {% block content %}
-<div class="dash-layout">
-    <aside class="dash-sidebar">
-        <div class="dash-brand">BuildRight<span>Admin Panel</span></div>
-        <nav class="dash-menu">
-            <a href="/admin/dashboard-page">Overview</a>
-            <a href="/admin/staff-page">Staff</a>
-            <a href="/admin/customers-page">Customers</a>
-            <a href="/admin/projects-page">Projects</a>
-            <a href="/admin/payments-page">Payments</a>
-            <a href="/admin/materials-page" class="active">Materials</a>
-        </nav>
-        <button id="logout-btn" class="dash-logout">Logout</button>
-    </aside>
+<div class="portal-shell">
+    {% include "partials/admin_topbar.html" %}
 
-    <section class="dash-content">
-        <p class="dash-eyebrow">Material management</p>
-        <h2>Materials used on projects</h2>
-
-        <div class="card-dash" style="margin-bottom:24px">
-            <h3>Add a material</h3>
-            <form id="material-form">
-                <label for="m_project">Project</label>
-                <select id="m_project" required>
-                    <option value="">Loading projects...</option>
-                </select>
-
-                <label for="m_name">Material name</label>
-                <input type="text" id="m_name" required minlength="2" maxlength="100" placeholder="e.g. Cement">
-
-                <label for="m_quantity">Quantity</label>
-                <input type="number" id="m_quantity" required min="1">
-
-                <label for="m_unit">Unit</label>
-                <input type="text" id="m_unit" required maxlength="20" placeholder="e.g. bags, kg, cft">
-
-                <label for="m_price">Price (in rupees)</label>
-                <input type="number" id="m_price" required min="0">
-
-                <label for="m_supplier">Supplier</label>
-                <input type="text" id="m_supplier" maxlength="100">
-
-                <button type="submit">Add material</button>
-            </form>
-            <p id="material-message"></p>
+    <div class="portal-workspace">
+        <div class="portal-welcome-banner">
+            <div>
+                <span class="portal-banner-tag">Site Inventory</span>
+                <h1>Material Management</h1>
+                <p>Record construction materials, track quantities and suppliers, and monitor project material expenses.</p>
+            </div>
+            <div class="portal-banner-decoration">
+                <span>BR</span>
+            </div>
         </div>
 
-        <div class="card-dash">
-            <h3>Materials for the selected project</h3>
-            <table class="staff-table">
-                <thead>
-                    <tr>
-                        <th>Material</th>
-                        <th>Quantity</th>
-                        <th>Unit</th>
-                        <th>Price</th>
-                        <th>Supplier</th>
-                    </tr>
-                </thead>
-                <tbody id="material-body">
-                    <tr><td colspan="5">Select a project to see its materials.</td></tr>
-                </tbody>
-            </table>
+        {% set active_nav = "materials" %}
+        {% include "partials/admin_nav.html" %}
+
+        <div class="portal-content">
+            <div class="portal-section-heading">
+                <div>
+                    <span class="portal-heading-label">Resource Tracking</span>
+                    <h2>Materials Used on Projects</h2>
+                    <p>Materials added here are also visible to the customer on their project dashboard for complete transparency.</p>
+                </div>
+                <div class="portal-heading-status">
+                    <span class="portal-status-dot"></span>
+                    Material Log
+                </div>
+            </div>
+
+            <div class="card-dash">
+                <h3>Add a Material</h3>
+                <form id="material-form">
+                    <div class="portal-form-grid">
+                        <div>
+                            <label for="m_project">Project</label>
+                            <select id="m_project" required>
+                                <option value="">Loading projects...</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="m_name">Material name</label>
+                            <input type="text" id="m_name" required minlength="2" maxlength="100" placeholder="e.g. OPC Cement">
+                        </div>
+
+                        <div>
+                            <label for="m_quantity">Quantity</label>
+                            <input type="number" id="m_quantity" required min="1" placeholder="e.g. 120">
+                        </div>
+
+                        <div>
+                            <label for="m_unit">Unit</label>
+                            <input type="text" id="m_unit" required maxlength="20" placeholder="e.g. bags, kg, cft">
+                        </div>
+
+                        <div>
+                            <label for="m_price">Price (in rupees)</label>
+                            <input type="number" id="m_price" required min="0" placeholder="e.g. 48000">
+                        </div>
+
+                        <div>
+                            <label for="m_supplier">Supplier</label>
+                            <input type="text" id="m_supplier" maxlength="100" placeholder="e.g. Malabar Traders">
+                        </div>
+                    </div>
+
+                    <button type="submit">Add material</button>
+                </form>
+                <p id="material-message"></p>
+            </div>
+
+            <div class="card-dash">
+                <div class="notif-toolbar" style="flex-wrap:wrap;">
+                    <h3 style="margin:0;">Materials for the Selected Project</h3>
+                    <span class="portal-badge badge-neutral" id="material-total">Total: &#8377; 0</span>
+                </div>
+                <div class="portal-table-wrap">
+                    <table class="staff-table">
+                        <thead>
+                            <tr>
+                                <th>Material</th>
+                                <th>Quantity</th>
+                                <th>Unit</th>
+                                <th>Price</th>
+                                <th>Supplier</th>
+                            </tr>
+                        </thead>
+                        <tbody id="material-body">
+                            <tr><td colspan="5">Select a project to see its materials.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
-    </section>
+    </div>
+
+    {% include "partials/portal_footer.html" %}
 </div>
 
 <script src="/static/js/admin_materials.js"></script>
+<script src="/static/js/notifications_ui.js"></script>
 {% endblock %}

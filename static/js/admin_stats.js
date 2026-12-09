@@ -14,6 +14,11 @@
         document.getElementById("stat-customers").textContent = data.customers;
         document.getElementById("stat-staff").textContent = data.staff;
         document.getElementById("stat-active").textContent = `${data.active_projects} active`;
+
+        const pendingEl = document.getElementById("stat-pending-payments");
+        const complaintsEl = document.getElementById("stat-open-complaints");
+        if (pendingEl) pendingEl.textContent = data.pending_payments ?? 0;
+        if (complaintsEl) complaintsEl.textContent = data.open_complaints ?? 0;
     }
 
     loadStats();

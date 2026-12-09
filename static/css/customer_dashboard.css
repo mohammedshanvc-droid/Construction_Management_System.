@@ -1,6 +1,4 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
-
 :root {
     --green-dark: #142d25;
     --green-main: #214b3c;
@@ -17,7 +15,7 @@
 body:has(.customer-portal) {
     margin: 0;
     background: var(--page-bg);
-    font-family: 'DM Sans', sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     color: var(--text-dark);
 }
 
@@ -72,7 +70,7 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
 
 .customer-hero-brand {
     color: var(--white);
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 29px;
     font-weight: 700;
     text-align: left;
@@ -82,18 +80,18 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     display: block;
     margin-top: 5px;
     color: var(--gold);
-    font-family: 'DM Sans', sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 4px;
-}
+    letter-spacing: 0.2px;
+    }
 
 .customer-hero-label {
     color: var(--white);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 3px;
-}
+    letter-spacing: 0.2px;
+    }
 
 .customer-hero-content {
     position: relative;
@@ -111,15 +109,15 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     color: var(--gold);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 4px;
-}
+    letter-spacing: 0.2px;
+    }
 
 .customer-hero-content h1 {
     margin: 0;
     color: var(--white);
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: clamp(43px, 6vw, 82px);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.15;
     text-shadow: 0 4px 25px rgba(0,0,0,.35);
 }
@@ -150,10 +148,10 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     border-radius: 3px;
     background: var(--gold);
     color: var(--green-dark);
-    font-family: 'DM Sans', sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1.5px;
+    letter-spacing: 0.2px;
     cursor: pointer;
     transition: all .3s ease;
 }
@@ -184,8 +182,8 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     justify-content: space-between;
     color: rgba(255,255,255,.75);
     font-size: 9px;
-    letter-spacing: 2px;
-}
+    letter-spacing: 0.2px;
+    }
 
 .customer-scroll-indicator {
     color: var(--gold);
@@ -219,7 +217,7 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
 
 .customer-brand {
     color: var(--green-dark);
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 27px;
     font-weight: 700;
     text-decoration: none;
@@ -229,12 +227,11 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     display: block;
     margin-top: 3px;
     color: var(--text-muted);
-    font-family: 'DM Sans', sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-}
+    letter-spacing: 0.2px;
+    }
 
 .customer-topbar-right {
     display: flex;
@@ -246,8 +243,8 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     color: var(--text-muted);
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 2px;
-}
+    letter-spacing: 0.2px;
+    }
 
 .customer-logout {
     padding: 11px 22px;
@@ -255,7 +252,7 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     border-radius: 4px;
     background: transparent;
     color: var(--green-dark);
-    font-family: 'DM Sans', sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -291,7 +288,9 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     overflow: hidden;
     box-sizing: border-box;
     border-radius: 8px;
-    background: linear-gradient(110deg, rgba(20,45,37,.98), rgba(33,75,60,.93));
+    background:
+        linear-gradient(110deg, rgba(14, 34, 27, 0.90), rgba(24, 58, 46, 0.80)),
+        url("/static/images/homes.jpg") center 55% / cover no-repeat;
     color: var(--white);
 }
 
@@ -299,15 +298,15 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     color: var(--gold);
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 3px;
-}
+    letter-spacing: 0.2px;
+    }
 
 .customer-welcome-banner h1 {
     margin: 15px 0 10px;
     color: var(--white);
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: clamp(28px, 4vw, 42px);
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .customer-welcome-banner p {
@@ -327,7 +326,7 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     border: 1px solid rgba(233,196,106,.35);
     border-radius: 50%;
     color: rgba(233,196,106,.55);
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 48px;
     transform: rotate(-12deg);
 }
@@ -348,8 +347,8 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     color: var(--gold-dark);
     font-size: 9px;
     font-weight: 800;
-    letter-spacing: 2px;
-}
+    letter-spacing: 0.2px;
+    }
 
 .customer-nav-heading p {
     margin: 6px 0 0;
@@ -372,7 +371,7 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     border-radius: 4px;
     background: var(--white);
     color: var(--green-dark);
-    font-family: 'DM Sans', sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -428,15 +427,15 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     color: var(--gold-dark);
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: 2.5px;
-}
+    letter-spacing: 0.2px;
+    }
 
 .customer-section-heading h2 {
     margin: 10px 0;
     color: var(--green-dark);
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 34px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .customer-section-heading p {
@@ -504,8 +503,8 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     color: var(--gold-dark);
     font-size: 9px;
     font-weight: 800;
-    letter-spacing: 1.5px;
-}
+    letter-spacing: 0.2px;
+    }
 
 .customer-intro-card p {
     margin: 5px 0 0;
@@ -623,8 +622,8 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
 
 .customer-portal .complaints-heading h2 {
     color: var(--green-dark);
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 500;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-weight: 600;
 }
 
 .customer-portal input,
@@ -649,7 +648,7 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
 .customer-footer div strong {
     display: block;
     color: var(--white);
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 22px;
 }
 
@@ -659,8 +658,8 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     color: var(--gold);
     font-size: 8px;
     font-weight: 700;
-    letter-spacing: 3px;
-}
+    letter-spacing: 0.2px;
+    }
 
 .customer-footer p {
     font-size: 12px;
@@ -710,7 +709,7 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
 
     .customer-hero-label {
         font-size: 8px;
-        letter-spacing: 1px;
+        letter-spacing: 0.2px;
     }
 
     .customer-hero-content h1 {
@@ -719,7 +718,7 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
 
     .customer-hero-tag {
         font-size: 8px;
-        letter-spacing: 2px;
+        letter-spacing: 0.2px;
     }
 
     .customer-hero-content p {
@@ -843,30 +842,32 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
 /* Payments heading */
 
 .customer-payments-page .payments-banner {
-    display: block;
-    min-height: auto;
-    padding: 0;
-    margin-bottom: 35px;
-    overflow: visible;
-    background: transparent;
-    color: var(--text-dark);
+    display: flex;
+    min-height: 196px;
+    padding: 40px 44px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    background:
+        linear-gradient(110deg, rgba(14, 34, 27, 0.90), rgba(24, 58, 46, 0.80)),
+        url("/static/images/homes.jpg") center 55% / cover no-repeat;
+    color: var(--white);
 }
 
 .customer-payments-page .payments-banner h1 {
-    margin: 10px 0;
-    color: var(--green-dark);
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 36px;
-    font-weight: 500;
+    margin: 12px 0 8px;
+    color: var(--white);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: clamp(28px, 3.8vw, 40px);
+    font-weight: 600;
 }
 
 .customer-payments-page .payments-banner p {
-    color: var(--text-muted);
-    font-size: 13px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
 }
 
 .customer-payments-page .customer-banner-decoration {
-    display: none;
+    display: flex;
 }
 
 /* Payments introduction */
@@ -886,16 +887,29 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
 .customer-payments-page .payments-intro-icon {
     width: 48px;
     height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 22px;
     background: var(--green-soft);
     color: var(--green-main);
 }
 
+.customer-payments-page .payments-intro span {
+    color: var(--gold-dark);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    }
+
 .customer-payments-page .payments-intro h2 {
     margin: 5px 0;
     color: var(--green-dark);
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 22px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .customer-payments-page .payments-intro p {
@@ -921,9 +935,9 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
 .customer-payments-page .payments-card-heading h2 {
     margin: 8px 0;
     color: var(--green-dark);
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 25px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .customer-payments-page .payments-card-heading p {
@@ -950,8 +964,8 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     background: var(--green-soft);
     color: var(--green-dark);
     font-size: 11px;
-    letter-spacing: 1px;
-}
+    letter-spacing: 0.2px;
+    }
 
 .customer-payments-page .payments-table td {
     padding: 15px 14px;
@@ -966,23 +980,29 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
 
 /* Payment status badges */
 
+.customer-portal .payment-status,
 .customer-payments-page .payment-status {
+    display: inline-block;
     padding: 6px 12px;
     border-radius: 30px;
     font-size: 10px;
     font-weight: 700;
+    white-space: nowrap;
 }
 
+.customer-portal .status-paid,
 .customer-payments-page .status-paid {
     background: #e0f3e6;
     color: #247344;
 }
 
+.customer-portal .status-pending,
 .customer-payments-page .status-pending {
-    background: #edf3e8;
-    color: #547343;
+    background: #fef3c7;
+    color: #92400e;
 }
 
+.customer-portal .status-rejected,
 .customer-payments-page .status-rejected {
     background: #fde7e7;
     color: #a83d3d;
@@ -1003,8 +1023,8 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
     color: var(--gold-dark);
     font-size: 9px;
     font-weight: 800;
-    letter-spacing: 2px;
-}
+    letter-spacing: 0.2px;
+    }
 
 .customer-payments-page .payments-help p {
     color: var(--text-muted);
@@ -1070,4 +1090,208 @@ body:has(.customer-portal) header:not(.customer-hero-header):not(.customer-topba
         padding: 18px;
         align-items: flex-start;
     }
+}
+
+/* ==========================================
+   CUSTOMER NOTIFICATIONS & PAYMENT SUMMARY
+   ========================================== */
+
+.customer-notif-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--green-dark);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.customer-notif-badge[hidden] {
+    display: none;
+}
+
+.customer-notif-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.customer-notif-btn {
+    padding: 9px 16px;
+    border: 1px solid var(--green-dark);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--green-dark);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.customer-notif-btn:hover {
+    background: var(--green-dark);
+    color: var(--white);
+}
+
+.customer-notif-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.customer-notif-card {
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.customer-notif-card.unread {
+    border-left-color: var(--gold);
+    background: #fbfdf9;
+}
+
+.customer-notif-card h3 {
+    margin: 0 0 6px;
+    color: var(--green-dark);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.customer-notif-card p {
+    margin: 0 0 8px;
+    color: var(--text-dark);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.customer-notif-card small {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.customer-payments-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.customer-payments-summary .stat-card {
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 7px;
+    background: var(--white);
+    box-shadow: 0 4px 18px rgba(20,50,35,.035);
+}
+
+.customer-payments-summary .stat-label {
+    display: block;
+    color: var(--gold-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    }
+
+.customer-payments-summary .stat-value {
+    display: block;
+    margin-top: 8px;
+    color: var(--green-dark);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.customer-payments-page .payments-card-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.customer-payments-page .payments-record-label {
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.customer-payments-page .payments-record-label span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #5b9b71;
+}
+
+@media (max-width: 600px) {
+    .customer-notif-card {
+        flex-direction: column;
+    }
+}
+
+/* PROPERTY PHOTO GALLERY */
+.property-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 18px;
+    margin-top: 14px;
+}
+
+.property-photo-card {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+}
+
+.property-photo-link {
+    display: block;
+    background: #eef3ef;
+}
+
+.property-photo-img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    display: block;
+}
+
+.property-photo-meta {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.property-photo-meta strong {
+    color: var(--green-dark);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.property-photo-meta small {
+    color: var(--text-muted);
+    font-size: 12px;
 }

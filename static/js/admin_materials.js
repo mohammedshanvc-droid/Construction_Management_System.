@@ -9,6 +9,10 @@
     const form = document.getElementById("material-form");
     const message = document.getElementById("material-message");
     const body = document.getElementById("material-body");
+    const totalEl = document.getElementById("material-total");
+
+    const params = new URLSearchParams(window.location.search);
+    const initialProjectId = params.get("project_id");
 
     const authHeaders = () => ({
         Authorization: `Bearer ${token}`,
@@ -22,7 +26,7 @@
     }
 
     function setMessage(text, ok) {
-        message.style.color = ok ? "#15803d" : "#b00020";
+        message.style.color = ok ? "#247344" : "#a83d3d";
         message.textContent = text;
     }
 
@@ -46,12 +50,20 @@
         projectSelect.innerHTML = `<option value="">Choose a project</option>` + rows
             .map((p) => `<option value="${p.id}">${escapeHtml(p.name)} (${escapeHtml(p.customer_name)})</option>`)
             .join("");
+
+        if (initialProjectId) {
+            projectSelect.value = initialProjectId;
+            if (projectSelect.value) {
+                loadMaterials();
+            }
+        }
     }
 
     async function loadMaterials() {
         const projectId = projectSelect.value;
         if (!projectId) {
             body.innerHTML = `<tr><td colspan="5">Select a project to see its materials.</td></tr>`;
+            if (totalEl) totalEl.textContent = "Total: ₹ 0";
             return;
         }
         const response = await fetch(`/materials/project/${projectId}`, { headers: authHeaders() });
@@ -60,6 +72,9 @@
             return;
         }
         const rows = await response.json();
+        const totalCost = rows.reduce((sum, m) => sum + Number(m.price || 0), 0);
+        if (totalEl) totalEl.textContent = `Total: ₹ ${totalCost.toLocaleString("en-IN")}`;
+
         if (rows.length === 0) {
             body.innerHTML = `<tr><td colspan="5">No materials recorded for this project yet.</td></tr>`;
             return;
@@ -67,10 +82,10 @@
         body.innerHTML = rows.map((m) => `
             <tr>
                 <td>${escapeHtml(m.name)}</td>
-                <td>${m.quantity}</td>
+                <td>${Number(m.quantity).toLocaleString("en-IN")}</td>
                 <td>${escapeHtml(m.unit)}</td>
                 <td>&#8377; ${Number(m.price).toLocaleString("en-IN")}</td>
-                <td>${escapeHtml(m.supplier)}</td>
+                <td>${escapeHtml(m.supplier || "Not specified")}</td>
             </tr>`).join("");
     }
 
@@ -79,12 +94,13 @@
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
         message.textContent = "";
+        const selectedProject = projectSelect.value;
 
         const response = await fetch("/materials", {
             method: "POST",
             headers: authHeaders(),
             body: JSON.stringify({
-                project_id: Number(projectSelect.value),
+                project_id: Number(selectedProject),
                 name: document.getElementById("m_name").value,
                 quantity: Number(document.getElementById("m_quantity").value),
                 unit: document.getElementById("m_unit").value,
@@ -104,7 +120,7 @@
 
         setMessage("Material added.", true);
         form.reset();
-        projectSelect.value = data.project_id ?? projectSelect.value;
+        projectSelect.value = selectedProject;
         loadMaterials();
     });
 

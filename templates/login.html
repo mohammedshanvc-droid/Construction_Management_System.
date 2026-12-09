@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Login{% endblock %}
+{% block title %}Login | BuildRight{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="/static/css/auth.css">
@@ -8,22 +8,33 @@
 
 {% block content %}
 <div class="auth-page">
-    <a href="/" class="auth-back">&larr; Back to home</a>
+    <div class="auth-topbar">
+        <a href="/" class="auth-brand">
+            BuildRight
+            <span>Constructions</span>
+        </a>
+        <a href="/" class="auth-back">&larr; Back to home</a>
+    </div>
+
     <section class="auth-card">
-        <p class="auth-eyebrow">Sign in</p>
+        <p class="auth-eyebrow">Portal Access</p>
         <h2>{{ login_title }}</h2>
+        <p class="auth-subtitle">
+            Sign in with your BuildRight account to view projects, progress updates, payments, and messages.
+        </p>
+
         <form id="login-form" data-expected="{{ expected_role }}">
             <label for="username">Username</label>
-            <input type="text" id="username" required>
+            <input type="text" id="username" placeholder="Enter your username" required>
 
             <label for="password">Password</label>
-            <input type="password" id="password" required>
+            <input type="password" id="password" placeholder="Enter your password" required>
 
             <button type="submit">Login</button>
         </form>
+
         <p id="message"></p>
         <p class="auth-switch">New customer? <a href="/register">Create an account</a></p>
-        <p class="auth-switch"><a href="/">Back to home</a></p>
     </section>
 </div>
 

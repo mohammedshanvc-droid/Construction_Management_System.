@@ -1,53 +1,436 @@
-
 {% extends "base.html" %}
 
-{% block title %}Staff Dashboard{% endblock %}
+{% block title %}Staff Dashboard | BuildRight{% endblock %}
 
 {% block role %}staff{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="/static/css/dashboard.css">
 <link rel="stylesheet" href="/static/css/complaints.css">
+<link rel="stylesheet" href="/static/css/portal.css">
 {% endblock %}
 
 {% block content %}
-<div class="dash-layout">
-    <aside class="dash-sidebar">
-        <div class="dash-brand">BuildRight<span>Staff Portal</span></div>
-
-        <nav class="dash-menu">
-            <a href="/staff/dashboard" class="active">My Projects</a>
-            <a href="#staff-complaints">Complaints</a>
-        </nav>
-
-        <button id="logout-btn" class="dash-logout">Logout</button>
-    </aside>
-
-    <section class="dash-content">
-        <p class="dash-eyebrow">Overview</p>
-        <h2>Your assigned projects</h2>
-
-        <div class="card-dash dash-welcome">
-            <p id="greeting">Loading your projects...</p>
+<div class="portal-shell">
+    <section class="portal-landing" id="portal-landing">
+        <div class="portal-hero-header">
+            <div class="portal-hero-brand">
+                BuildRight
+                <span>CONSTRUCTIONS</span>
+            </div>
+            <div class="portal-hero-label">STAFF PORTAL</div>
         </div>
 
-        <p id="stage-message"></p>
-        <div id="project-list"></div>
+        <div class="portal-hero-content">
+            <span class="portal-hero-tag">
+                SITE EXCELLENCE. STAGE BY STAGE.
+            </span>
+            <h1>Building With Precision</h1>
+            <div class="portal-hero-line"></div>
+            <p>
+                Welcome to your site operations workspace. Update construction stages,
+                publish progress updates, log materials, manage payment requests, and support homeowners.
+            </p>
+            <button type="button" class="portal-explore-btn" id="explore-portal-btn">
+                EXPLORE STAFF WORKSPACE
+                <span>&rarr;</span>
+            </button>
+        </div>
 
-        <section id="staff-complaints" class="complaints-section">
-            <div class="complaints-heading">
-                <p class="dash-eyebrow">Customer Support</p>
-                <h2>Manage Complaints</h2>
-                <p>View customer complaints and update their status.</p>
-            </div>
-
-            <div id="staff-complaints-area">
-                Loading complaints...
-            </div>
-        </section>
+        <div class="portal-hero-bottom">
+            <span>BUILDRIGHT SITE OPERATIONS</span>
+            <span class="portal-scroll-indicator">&darr;</span>
+        </div>
     </section>
+
+    <div class="portal-app" id="portal-app">
+    <header class="portal-topbar">
+        <a href="/staff/dashboard" class="portal-brand">
+            BuildRight
+            <span>Staff Portal</span>
+        </a>
+
+        <div class="portal-topbar-right">
+            <button type="button" class="portal-notif-trigger" id="staff-notif-shortcut">
+                Notifications
+                <span class="notif-badge" id="topbar-notif-badge" hidden>0</span>
+            </button>
+            <span class="portal-role-pill">Site Staff</span>
+            <button type="button" id="logout-btn" class="portal-logout">
+                Logout <span>&#8599;</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="portal-workspace">
+        <div class="portal-welcome-banner">
+            <div>
+                <span class="portal-banner-tag">BuildRight Site Operations</span>
+                <h1>Staff Project Workspace</h1>
+                <p>
+                    Manage your assigned construction projects, update stage progress, log materials,
+                    raise customer payment requests, and respond to client complaints.
+                </p>
+            </div>
+            <div class="portal-banner-decoration">
+                <span>BR</span>
+            </div>
+        </div>
+
+        <nav class="portal-feature-nav">
+            <div class="portal-nav-heading">
+                <span>Your Workspace</span>
+                <p>Select a module to work on your assigned projects</p>
+            </div>
+
+            <div class="portal-nav-actions">
+                <button type="button" class="portal-nav-btn active" data-panel="staff-projects-panel">
+                    &#8962; Assigned Projects
+                </button>
+                <button type="button" class="portal-nav-btn" data-panel="staff-progress-panel">
+                    &#9684; Progress Updates
+                </button>
+                <button type="button" class="portal-nav-btn" data-panel="staff-photos-panel">
+                    &#128247; Images
+                </button>
+                <button type="button" class="portal-nav-btn" data-panel="staff-materials-panel">
+                    &#9707; Materials
+                </button>
+                <button type="button" class="portal-nav-btn" data-panel="staff-payments-panel">
+                    &#8377; Payments
+                </button>
+                <button type="button" class="portal-nav-btn" data-panel="staff-complaints-panel">
+                    &#9993; Complaints
+                </button>
+                <button type="button" class="portal-nav-btn" data-panel="staff-notifications-panel">
+                    &#9883; Notifications
+                    <span class="notif-badge" id="tab-notif-badge" hidden>0</span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="portal-content">
+            <!-- PANEL 1: ASSIGNED PROJECTS & STAGES -->
+            <section class="portal-panel active" id="staff-projects-panel">
+                <div class="portal-section-heading">
+                    <div>
+                        <span class="portal-heading-label">Field Execution</span>
+                        <h2>Your Assigned Projects</h2>
+                        <p>Review homeowner project assignments and update construction stage statuses in real time.</p>
+                    </div>
+                    <div class="portal-heading-status">
+                        <span class="portal-status-dot"></span>
+                        Project Stages
+                    </div>
+                </div>
+
+                <div class="portal-intro-card">
+                    <div class="portal-intro-icon">&#8962;</div>
+                    <div>
+                        <span>Assignment Summary</span>
+                        <p id="greeting">Loading your projects...</p>
+                    </div>
+                </div>
+
+                <p id="stage-message"></p>
+                <div id="project-list"></div>
+            </section>
+
+            <!-- PANEL 2: PROGRESS UPDATES -->
+            <section class="portal-panel" id="staff-progress-panel">
+                <div class="portal-section-heading">
+                    <div>
+                        <span class="portal-heading-label">Site Reporting</span>
+                        <h2>Construction Progress Updates</h2>
+                        <p>Publish daily or milestone site notes for your assigned projects so homeowners stay informed.</p>
+                    </div>
+                    <div class="portal-heading-status">
+                        <span class="portal-status-dot"></span>
+                        Progress Log
+                    </div>
+                </div>
+
+                <div class="card-dash">
+                    <h3>Post a Progress Update</h3>
+                    <form id="staff-progress-form">
+                        <div class="portal-form-grid">
+                            <div>
+                                <label for="sp-project">Assigned Project</label>
+                                <select id="sp-project" required>
+                                    <option value="">Loading projects...</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="sp-date">Update Date</label>
+                                <input type="date" id="sp-date" required>
+                            </div>
+
+                            <div class="full-span">
+                                <label for="sp-title">Update Title</label>
+                                <input type="text" id="sp-title" required minlength="3" maxlength="100" placeholder="e.g. First Floor Slab Curing Completed">
+                            </div>
+
+                            <div class="full-span">
+                                <label for="sp-description">Description</label>
+                                <textarea id="sp-description" rows="3" required minlength="5" maxlength="500" placeholder="Describe completed work, inspections, or next site steps..."></textarea>
+                            </div>
+                        </div>
+                        <button type="submit">Publish Progress Update</button>
+                        <p id="staff-progress-message"></p>
+                    </form>
+                </div>
+
+                <div class="card-dash">
+                    <h3>Recent Updates for Selected Project</h3>
+                    <div id="staff-updates-list">Select a project to view its progress updates.</div>
+                </div>
+            </section>
+
+            <!-- PANEL 2B: PROPERTY & SITE PHOTOS -->
+            <section class="portal-panel" id="staff-photos-panel">
+                <div class="portal-section-heading">
+                    <div>
+                        <span class="portal-heading-label">Visual Progress</span>
+                        <h2>House &amp; Property Photos</h2>
+                        <p>Upload site and house photos for your assigned projects so homeowners can inspect progress visually.</p>
+                    </div>
+                    <div class="portal-heading-status">
+                        <span class="portal-status-dot"></span>
+                        Photo Gallery
+                    </div>
+                </div>
+
+                <div class="card-dash">
+                    <h3>Upload House / Property Image</h3>
+                    <form id="staff-photo-form" enctype="multipart/form-data">
+                        <div class="portal-form-grid">
+                            <div>
+                                <label for="sph-project">Assigned Project</label>
+                                <select id="sph-project" required>
+                                    <option value="">Loading projects...</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="sph-title">Photo Title / Caption</label>
+                                <input type="text" id="sph-title" required minlength="2" maxlength="120" placeholder="e.g. Front Elevation Complete">
+                            </div>
+
+                            <div class="full-span">
+                                <label for="sph-file">Select Image (JPG, PNG, WEBP, AVIF, max 5 MB)</label>
+                                <input type="file" id="sph-file" accept="image/*" required>
+                            </div>
+                        </div>
+                        <button type="submit">Upload Property Photo</button>
+                        <p id="staff-photo-message"></p>
+                    </form>
+                </div>
+
+                <div class="card-dash">
+                    <div class="notif-toolbar" style="flex-wrap:wrap;">
+                        <h3 style="margin:0;">Uploaded Project Images</h3>
+                        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <label for="sph-filter-project" style="margin:0; font-size:13px; color:var(--text-muted);">Filter:</label>
+                            <select id="sph-filter-project" style="padding:8px 12px; border:1px solid #d7e0d9; border-radius:5px; font-family:inherit; font-size:13px;">
+                                <option value="">All Assigned Projects</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="staff-photos-gallery">Loading uploaded house photos...</div>
+                </div>
+            </section>
+
+            <!-- PANEL 3: MATERIALS -->
+            <section class="portal-panel" id="staff-materials-panel">
+                <div class="portal-section-heading">
+                    <div>
+                        <span class="portal-heading-label">Site Inventory</span>
+                        <h2>Material Information</h2>
+                        <p>Record materials delivered and used on your assigned construction sites.</p>
+                    </div>
+                    <div class="portal-heading-status">
+                        <span class="portal-status-dot"></span>
+                        Materials
+                    </div>
+                </div>
+
+                <div class="card-dash">
+                    <h3>Add Material Entry</h3>
+                    <form id="staff-material-form">
+                        <div class="portal-form-grid">
+                            <div>
+                                <label for="sm-project">Assigned Project</label>
+                                <select id="sm-project" required>
+                                    <option value="">Loading projects...</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="sm-name">Material Name</label>
+                                <input type="text" id="sm-name" required minlength="2" maxlength="100" placeholder="e.g. TMT Steel Bars">
+                            </div>
+
+                            <div>
+                                <label for="sm-quantity">Quantity</label>
+                                <input type="number" id="sm-quantity" required min="1">
+                            </div>
+
+                            <div>
+                                <label for="sm-unit">Unit</label>
+                                <input type="text" id="sm-unit" required maxlength="20" placeholder="e.g. kg, bags, tons">
+                            </div>
+
+                            <div>
+                                <label for="sm-price">Price (&#8377;)</label>
+                                <input type="number" id="sm-price" required min="0">
+                            </div>
+
+                            <div>
+                                <label for="sm-supplier">Supplier</label>
+                                <input type="text" id="sm-supplier" maxlength="100" placeholder="Supplier name">
+                            </div>
+                        </div>
+                        <button type="submit">Add Material</button>
+                        <p id="staff-material-message"></p>
+                    </form>
+                </div>
+
+                <div class="card-dash">
+                    <h3>Project Materials</h3>
+                    <div class="portal-table-wrap">
+                        <table class="staff-table">
+                            <thead>
+                                <tr>
+                                    <th>Material</th>
+                                    <th>Quantity</th>
+                                    <th>Unit</th>
+                                    <th>Price</th>
+                                    <th>Supplier</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staff-materials-body">
+                                <tr><td colspan="5">Select a project to view recorded materials.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL 4: PAYMENTS -->
+            <section class="portal-panel" id="staff-payments-panel">
+                <div class="portal-section-heading">
+                    <div>
+                        <span class="portal-heading-label">Billing &amp; Verification</span>
+                        <h2>Customer Payment Requests</h2>
+                        <p>Create milestone payment requests for your assigned projects and confirm offline payments once received.</p>
+                    </div>
+                    <div class="portal-heading-status">
+                        <span class="portal-status-dot"></span>
+                        Payments
+                    </div>
+                </div>
+
+                <div class="card-dash">
+                    <h3>Create Payment Request</h3>
+                    <form id="staff-payment-form">
+                        <div class="portal-form-grid">
+                            <div>
+                                <label for="pay-project">Assigned Project</label>
+                                <select id="pay-project" required>
+                                    <option value="">Loading projects...</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="pay-title">Payment Title</label>
+                                <input type="text" id="pay-title" required minlength="3" maxlength="100" placeholder="e.g. Roofing Stage Payment">
+                            </div>
+
+                            <div>
+                                <label for="pay-amount">Amount (&#8377;)</label>
+                                <input type="number" id="pay-amount" required min="1" placeholder="Enter amount">
+                            </div>
+                        </div>
+                        <button type="submit">Create Payment Request</button>
+                        <p id="staff-payment-message"></p>
+                    </form>
+                </div>
+
+                <div class="card-dash">
+                    <h3>Payment Requests for Assigned Projects</h3>
+                    <div class="portal-table-wrap">
+                        <table class="staff-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Project</th>
+                                    <th>Customer</th>
+                                    <th>Payment</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Action / Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staff-payments-body">
+                                <tr><td colspan="7">Loading payment requests...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL 5: COMPLAINTS -->
+            <section class="portal-panel" id="staff-complaints-panel">
+                <div class="portal-section-heading">
+                    <div>
+                        <span class="portal-heading-label">Customer Support</span>
+                        <h2>Manage Assigned Complaints</h2>
+                        <p>Review customer complaints for your assigned projects and update their resolution status.</p>
+                    </div>
+                    <div class="portal-heading-status">
+                        <span class="portal-status-dot"></span>
+                        Support Queue
+                    </div>
+                </div>
+
+                <div id="staff-complaints-area">
+                    Loading complaints...
+                </div>
+            </section>
+
+            <!-- PANEL 6: NOTIFICATIONS -->
+            <section class="portal-panel" id="staff-notifications-panel">
+                <div class="portal-section-heading">
+                    <div>
+                        <span class="portal-heading-label">Alerts &amp; Updates</span>
+                        <h2>Notifications</h2>
+                        <p>Stay informed about new project assignments, customer complaints, and company announcements.</p>
+                    </div>
+                    <div class="portal-heading-status">
+                        <span class="portal-status-dot"></span>
+                        Inbox
+                    </div>
+                </div>
+
+                <div class="card-dash">
+                    <div class="notif-toolbar">
+                        <h3 style="margin:0;">Your Notifications</h3>
+                        <button type="button" id="mark-all-read-btn" class="portal-btn-secondary" style="margin:0;">Mark All Read</button>
+                    </div>
+                    <div id="notifications-area" class="notif-list">
+                        Loading notifications...
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    {% include "partials/portal_footer.html" %}
+    </div>
 </div>
 
+<script src="/static/js/portal_cover.js"></script>
 <script src="/static/js/staff_projects.js"></script>
 <script src="/static/js/staff_complaints.js"></script>
+<script src="/static/js/notifications_ui.js"></script>
 {% endblock %}

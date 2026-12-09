@@ -27,17 +27,16 @@ body:has(.dash-layout) main {
 }
 
 .dash-brand {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 22px;
     margin-bottom: 36px;
 }
 
 .dash-brand span {
     display: block;
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
+    letter-spacing: 0.2px;
     color: #f0c94d;
     margin-top: 4px;
 }
@@ -92,8 +91,7 @@ body:has(.dash-layout) main {
 }
 
 .dash-eyebrow {
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 0.2px;
     font-size: 12px;
     font-weight: 600;
     color: #b8900f;
@@ -101,8 +99,8 @@ body:has(.dash-layout) main {
 }
 
 .dash-content h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 400;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-weight: 600;
     font-size: 32px;
     color: #1f3a5f;
     margin: 0 0 28px;
@@ -144,14 +142,13 @@ body:has(.dash-layout) main {
 .stat-label {
     display: block;
     font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
+    letter-spacing: 0.2px;
     color: #64748b;
 }
 
 .stat-value {
     display: block;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 26px;
     color: #1f3a5f;
     margin-top: 8px;
@@ -165,8 +162,8 @@ body:has(.dash-layout) main {
 }
 
 .dash-grid h3 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 400;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-weight: 600;
     font-size: 20px;
     color: #1f3a5f;
     margin: 0 0 14px;

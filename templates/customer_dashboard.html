@@ -135,9 +135,18 @@
                     <button
                         type="button"
                         class="customer-feature-btn"
-                        onclick="window.location.href='/customer/payments-page'">
+                        data-panel="payments-panel">
                         <span class="customer-nav-icon">₹</span>
                         Payments
+                    </button>
+
+                    <button
+                        type="button"
+                        class="customer-feature-btn"
+                        data-panel="notifications-panel">
+                        <span class="customer-nav-icon">🔔</span>
+                        Notifications
+                        <span class="customer-notif-badge" id="topbar-notif-badge" hidden>0</span>
                     </button>
 
                 </div>
@@ -237,6 +246,128 @@
 
                 </section>
 
+
+                <section
+                    class="customer-feature-panel"
+                    id="payments-panel">
+
+                    <div class="customer-section-heading">
+                        <div>
+                            <span class="customer-heading-label">
+                                FINANCIAL OVERVIEW
+                            </span>
+
+                            <h2>My Payments</h2>
+
+                            <p>
+                                Review payment requests raised for your project, track settlement status,
+                                and inspect any verification notes from our team.
+                            </p>
+                        </div>
+
+                        <div class="customer-heading-status">
+                            <span class="customer-status-dot"></span>
+                            Payment Ledger
+                        </div>
+                    </div>
+
+                    <div class="customer-intro-card">
+                        <div class="customer-intro-icon">₹</div>
+                        <div>
+                            <span>OFFLINE PAYMENT WORKFLOW</span>
+                            <p>
+                                Complete pending requests outside the portal via UPI, bank transfer, or cash using your Payment ID.
+                                Once confirmed, our team updates the status to Paid or Rejected.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="customer-payments-summary">
+                        <div class="stat-card">
+                            <span class="stat-label">Total Requests</span>
+                            <span class="stat-value" id="cust-pay-count">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Pending Due</span>
+                            <span class="stat-value" id="cust-pay-pending">₹ 0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Total Paid</span>
+                            <span class="stat-value" id="cust-pay-paid">₹ 0</span>
+                        </div>
+                    </div>
+
+                    <div class="card-dash">
+                        <div class="customer-notif-toolbar" style="flex-wrap:wrap;">
+                            <h3 style="margin:0; font-family:'Playfair Display', Georgia, serif; color:var(--green-dark);">Payment History</h3>
+                            <a href="/customer/payments-page" class="customer-notif-btn" style="text-decoration:none;">
+                                Full Statement View ↗
+                            </a>
+                        </div>
+
+                        <div class="payment-table-wrapper">
+                            <table class="staff-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Project</th>
+                                        <th>Payment Title</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Notes / Rejection Reason</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customer-payments-body">
+                                    <tr>
+                                        <td colspan="6">Loading your payments...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <section
+                    class="customer-feature-panel"
+                    id="notifications-panel">
+
+                    <div class="customer-section-heading">
+                        <div>
+                            <span class="customer-heading-label">
+                                PROJECT ALERTS
+                            </span>
+
+                            <h2>Notifications</h2>
+
+                            <p>
+                                Stay updated on stage milestones, progress posts,
+                                payment requests, and complaint responses.
+                            </p>
+                        </div>
+
+                        <div class="customer-heading-status">
+                            <span class="customer-status-dot"></span>
+                            Updates Inbox
+                        </div>
+                    </div>
+
+                    <div class="card-dash">
+                        <div class="customer-notif-toolbar">
+                            <span style="font-size:13px; color:var(--text-muted);">Recent alerts for your account</span>
+                            <button type="button" id="mark-all-read-btn" class="customer-notif-btn">
+                                Mark All Read
+                            </button>
+                        </div>
+
+                        <div id="notifications-area" class="customer-notif-list">
+                            Loading notifications...
+                        </div>
+                    </div>
+
+                </section>
+
             </main>
 
         </div>
@@ -265,5 +396,7 @@
 <script src="/static/js/customer_dashboard_ui.js"></script>
 <script src="/static/js/customer_projects.js"></script>
 <script src="/static/js/customer_complaints.js"></script>
+<script src="/static/js/customer_payments.js"></script>
+<script src="/static/js/notifications_ui.js"></script>
 
 {% endblock %}

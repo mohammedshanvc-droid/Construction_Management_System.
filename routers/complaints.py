@@ -35,8 +35,6 @@ def complaint_data(complaint):
         "created_at": complaint.created_at,
     }
 
-
-# Customer submits a complaint
 @router.post("", status_code=status.HTTP_201_CREATED)
 def create_complaint(
     data: ComplaintCreate,

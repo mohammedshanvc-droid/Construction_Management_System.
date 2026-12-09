@@ -1,50 +1,89 @@
 {% extends "base.html" %}
 
-{% block title %}Customer Management{% endblock %}
+{% block title %}Customer Management | BuildRight{% endblock %}
 
 {% block role %}admin{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="/static/css/dashboard.css">
+<link rel="stylesheet" href="/static/css/portal.css">
 {% endblock %}
 
 {% block content %}
-<div class="dash-layout">
-    <aside class="dash-sidebar">
-        <div class="dash-brand">BuildRight<span>Admin Panel</span></div>
-        <nav class="dash-menu">
-            <a href="/admin/dashboard-page">Overview</a>
-            <a href="/admin/staff-page">Staff</a>
-            <a href="/admin/customers-page" class="active">Customers</a>
-            <a href="/admin/projects-page">Projects</a>
-            <a href="#">Payments</a>
-        </nav>
-        <button id="logout-btn" class="dash-logout">Logout</button>
-    </aside>
+<div class="portal-shell">
+    {% include "partials/admin_topbar.html" %}
 
-    <section class="dash-content">
-        <p class="dash-eyebrow">Customer management</p>
-        <h2>Registered customers</h2>
-
-        <div class="card-dash">
-            <table class="staff-table">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Username</th>
-                        <th>Email</th>
-                        <th>Phone</th>
-                        <th>Address</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody id="customer-body">
-                    <tr><td colspan="6">Loading...</td></tr>
-                </tbody>
-            </table>
+    <div class="portal-workspace">
+        <div class="portal-welcome-banner">
+            <div>
+                <span class="portal-banner-tag">Client Directory</span>
+                <h1>Customer Management</h1>
+                <p>View registered homeowners, review contact details, and manage portal access status.</p>
+            </div>
+            <div class="portal-banner-decoration">
+                <span>BR</span>
+            </div>
         </div>
-    </section>
+
+        {% set active_nav = "customers" %}
+        {% include "partials/admin_nav.html" %}
+
+        <div class="portal-content">
+            <div class="portal-section-heading">
+                <div>
+                    <span class="portal-heading-label">Homeowners</span>
+                    <h2>Registered Customers</h2>
+                    <p>Customers register through the public portal before you assign a construction project to their account.</p>
+                </div>
+                <div class="portal-heading-status">
+                    <span class="portal-status-dot"></span>
+                    Client Records
+                </div>
+            </div>
+
+            <div class="portal-intro-card">
+                <div class="portal-intro-icon">&#9993;</div>
+                <div>
+                    <span>Client Workflow</span>
+                    <p>Need to start a home build for a registered customer? Head to <a href="/admin/projects-page">Projects</a> to link a new project to their profile.</p>
+                </div>
+            </div>
+
+            <div class="card-dash">
+                <div class="notif-toolbar" style="flex-wrap:wrap;">
+                    <h3 style="margin:0;">Customer List</h3>
+                    <input
+                        type="search"
+                        id="customer-search"
+                        placeholder="Search by name, username, or email..."
+                        style="max-width:300px; padding:9px 13px; border:1px solid #d7e0d9; border-radius:5px; font-family:inherit; font-size:13px;"
+                    >
+                </div>
+
+                <div class="portal-table-wrap">
+                    <table class="staff-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customer-body">
+                            <tr><td colspan="7">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include "partials/portal_footer.html" %}
 </div>
 
 <script src="/static/js/admin_customers.js"></script>
+<script src="/static/js/notifications_ui.js"></script>
 {% endblock %}

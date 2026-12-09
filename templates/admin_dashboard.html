@@ -1,87 +1,253 @@
-
 {% extends "base.html" %}
 
-{% block title %}Admin Dashboard{% endblock %}
+{% block title %}Admin Dashboard | BuildRight{% endblock %}
 
 {% block role %}admin{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="/static/css/dashboard.css">
 <link rel="stylesheet" href="/static/css/complaints.css">
+<link rel="stylesheet" href="/static/css/portal.css">
 {% endblock %}
 
 {% block content %}
-<div class="dash-layout">
-    <aside class="dash-sidebar">
-        <div class="dash-brand">BuildRight<span>Admin Panel</span></div>
-
-        <nav class="dash-menu">
-            <a href="/admin/dashboard-page" class="active">Overview</a>
-            <a href="/admin/staff-page">Staff</a>
-            <a href="/admin/customers-page">Customers</a>
-            <a href="/admin/projects-page">Projects</a>
-            <a href="/admin/payments-page">Payments</a>
-            <a href="/admin/materials-page">Materials</a>
-            <a href="#admin-complaints">Complaints</a>
-        </nav>
-
-        <button id="logout-btn" class="dash-logout">Logout</button>
-    </aside>
-
-    <section class="dash-content">
-        <p class="dash-eyebrow">Overview</p>
-        <h2>Company at a glance</h2>
-
-        <div class="card-dash dash-welcome">
-            <p id="greeting">Checking access...</p>
+<div class="portal-shell">
+    <section class="portal-landing" id="portal-landing">
+        <div class="portal-hero-header">
+            <div class="portal-hero-brand">
+                BuildRight
+                <span>CONSTRUCTIONS</span>
+            </div>
+            <div class="portal-hero-label">ADMIN PORTAL</div>
         </div>
 
-        <div class="stat-grid">
-            <div class="stat-card">
-                <span class="stat-label">Projects</span>
-                <span class="stat-value" id="stat-projects">0</span>
-                <span class="stat-sub" id="stat-active">0 active</span>
-            </div>
-
-            <div class="stat-card">
-                <span class="stat-label">Customers</span>
-                <span class="stat-value" id="stat-customers">0</span>
-            </div>
-
-            <div class="stat-card">
-                <span class="stat-label">Staff</span>
-                <span class="stat-value" id="stat-staff">0</span>
-            </div>
+        <div class="portal-hero-content">
+            <span class="portal-hero-tag">
+                PRECISION PLANNING. CLEAR OVERSIGHT. TRUSTED DELIVERY.
+            </span>
+            <h1>Managing Every Project</h1>
+            <div class="portal-hero-line"></div>
+            <p>
+                Welcome to the BuildRight executive management console. Oversee active projects,
+                coordinate site teams, verify payments, and guide every home to completion.
+            </p>
+            <button type="button" class="portal-explore-btn" id="explore-portal-btn">
+                EXPLORE ADMIN WORKSPACE
+                <span>&rarr;</span>
+            </button>
         </div>
 
-        <div class="dash-grid">
-            <div class="card-dash">
-                <h3>Projects</h3>
-                <p>View and create projects on the <a href="/admin/projects-page">Projects page</a>.</p>
-            </div>
-
-            <div class="card-dash">
-                <h3>Staff</h3>
-                <p>Create and activate staff accounts on the <a href="/admin/staff-page">Staff page</a>.</p>
-            </div>
+        <div class="portal-hero-bottom">
+            <span>BUILDRIGHT EXECUTIVE OPERATIONS</span>
+            <span class="portal-scroll-indicator">&darr;</span>
         </div>
-
-        <!-- Admin Complaints Section -->
-        <section id="admin-complaints" class="complaints-section">
-            <div class="complaints-heading">
-                <p class="dash-eyebrow">Customer Support</p>
-                <h2>Complaints Management</h2>
-                <p>View and manage complaints from all customers.</p>
-            </div>
-
-            <div id="admin-complaints-area">
-                Loading complaints...
-            </div>
-        </section>
     </section>
+
+    <div class="portal-app" id="portal-app">
+    {% include "partials/admin_topbar.html" %}
+
+    <div class="portal-workspace">
+        <div class="portal-welcome-banner">
+            <div>
+                <span class="portal-banner-tag">BuildRight Executive Space</span>
+                <h1>Company Operations Overview</h1>
+                <p>
+                    Monitor projects, guide construction teams, track materials and payments,
+                    and stay responsive to customer feedback in one centralized workspace.
+                </p>
+            </div>
+            <div class="portal-banner-decoration">
+                <span>BR</span>
+            </div>
+        </div>
+
+        {% set active_nav = "overview" %}
+        {% include "partials/admin_nav.html" %}
+
+        <div class="portal-content">
+            <div class="portal-section-heading">
+                <div>
+                    <span class="portal-heading-label">Company At A Glance</span>
+                    <h2>Executive Dashboard</h2>
+                    <p>Real-time summary of active construction projects, team members, pending payments, and support requests.</p>
+                </div>
+                <div class="portal-heading-status">
+                    <span class="portal-status-dot"></span>
+                    System Active
+                </div>
+            </div>
+
+            <div class="portal-intro-card">
+                <div class="portal-intro-icon">&#8962;</div>
+                <div>
+                    <span>Session Status</span>
+                    <p id="greeting">Checking access...</p>
+                </div>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Projects</span>
+                    <span class="stat-value" id="stat-projects">0</span>
+                    <span class="stat-sub" id="stat-active">0 active</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Customers</span>
+                    <span class="stat-value" id="stat-customers">0</span>
+                    <span class="stat-sub">Registered homeowners</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Staff</span>
+                    <span class="stat-value" id="stat-staff">0</span>
+                    <span class="stat-sub">Site &amp; project team</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Pending Payments</span>
+                    <span class="stat-value" id="stat-pending-payments">0</span>
+                    <span class="stat-sub">Awaiting verification</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Open Complaints</span>
+                    <span class="stat-value" id="stat-open-complaints">0</span>
+                    <span class="stat-sub">Pending or in progress</span>
+                </div>
+            </div>
+
+            <div class="portal-grid-2">
+                <div class="portal-quick-card">
+                    <div>
+                        <span>Project Control</span>
+                        <h3>Projects &amp; Stages</h3>
+                        <p>Create new construction projects, assign site engineers, and monitor all 13 construction milestones.</p>
+                    </div>
+                    <a href="/admin/projects-page" class="portal-quick-link">Open Project Management &rarr;</a>
+                </div>
+
+                <div class="portal-quick-card">
+                    <div>
+                        <span>Team &amp; Clients</span>
+                        <h3>Staff &amp; Customers</h3>
+                        <p>Onboard staff accounts, manage role access, and review registered homeowner profiles.</p>
+                    </div>
+                    <div style="display:flex; gap:18px; flex-wrap:wrap;">
+                        <a href="/admin/staff-page" class="portal-quick-link">Manage Staff &rarr;</a>
+                        <a href="/admin/customers-page" class="portal-quick-link">View Customers &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="portal-quick-card">
+                    <div>
+                        <span>Site Resources</span>
+                        <h3>Material Tracking</h3>
+                        <p>Log quantities, units, pricing, and suppliers across every active construction project.</p>
+                    </div>
+                    <a href="/admin/materials-page" class="portal-quick-link">Open Materials &rarr;</a>
+                </div>
+
+                <div class="portal-quick-card">
+                    <div>
+                        <span>Financial Workflow</span>
+                        <h3>Payment Requests</h3>
+                        <p>Raise payment milestones and verify offline UPI, bank transfer, or cash settlements.</p>
+                    </div>
+                    <a href="/admin/payments-page" class="portal-quick-link">Manage Payments &rarr;</a>
+                </div>
+
+                <div class="portal-quick-card">
+                    <div>
+                        <span>Visual Site Gallery</span>
+                        <h3>Property Images</h3>
+                        <p>Upload house and construction site photos across projects and share visual updates with homeowners.</p>
+                    </div>
+                    <a href="/admin/images-page" class="portal-quick-link">Manage Images &rarr;</a>
+                </div>
+            </div>
+
+            <section id="admin-complaints" class="complaints-section">
+                <div class="portal-section-heading">
+                    <div>
+                        <span class="portal-heading-label">Customer Support</span>
+                        <h2>Complaints Management</h2>
+                        <p>Review customer concerns across all projects and update resolution progress.</p>
+                    </div>
+                    <div class="portal-heading-status">
+                        <span class="portal-status-dot"></span>
+                        Support Queue
+                    </div>
+                </div>
+
+                <div id="admin-complaints-area">
+                    Loading complaints...
+                </div>
+            </section>
+
+            <section id="admin-notifications" class="complaints-section">
+                <div class="portal-section-heading">
+                    <div>
+                        <span class="portal-heading-label">Communication Centre</span>
+                        <h2>System Notifications</h2>
+                        <p>Broadcast important announcements to customers and staff, or review your recent system alerts.</p>
+                    </div>
+                    <div class="portal-heading-status">
+                        <span class="portal-status-dot"></span>
+                        Notifications
+                    </div>
+                </div>
+
+                <div class="portal-grid-2">
+                    <div class="card-dash">
+                        <h3>Send System Notification</h3>
+                        <form id="admin-notification-form">
+                            <label for="notif-target">Audience</label>
+                            <select id="notif-target" required>
+                                <option value="customers">All Customers</option>
+                                <option value="staff">All Staff</option>
+                                <option value="all">All Customers &amp; Staff</option>
+                                <option value="user">Specific User</option>
+                            </select>
+
+                            <div id="notif-recipient-wrap" hidden>
+                                <label for="notif-recipient">Select User</label>
+                                <select id="notif-recipient">
+                                    <option value="">Loading users...</option>
+                                </select>
+                            </div>
+
+                            <label for="notif-title">Title</label>
+                            <input type="text" id="notif-title" minlength="3" maxlength="150" placeholder="e.g. Site Inspection Schedule" required>
+
+                            <label for="notif-message">Message</label>
+                            <textarea id="notif-message" rows="3" minlength="5" maxlength="500" placeholder="Write the notification message..." required></textarea>
+
+                            <button type="submit">Send Notification</button>
+                            <p id="notif-send-status"></p>
+                        </form>
+                    </div>
+
+                    <div class="card-dash">
+                        <div class="notif-toolbar">
+                            <h3 style="margin:0;">Your Inbox</h3>
+                            <button type="button" id="mark-all-read-btn" class="portal-btn-secondary" style="margin:0;">Mark All Read</button>
+                        </div>
+                        <div id="notifications-area" class="notif-list">
+                            Loading notifications...
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    {% include "partials/portal_footer.html" %}
+    </div>
 </div>
 
+<script src="/static/js/portal_cover.js"></script>
 <script src="/static/js/dashboard.js"></script>
 <script src="/static/js/admin_stats.js"></script>
 <script src="/static/js/admin_complaints.js"></script>
+<script src="/static/js/notifications_ui.js"></script>
 {% endblock %}

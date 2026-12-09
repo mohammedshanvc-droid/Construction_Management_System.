@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
@@ -5,12 +6,15 @@ from fastapi.templating import Jinja2Templates
 
 from database import Base, engine
 import models  # noqa: F401
-from routers import auth, admin, customer, staff, projects, payments, progress, materials, complaints, notifications
+from routers import auth, admin, customer, staff, projects, payments, progress, materials, complaints, notifications, project_images
 Base.metadata.create_all(bind=engine)
+
+os.makedirs("uploads/project_images", exist_ok=True)
 
 app = FastAPI(title="Construction Company Management System")
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 templates = Jinja2Templates(directory="templates")
 
 app.include_router(auth.router)
@@ -23,6 +27,7 @@ app.include_router(progress.router)
 app.include_router(materials.router)
 app.include_router(complaints.router)
 app.include_router(notifications.router)
+app.include_router(project_images.router)
 
 
 
@@ -39,7 +44,7 @@ def login_page(request: Request):
     )
 
 
-# Old role-specific login links now go to the single login page
+
 @app.get("/customer/login")
 def customer_login_redirect():
     return RedirectResponse(url="/login")
@@ -114,3 +119,8 @@ def customer_payments_page(request: Request):
 @app.get("/admin/materials-page", response_class=HTMLResponse)
 def admin_materials_page(request: Request):
     return templates.TemplateResponse(request, "admin_materials.html")
+
+
+@app.get("/admin/images-page", response_class=HTMLResponse)
+def admin_images_page(request: Request):
+    return templates.TemplateResponse(request, "admin_images.html")

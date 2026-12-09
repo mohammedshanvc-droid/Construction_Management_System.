@@ -1,82 +1,115 @@
 {% extends "base.html" %}
 
-{% block title %}Project Management{% endblock %}
+{% block title %}Project Management | BuildRight{% endblock %}
 
 {% block role %}admin{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="/static/css/dashboard.css">
+<link rel="stylesheet" href="/static/css/portal.css">
 {% endblock %}
 
 {% block content %}
-<div class="dash-layout">
-    <aside class="dash-sidebar">
-        <div class="dash-brand">BuildRight<span>Admin Panel</span></div>
-        <nav class="dash-menu">
-            <a href="/admin/dashboard-page">Overview</a>
-            <a href="/admin/staff-page">Staff</a>
-            <a href="/admin/customers-page">Customers</a>
-            <a href="/admin/projects-page" class="active">Projects</a>
-            <a href="#">Payments</a>
-        </nav>
-        <button id="logout-btn" class="dash-logout">Logout</button>
-    </aside>
+<div class="portal-shell">
+    {% include "partials/admin_topbar.html" %}
 
-    <section class="dash-content">
-        <p class="dash-eyebrow">Project management</p>
-        <h2>Create and manage projects</h2>
-
-        <div class="card-dash" style="margin-bottom:24px">
-            <h3 id="form-title">Add a project</h3>
-            <form id="project-form">
-                <label for="p_customer">Customer</label>
-                <select id="p_customer" required>
-                    <option value="">Loading customers...</option>
-                </select>
-
-                <label for="p_name">Project name</label>
-                <input type="text" id="p_name" required minlength="3" maxlength="100" placeholder="e.g. Valley Vista Residence">
-
-                <label for="p_location">Location</label>
-                <input type="text" id="p_location" required minlength="3" maxlength="255">
-
-                <label for="p_budget">Budget (in rupees)</label>
-                <input type="number" id="p_budget" required min="1">
-
-                <label for="p_status">Status</label>
-                <select id="p_status">
-                    <option value="Planning">Planning</option>
-                    <option value="Active">Active</option>
-                    <option value="On hold">On hold</option>
-                    <option value="Completed">Completed</option>
-                </select>
-
-                <button type="submit" id="submit-btn">Create project</button>
-                <button type="button" id="cancel-edit" class="cancel-btn" hidden>Cancel edit</button>
-            </form>
-            <p id="project-message"></p>
+    <div class="portal-workspace">
+        <div class="portal-welcome-banner">
+            <div>
+                <span class="portal-banner-tag">Build Portfolio</span>
+                <h1>Project Management</h1>
+                <p>Create residential projects, set budgets, update statuses, and open any project to manage stages, staff, and progress.</p>
+            </div>
+            <div class="portal-banner-decoration">
+                <span>BR</span>
+            </div>
         </div>
 
-        <div class="card-dash">
-            <h3>Project list</h3>
-            <table class="staff-table">
-                <thead>
-                    <tr>
-                        <th>Project</th>
-                        <th>Customer</th>
-                        <th>Location</th>
-                        <th>Budget</th>
-                        <th>Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="project-body">
-                    <tr><td colspan="6">Loading...</td></tr>
-                </tbody>
-            </table>
+        {% set active_nav = "projects" %}
+        {% include "partials/admin_nav.html" %}
+
+        <div class="portal-content">
+            <div class="portal-section-heading">
+                <div>
+                    <span class="portal-heading-label">Project Lifecycle</span>
+                    <h2>Create &amp; Manage Projects</h2>
+                    <p>Every new project automatically initializes 13 standard construction stages from Planning &amp; Design to Project Completion.</p>
+                </div>
+                <div class="portal-heading-status">
+                    <span class="portal-status-dot"></span>
+                    Project Hub
+                </div>
+            </div>
+
+            <div class="card-dash">
+                <h3 id="form-title">Add a project</h3>
+                <form id="project-form">
+                    <div class="portal-form-grid">
+                        <div>
+                            <label for="p_customer">Customer</label>
+                            <select id="p_customer" required>
+                                <option value="">Loading customers...</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="p_name">Project name</label>
+                            <input type="text" id="p_name" required minlength="3" maxlength="100" placeholder="e.g. Valley Vista Residence">
+                        </div>
+
+                        <div>
+                            <label for="p_location">Location</label>
+                            <input type="text" id="p_location" required minlength="3" maxlength="255" placeholder="e.g. Kochi, Kerala">
+                        </div>
+
+                        <div>
+                            <label for="p_budget">Budget (in rupees)</label>
+                            <input type="number" id="p_budget" required min="1" placeholder="e.g. 4500000">
+                        </div>
+
+                        <div>
+                            <label for="p_status">Status</label>
+                            <select id="p_status">
+                                <option value="Planning">Planning</option>
+                                <option value="Active">Active</option>
+                                <option value="On hold">On hold</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submit-btn">Create project</button>
+                    <button type="button" id="cancel-edit" class="cancel-btn" hidden>Cancel edit</button>
+                </form>
+                <p id="project-message"></p>
+            </div>
+
+            <div class="card-dash">
+                <h3>Project List</h3>
+                <p style="margin-top:-8px; margin-bottom:16px;">Click a project name to manage its construction stages, assigned staff, progress updates, materials, and payments.</p>
+                <div class="portal-table-wrap">
+                    <table class="staff-table">
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Customer</th>
+                                <th>Location</th>
+                                <th>Budget</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="project-body">
+                            <tr><td colspan="6">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
-    </section>
+    </div>
+
+    {% include "partials/portal_footer.html" %}
 </div>
 
 <script src="/static/js/admin_projects.js"></script>
+<script src="/static/js/notifications_ui.js"></script>
 {% endblock %}

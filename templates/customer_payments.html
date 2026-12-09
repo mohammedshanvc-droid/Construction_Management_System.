@@ -23,7 +23,7 @@
 
         <div class="customer-topbar-right">
 
-            <a href="/customer/dashboard" class="payments-back-link">
+            <a href="/customer/dashboard#customer-app" class="payments-back-link">
                 ← My Dashboard
             </a>
 
@@ -39,7 +39,7 @@
     </header>
 
 
-    <main class="customer-workspace">
+    <div class="customer-workspace">
 
         <section class="customer-welcome-banner payments-banner">
 
@@ -73,11 +73,26 @@
                 <h2>Your Payment History</h2>
 
                 <p>
-                    All payment requests related to your construction
-                    project are available below.
+                    Payment requests created by our team appear below. Complete payments offline via UPI, bank transfer, or cash — status updates to Paid or Rejected once verified.
                 </p>
             </div>
 
+        </section>
+
+
+        <section class="customer-payments-summary">
+            <div class="stat-card">
+                <span class="stat-label">Total Requests</span>
+                <span class="stat-value" id="cust-pay-count">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Pending Due</span>
+                <span class="stat-value" id="cust-pay-pending">₹ 0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Total Paid</span>
+                <span class="stat-value" id="cust-pay-paid">₹ 0</span>
+            </div>
         </section>
 
 
@@ -112,18 +127,19 @@
 
                     <thead>
                         <tr>
+                            <th>ID</th>
                             <th>Project</th>
                             <th>Payment Title</th>
                             <th>Amount</th>
                             <th>Status</th>
-                            <th>Rejection Reason</th>
+                            <th>Notes / Rejection Reason</th>
                         </tr>
                     </thead>
 
                     <tbody id="customer-payments-body">
 
                         <tr>
-                            <td colspan="5">
+                            <td colspan="6">
                                 Loading your payments...
                             </td>
                         </tr>
@@ -145,12 +161,12 @@
                 our construction team.
             </p>
 
-            <a href="/customer/dashboard">
+            <a href="/customer/dashboard#customer-app">
                 Return to Dashboard →
             </a>
         </div>
 
-    </main>
+    </div>
 
 
     <footer class="customer-footer">

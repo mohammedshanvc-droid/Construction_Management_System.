@@ -1,4 +1,3 @@
-
 (function () {
     const token = localStorage.getItem("token");
 
@@ -6,6 +5,14 @@
     const form = document.getElementById("payment-form");
     const formMessage = document.getElementById("payment-message");
     const tableBody = document.getElementById("payments-table-body");
+
+    const totalCountEl = document.getElementById("pay-total-count");
+    const pendingTotalEl = document.getElementById("pay-pending-total");
+    const paidTotalEl = document.getElementById("pay-paid-total");
+    const rejectedTotalEl = document.getElementById("pay-rejected-total");
+
+    const params = new URLSearchParams(window.location.search);
+    const initialProjectId = params.get("project_id");
 
     if (!token || localStorage.getItem("role") !== "admin") {
         window.location.href = "/login";
@@ -30,7 +37,7 @@
     }
 
     function showMessage(message, success) {
-        formMessage.style.color = success ? "#15803d" : "#b00020";
+        formMessage.style.color = success ? "#247344" : "#a83d3d";
         formMessage.textContent = message;
     }
 
@@ -41,30 +48,30 @@
             });
 
             if (!response.ok) {
-                projectSelect.innerHTML =
-                    '<option value="">Could not load projects</option>';
+                projectSelect.innerHTML = '<option value="">Could not load projects</option>';
                 return;
             }
 
             const projects = await response.json();
 
             if (projects.length === 0) {
-                projectSelect.innerHTML =
-                    '<option value="">No projects available</option>';
+                projectSelect.innerHTML = '<option value="">No projects available</option>';
                 return;
             }
 
             projectSelect.innerHTML =
                 '<option value="">Select a project</option>' +
-                projects.map(project => `
+                projects.map((project) => `
                     <option value="${project.id}">
                         ${escapeHtml(project.name)} - ${escapeHtml(project.customer_name)}
                     </option>
                 `).join("");
 
+            if (initialProjectId) {
+                projectSelect.value = initialProjectId;
+            }
         } catch (error) {
-            projectSelect.innerHTML =
-                '<option value="">Unable to connect to server</option>';
+            projectSelect.innerHTML = '<option value="">Unable to connect to server</option>';
         }
     }
 
@@ -72,6 +79,21 @@
         if (status === "Paid") return "status-paid";
         if (status === "Rejected") return "status-rejected";
         return "status-pending";
+    }
+
+    function updateSummary(payments) {
+        const pendingAmt = payments
+            .filter((p) => p.status === "Pending")
+            .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+        const paidAmt = payments
+            .filter((p) => p.status === "Paid")
+            .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+        const rejectedCount = payments.filter((p) => p.status === "Rejected").length;
+
+        if (totalCountEl) totalCountEl.textContent = String(payments.length);
+        if (pendingTotalEl) pendingTotalEl.textContent = `₹ ${pendingAmt.toLocaleString("en-IN")}`;
+        if (paidTotalEl) paidTotalEl.textContent = `₹ ${paidAmt.toLocaleString("en-IN")}`;
+        if (rejectedTotalEl) rejectedTotalEl.textContent = String(rejectedCount);
     }
 
     async function loadPayments() {
@@ -89,6 +111,7 @@
             }
 
             const payments = await response.json();
+            updateSummary(payments);
 
             if (payments.length === 0) {
                 tableBody.innerHTML = `
@@ -98,33 +121,41 @@
                 return;
             }
 
-            tableBody.innerHTML = payments.map(payment => `
+            tableBody.innerHTML = payments.map((payment) => `
                 <tr>
-                    <td>${payment.id}</td>
+                    <td>#${payment.id}</td>
                     <td>${escapeHtml(payment.project_name)}</td>
                     <td>${escapeHtml(payment.customer_name)}</td>
                     <td>${escapeHtml(payment.title)}</td>
                     <td>&#8377; ${Number(payment.amount).toLocaleString("en-IN")}</td>
                     <td>
-                        <span class="payment-status ${getStatusClass(payment.status)}">
+                        <span class="portal-badge ${getStatusClass(payment.status)}">
                             ${escapeHtml(payment.status)}
                         </span>
                     </td>
                     <td>
                         ${payment.status === "Pending" ? `
-                            <button class="payment-action approve-payment"
-                                data-id="${payment.id}" data-action="approve">
-                                Approve
-                            </button>
-                            <button class="payment-action reject-payment"
-                                data-id="${payment.id}" data-action="reject">
-                                Reject
-                            </button>
-                        ` : escapeHtml(payment.rejection_reason || "-")}
+                            <div class="payment-actions-cell">
+                                <button type="button" class="payment-action approve-payment"
+                                    data-id="${payment.id}" data-action="approve">
+                                    Mark Paid
+                                </button>
+                                <button type="button" class="payment-action reject-payment"
+                                    data-id="${payment.id}" data-action="toggle-reject">
+                                    Reject
+                                </button>
+                                <div class="inline-reject-box" id="reject-box-${payment.id}" hidden>
+                                    <input type="text" id="reject-reason-${payment.id}" placeholder="Enter rejection reason..." maxlength="255">
+                                    <div style="display:flex; gap:6px;">
+                                        <button type="button" class="payment-action reject-payment" data-id="${payment.id}" data-action="confirm-reject">Confirm Reject</button>
+                                        <button type="button" class="toggle-btn" data-id="${payment.id}" data-action="cancel-reject">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                        ` : escapeHtml(payment.rejection_reason || "Verified")}
                     </td>
                 </tr>
             `).join("");
-
         } catch (error) {
             tableBody.innerHTML = `
                 <tr>
@@ -161,22 +192,34 @@
 
             if (!response.ok) {
                 showMessage(
-                    typeof data.detail === "string"
-                        ? data.detail
-                        : "Could not create payment request.",
+                    typeof data.detail === "string" ? data.detail : "Could not create payment request.",
                     false
                 );
                 return;
             }
 
-            showMessage("Payment request created successfully.", true);
+            showMessage("Payment request created and customer notified.", true);
             form.reset();
             await loadPayments();
-
         } catch (error) {
             showMessage("Unable to connect to server.", false);
         }
     });
+
+    async function submitDecision(paymentId, payload) {
+        const response = await fetch(`/admin/payments/${paymentId}/decision`, {
+            method: "PATCH",
+            headers: authHeaders(),
+            body: JSON.stringify(payload),
+        });
+        const data = await response.json();
+        if (!response.ok) {
+            showMessage(data.detail || "Could not update payment.", false);
+            return;
+        }
+        showMessage(`Payment #${paymentId} marked as ${payload.status}.`, true);
+        await loadPayments();
+    }
 
     tableBody.addEventListener("click", async (event) => {
         const button = event.target.closest("button[data-action]");
@@ -185,55 +228,27 @@
         const paymentId = Number(button.dataset.id);
         const action = button.dataset.action;
 
-        let payload;
-
         if (action === "approve") {
-            if (!confirm("Are you sure you want to approve this payment?")) {
+            button.disabled = true;
+            await submitDecision(paymentId, { status: "Paid" });
+        } else if (action === "toggle-reject") {
+            const box = document.getElementById(`reject-box-${paymentId}`);
+            if (box) box.hidden = !box.hidden;
+        } else if (action === "cancel-reject") {
+            const box = document.getElementById(`reject-box-${paymentId}`);
+            if (box) box.hidden = true;
+        } else if (action === "confirm-reject") {
+            const input = document.getElementById(`reject-reason-${paymentId}`);
+            const reason = input ? input.value.trim() : "";
+            if (!reason) {
+                showMessage("Please enter a rejection reason before confirming.", false);
                 return;
             }
-
-            payload = { status: "Paid" };
-
-        } else if (action === "reject") {
-            const reason = prompt("Enter the reason for rejecting this payment:");
-
-            if (reason === null) return;
-
-            if (!reason.trim()) {
-                alert("Rejection reason is required.");
-                return;
-            }
-
-            payload = {
+            button.disabled = true;
+            await submitDecision(paymentId, {
                 status: "Rejected",
-                rejection_reason: reason.trim(),
-            };
-        } else {
-            return;
-        }
-
-        try {
-            const response = await fetch(
-                `/admin/payments/${paymentId}/decision`,
-                {
-                    method: "PATCH",
-                    headers: authHeaders(),
-                    body: JSON.stringify(payload),
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                alert(data.detail || "Could not update payment.");
-                return;
-            }
-
-            alert("Payment status updated successfully.");
-            await loadPayments();
-
-        } catch (error) {
-            alert("Unable to connect to server.");
+                rejection_reason: reason,
+            });
         }
     });
 

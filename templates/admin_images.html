@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Project Images | BuildRight{% endblock %}
+
+{% block role %}admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/portal.css">
+{% endblock %}
+
+{% block content %}
+<div class="portal-shell">
+    {% include "partials/admin_topbar.html" %}
+
+    <div class="portal-workspace">
+        <div class="portal-welcome-banner">
+            <div>
+                <span class="portal-banner-tag">Visual Site Gallery</span>
+                <h1>House &amp; Property Images</h1>
+                <p>Upload construction site photos, exterior elevations, and stage images so customers can view progress visually.</p>
+            </div>
+            <div class="portal-banner-decoration">
+                <span>BR</span>
+            </div>
+        </div>
+
+        {% set active_nav = "images" %}
+        {% include "partials/admin_nav.html" %}
+
+        <div class="portal-content">
+            <div class="portal-section-heading">
+                <div>
+                    <span class="portal-heading-label">Visual Progress</span>
+                    <h2>Manage Property Images</h2>
+                    <p>Upload photos for any project or filter the gallery below by project. Uploaded images appear directly on the customer's dashboard.</p>
+                </div>
+                <div class="portal-heading-status">
+                    <span class="portal-status-dot"></span>
+                    Images Gallery
+                </div>
+            </div>
+
+            <div class="card-dash">
+                <h3>Upload House / Property Image</h3>
+                <form id="admin-images-form" enctype="multipart/form-data">
+                    <div class="portal-form-grid">
+                        <div>
+                            <label for="img_project">Project</label>
+                            <select id="img_project" required>
+                                <option value="">Loading projects...</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="img_title">Photo Title / Caption</label>
+                            <input type="text" id="img_title" required minlength="2" maxlength="120" placeholder="e.g. Front Elevation &amp; Landscaping">
+                        </div>
+
+                        <div class="full-span">
+                            <label for="img_file">Select Image (JPG, PNG, WEBP, AVIF, max 5 MB)</label>
+                            <input type="file" id="img_file" accept="image/*" required>
+                        </div>
+                    </div>
+
+                    <button type="submit">Upload Image</button>
+                </form>
+                <p id="admin-images-message"></p>
+            </div>
+
+            <div class="card-dash">
+                <div class="notif-toolbar" style="flex-wrap:wrap;">
+                    <h3 style="margin:0;">Uploaded Project Images</h3>
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <label for="img_filter_project" style="margin:0; font-size:13px; color:var(--text-muted);">Filter:</label>
+                        <select id="img_filter_project" style="padding:8px 12px; border:1px solid #d7e0d9; border-radius:5px; font-family:inherit; font-size:13px;">
+                            <option value="">All Projects</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="admin-images-gallery">Loading images...</div>
+            </div>
+        </div>
+    </div>
+
+    {% include "partials/portal_footer.html" %}
+</div>
+
+<script src="/static/js/admin_images.js"></script>
+<script src="/static/js/notifications_ui.js"></script>
+{% endblock %}
