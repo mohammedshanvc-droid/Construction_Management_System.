@@ -1,6 +1,3 @@
-
-/* Complaints Section */
-
 .complaints-section {
     margin-top: 32px;
     scroll-margin-top: 100px;
@@ -15,7 +12,7 @@
 }
 
 .complaints-heading > p:last-child {
-    color: var(--text-muted, #64748b);
+    color: var(--text-muted);
     font-size: 14px;
 }
 
@@ -25,8 +22,8 @@
 
 .complaint-form-card h3,
 .complaint-history h3 {
-    color: var(--green-dark, #142d25);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--green-dark);
+    font-family: var(--font);
     font-size: 21px;
     font-weight: 600;
     margin: 0 0 20px;
@@ -46,7 +43,7 @@
 .staff-complaint-form label {
     font-size: 12px;
     font-weight: 700;
-    color: var(--text-dark, #26372f);
+    color: var(--text-dark);
     margin-top: 8px;
 }
 
@@ -60,12 +57,12 @@
     width: 100%;
     box-sizing: border-box;
     padding: 11px 13px;
-    border: 1px solid #d7e0d9;
+    border: 1px solid var(--input-border);
     border-radius: 5px;
     font-family: inherit;
     font-size: 14px;
     background: #fbfcfb;
-    color: var(--text-dark, #26372f);
+    color: var(--text-dark);
 }
 
 #complaint-form textarea,
@@ -82,8 +79,8 @@
 .staff-complaint-form select:focus,
 .staff-complaint-form textarea:focus {
     outline: none;
-    background: #ffffff;
-    border-color: var(--green-main, #214b3c);
+    background: var(--white);
+    border-color: var(--green-main);
     box-shadow: 0 0 0 3px rgba(33, 75, 60, 0.14);
 }
 
@@ -92,9 +89,9 @@
 .staff-complaint-form button {
     margin-top: 12px;
     padding: 12px 20px;
-    background: var(--green-dark, #142d25);
+    background: var(--green-dark);
     color: white;
-    border: 1px solid var(--green-dark, #142d25);
+    border: 1px solid var(--green-dark);
     border-radius: 4px;
     font-size: 12px;
     font-weight: 700;
@@ -107,7 +104,7 @@
 #complaint-form button:hover,
 .admin-complaint-form button:hover,
 .staff-complaint-form button:hover {
-    background: var(--green-main, #214b3c);
+    background: var(--green-main);
 }
 
 #complaint-form button:disabled,
@@ -124,11 +121,11 @@
 }
 
 .complaint-success {
-    color: #247344;
+    color: var(--success);
 }
 
 .complaint-error {
-    color: #a83d3d;
+    color: var(--danger);
 }
 
 .complaint-history {
@@ -137,7 +134,7 @@
 
 .complaint-card {
     margin-bottom: 18px;
-    border-left: 4px solid var(--gold, #e9c46a) !important;
+    border-left: 4px solid var(--gold) !important;
 }
 
 .complaint-card-top {
@@ -149,8 +146,8 @@
 }
 
 .complaint-card h3 {
-    color: var(--green-dark, #142d25);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--green-dark);
+    font-family: var(--font);
     font-size: 19px;
     font-weight: 600;
     margin: 0 0 7px;
@@ -158,7 +155,7 @@
 
 .complaint-project,
 .complaint-date {
-    color: var(--text-muted, #758078);
+    color: var(--text-muted);
     font-size: 13px;
     margin: 3px 0;
 }
@@ -173,8 +170,8 @@
 }
 
 .complaint-pending {
-    background: #fef3c7;
-    color: #92400e;
+    background: var(--warning-bg);
+    color: var(--warning-text);
 }
 
 .complaint-progress {
@@ -183,43 +180,43 @@
 }
 
 .complaint-resolved {
-    background: #e0f3e6;
-    color: #247344;
+    background: var(--success-bg);
+    color: var(--success);
 }
 
 .complaint-rejected {
-    background: #fde7e7;
-    color: #a83d3d;
+    background: var(--danger-bg);
+    color: var(--danger);
 }
 
 .complaint-card > p {
-    color: var(--text-dark, #26372f);
+    color: var(--text-dark);
     font-size: 14px;
     line-height: 1.6;
 }
 
 .complaint-response {
-    background: var(--green-soft, #eaf1ec);
+    background: var(--green-soft);
     border-radius: 6px;
     padding: 14px 16px;
     margin-top: 16px;
 }
 
 .complaint-response strong {
-    color: var(--green-dark, #142d25);
+    color: var(--green-dark);
     font-size: 12px;
     letter-spacing: 0.8px;
-    }
+}
 
 .complaint-response p {
-    color: var(--text-dark, #26372f);
+    color: var(--text-dark);
     font-size: 14px;
     margin: 6px 0 0;
     line-height: 1.5;
 }
 
 .complaint-empty {
-    color: var(--text-muted, #758078);
+    color: var(--text-muted);
     font-size: 14px;
     padding: 12px 0;
 }

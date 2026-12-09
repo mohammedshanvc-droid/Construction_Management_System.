@@ -1,0 +1,118 @@
+
+.edit-project-card {
+    background: #ffffff;
+    border: 1px solid #e1e9e3;
+    border-radius: 9px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(20, 50, 38, 0.04);
+}
+
+.edit-project-card h3 {
+    color: #15372c;
+    font-size: 23px;
+    margin: 0 0 25px;
+}
+
+.edit-project-card .portal-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.edit-project-card label {
+    display: block;
+    margin-bottom: 8px;
+    color: #18392f;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.edit-project-card input,
+.edit-project-card select {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 14px;
+    border: 1px solid #d7e1da;
+    border-radius: 6px;
+    background: #fbfcfb;
+    color: #243a32;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.edit-project-card input:focus,
+.edit-project-card select:focus {
+    border-color: #26734d;
+    box-shadow: 0 0 0 3px rgba(38, 115, 77, 0.10);
+}
+
+.edit-project-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.edit-project-actions #update-btn {
+    margin: 0;
+    padding: 13px 25px;
+    background: #15372c;
+    color: white;
+    border: 1px solid #15372c;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.edit-project-actions #update-btn:hover {
+    background: #245743;
+}
+
+.edit-project-actions #update-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.edit-cancel-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #ffffff;
+    color: #15372c;
+    border: 1px solid #d7e1da;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.edit-cancel-btn:hover {
+    background: #f0f5f1;
+}
+
+#edit-message {
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 650px) {
+    .edit-project-card {
+        padding: 20px;
+    }
+
+    .edit-project-card .portal-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edit-project-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .edit-project-actions button,
+    .edit-project-actions a {
+        text-align: center;
+    }
+}

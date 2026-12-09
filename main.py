@@ -124,3 +124,16 @@ def admin_materials_page(request: Request):
 @app.get("/admin/images-page", response_class=HTMLResponse)
 def admin_images_page(request: Request):
     return templates.TemplateResponse(request, "admin_images.html")
+
+@app.get("/admin/images-page", response_class=HTMLResponse)
+def admin_images_page(request: Request):
+    return templates.TemplateResponse(request, "admin_images.html")
+
+
+@app.get("/admin/edit-project/{project_id}", response_class=HTMLResponse)
+def admin_edit_project_page(request: Request, project_id: int):
+    return templates.TemplateResponse(
+        request,
+        "admin_edit_project.html",
+        {"project_id": project_id}
+    )

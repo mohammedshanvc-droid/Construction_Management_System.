@@ -31,17 +31,16 @@
             <div class="portal-section-heading">
                 <div>
                     <span class="portal-heading-label">Project Lifecycle</span>
-                    <h2>Create &amp; Manage Projects</h2>
-                    <p>Every new project automatically initializes 13 standard construction stages from Planning &amp; Design to Project Completion.</p>
+                    <h2>Project List</h2>
+                    <p>Click a project name to view its stages, staff, and progress. Click Edit to update its details.</p>
                 </div>
                 <div class="portal-heading-status">
-                    <span class="portal-status-dot"></span>
-                    Project Hub
+                    <button type="button" id="add-toggle-btn" class="portal-btn-primary" style="margin-top:0;">+ Add Project</button>
                 </div>
             </div>
 
-            <div class="card-dash">
-                <h3 id="form-title">Add a project</h3>
+            <div class="card-dash" id="add-card" style="display:none;">
+                <h3>Add a project</h3>
                 <form id="project-form">
                     <div class="portal-form-grid">
                         <div>
@@ -78,14 +77,13 @@
                     </div>
 
                     <button type="submit" id="submit-btn">Create project</button>
-                    <button type="button" id="cancel-edit" class="cancel-btn" hidden>Cancel edit</button>
+                    <button type="button" id="cancel-add" class="cancel-btn">Cancel</button>
                 </form>
                 <p id="project-message"></p>
             </div>
 
             <div class="card-dash">
-                <h3>Project List</h3>
-                <p style="margin-top:-8px; margin-bottom:16px;">Click a project name to manage its construction stages, assigned staff, progress updates, materials, and payments.</p>
+                <h3>All Projects</h3>
                 <div class="portal-table-wrap">
                     <table class="staff-table">
                         <thead>
@@ -110,6 +108,6 @@
     {% include "partials/portal_footer.html" %}
 </div>
 
-<script src="/static/js/admin_projects.js"></script>
+<script src="/static/js/admin_projects.js?v=4"></script>
 <script src="/static/js/notifications_ui.js"></script>
 {% endblock %}
