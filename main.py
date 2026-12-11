@@ -113,7 +113,10 @@ def admin_customers_page(request: Request):
 
 @app.get("/admin/projects-page", response_class=HTMLResponse)
 def admin_projects_page(request: Request):
-    return templates.TemplateResponse(request, "admin_projects.html")
+    return templates.TemplateResponse(
+        request,
+        "admin_projects.html"
+    )
 
 
 @app.get("/admin/projects-page/{project_id}", response_class=HTMLResponse)
@@ -153,9 +156,11 @@ def admin_edit_project_page(request: Request, project_id: int):
         {"project_id": project_id},
     )
 
+
 @app.get("/customer/notifications-page", response_class=HTMLResponse)
 def customer_notifications_page(request: Request):
     return templates.TemplateResponse(request, "customer_notifications.html")
+
 
 @app.get("/customer/complaints-page", response_class=HTMLResponse)
 def customer_complaints_page(request: Request):

@@ -5,22 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BuildRight | Admin Dashboard</title>
-
+    <link rel="icon" href="data:,">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="/static/css/admin.css?v=11">
+    <link rel="stylesheet" href="/static/css/admin.css?v=15">
 </head>
-
 <body>
 
 <div class="app-layout">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
-
         <div class="brand">
             <div class="brand-icon">B</div>
             <div>
@@ -32,119 +27,87 @@
         <p class="sidebar-label">MAIN MENU</p>
 
         <nav class="navigation">
-
             <a href="#dashboard" class="nav-link active" data-section="dashboard">
                 <span class="nav-icon">⌂</span>
                 <span>Dashboard</span>
             </a>
-
             <a href="#projects" class="nav-link" data-section="projects">
                 <span class="nav-icon">▦</span>
                 <span>Projects</span>
             </a>
-
             <a href="#customers" class="nav-link" data-section="customers">
                 <span class="nav-icon">♙</span>
                 <span>Customers</span>
             </a>
-
             <a href="#staff" class="nav-link" data-section="staff">
                 <span class="nav-icon">♧</span>
                 <span>Staff Management</span>
             </a>
-
             <a href="#payments" class="nav-link" data-section="payments">
                 <span class="nav-icon">₹</span>
                 <span>Payments</span>
             </a>
-
             <a href="#materials" class="nav-link" data-section="materials">
                 <span class="nav-icon">▤</span>
                 <span>Materials</span>
             </a>
-
             <a href="#images" class="nav-link" data-section="images">
                 <span class="nav-icon">▧</span>
                 <span>Project Images</span>
             </a>
-
             <a href="#complaints" class="nav-link" data-section="complaints">
                 <span class="nav-icon">☷</span>
                 <span>Complaints</span>
             </a>
-
         </nav>
 
         <div class="sidebar-bottom">
-
             <div class="admin-card">
                 <div class="admin-avatar" id="sidebarInitials">A</div>
-
                 <div class="admin-info">
                     <strong id="sidebarAdminName">Administrator</strong>
                     <span>System Administrator</span>
                 </div>
             </div>
-
             <button class="logout-button" id="logoutButton">
                 <span>↪</span> Logout
             </button>
-
         </div>
-
     </aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <!-- MAIN AREA -->
     <main class="main-area">
-
-        <!-- TOPBAR -->
         <header class="topbar">
-
             <div class="topbar-left">
-
                 <button class="menu-toggle" id="menuToggle">☰</button>
-
                 <div>
                     <span class="breadcrumb">BUILDRIGHT / ADMINISTRATION</span>
                     <h3 id="currentSectionLabel">Dashboard</h3>
                 </div>
-
             </div>
-
             <div class="topbar-right">
                 <span class="topbar-date" id="currentDate"></span>
                 <div class="topbar-avatar" id="topbarInitials">A</div>
             </div>
-
         </header>
 
         <div class="dashboard-content">
 
-            <!-- DASHBOARD SECTION -->
             <section class="portal-section" data-section-panel="dashboard">
-
                 <div class="welcome-section">
-
                     <div>
                         <span class="eyebrow">ADMINISTRATION OVERVIEW</span>
-
                         <h1>Welcome back, <span id="welcomeAdminName">Administrator</span></h1>
-
                         <p>Manage your construction operations from one place.</p>
                     </div>
-
                     <div class="welcome-date">
                         <span>TODAY</span>
                         <strong id="welcomeDate">Welcome to BuildRight</strong>
                     </div>
-
                 </div>
 
-                <!-- STATISTICS -->
                 <div class="stats-grid">
-
                     <div class="stat-card">
                         <div class="stat-top">
                             <span>Total Projects</span>
@@ -153,7 +116,6 @@
                         <h2 id="totalProjects">0</h2>
                         <p>Registered projects</p>
                     </div>
-
                     <div class="stat-card">
                         <div class="stat-top">
                             <span>Active Projects</span>
@@ -162,7 +124,6 @@
                         <h2 id="activeProjects">0</h2>
                         <p>Currently in progress</p>
                     </div>
-
                     <div class="stat-card">
                         <div class="stat-top">
                             <span>Total Customers</span>
@@ -171,7 +132,6 @@
                         <h2 id="totalCustomers">0</h2>
                         <p>Registered customers</p>
                     </div>
-
                     <div class="stat-card">
                         <div class="stat-top">
                             <span>Total Staff</span>
@@ -180,57 +140,44 @@
                         <h2 id="totalStaff">0</h2>
                         <p>Registered staff members</p>
                     </div>
-
                 </div>
 
-                <!-- DASHBOARD PANELS -->
                 <div class="dashboard-grid">
-
                     <section class="panel">
-
                         <div class="panel-header">
                             <div>
                                 <span class="eyebrow">MANAGEMENT</span>
                                 <h2>Company Overview</h2>
                             </div>
                         </div>
-
                         <div class="overview-grid">
-
-                            <button class="overview-item" data-go-section="projects">
+                            <button type="button" class="overview-item" data-go-section="projects">
                                 <span class="overview-icon">▦</span>
                                 <strong>Projects</strong>
                                 <small>Manage construction projects</small>
                             </button>
-
-                            <button class="overview-item" data-go-section="customers">
+                            <button type="button" class="overview-item" data-go-section="customers">
                                 <span class="overview-icon">♙</span>
                                 <strong>Customers</strong>
                                 <small>Manage customer accounts</small>
                             </button>
-
-                            <button class="overview-item" data-go-section="staff">
+                            <button type="button" class="overview-item" data-go-section="staff">
                                 <span class="overview-icon">♧</span>
                                 <strong>Staff</strong>
                                 <small>Manage your team</small>
                             </button>
-
                         </div>
-
                     </section>
 
                     <section class="panel">
-
                         <div class="panel-header">
                             <div>
                                 <span class="eyebrow">QUICK ACCESS</span>
                                 <h2>Quick Actions</h2>
                             </div>
                         </div>
-
                         <div class="quick-actions">
-
-                            <button class="quick-action" data-go-section="staff">
+                            <button type="button" class="quick-action" data-go-section="staff">
                                 <span>＋</span>
                                 <div>
                                     <strong>Add Staff Member</strong>
@@ -238,8 +185,7 @@
                                 </div>
                                 <b>→</b>
                             </button>
-
-                            <button class="quick-action" data-go-section="projects">
+                            <button type="button" class="quick-action" data-go-section="projects">
                                 <span>▦</span>
                                 <div>
                                     <strong>Manage Projects</strong>
@@ -247,8 +193,7 @@
                                 </div>
                                 <b>→</b>
                             </button>
-
-                            <button class="quick-action" data-go-section="customers">
+                            <button type="button" class="quick-action" data-go-section="customers">
                                 <span>♙</span>
                                 <div>
                                     <strong>Manage Customers</strong>
@@ -256,23 +201,218 @@
                                 </div>
                                 <b>→</b>
                             </button>
-
+                            <button type="button" class="quick-action" data-go-section="payments">
+                                <span>₹</span>
+                                <div>
+                                    <strong>Manage Payments</strong>
+                                    <small>Review payment requests</small>
+                                </div>
+                                <b>→</b>
+                            </button>
                         </div>
-
                     </section>
-
                 </div>
 
                 <footer class="dashboard-footer">
                     <span>BUILDRIGHT CONSTRUCTION MANAGEMENT SYSTEM</span>
                     <span>ADMINISTRATION PANEL</span>
                 </footer>
-
             </section>
 
-            <!-- STAFF SECTION -->
-            <section class="portal-section" data-section-panel="staff" hidden>
+            <section class="portal-section" data-section-panel="projects" hidden>
+                <div class="section-heading">
+                    <span class="eyebrow">PROJECT MANAGEMENT</span>
+                    <h1>Construction Projects</h1>
+                    <p>Create projects, assign customers and monitor construction progress.</p>
+                </div>
 
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top"><span>Total Projects</span><span class="stat-icon">▦</span></div>
+                        <h2 id="projectTotalCount">0</h2>
+                        <p>All registered projects</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top"><span>Active Projects</span><span class="stat-icon">⌂</span></div>
+                        <h2 id="projectActiveCount">0</h2>
+                        <p>Currently active</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top"><span>Planning</span><span class="stat-icon">◷</span></div>
+                        <h2 id="projectPlanningCount">0</h2>
+                        <p>Projects in planning</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top"><span>Completed</span><span class="stat-icon">✓</span></div>
+                        <h2 id="projectCompletedCount">0</h2>
+                        <p>Completed projects</p>
+                    </div>
+                </div>
+
+                <section class="panel staff-form-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">NEW CONSTRUCTION PROJECT</span>
+                            <h2>Create Project</h2>
+                        </div>
+                    </div>
+                    <form id="projectForm">
+                        <div class="staff-form-grid">
+                            <div class="form-group">
+                                <label for="projectName">Project Name</label>
+                                <input type="text" id="projectName" placeholder="Enter project name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="projectCustomer">Customer</label>
+                                <select id="projectCustomer" required>
+                                    <option value="">Select customer</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="projectLocation">Location</label>
+                                <input type="text" id="projectLocation" placeholder="Enter project location" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="projectBudget">Project Budget</label>
+                                <input type="number" id="projectBudget" min="0" step="0.01" placeholder="Enter budget" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="projectStatus">Project Status</label>
+                                <select id="projectStatus" required>
+                                    <option value="Planning">Planning</option>
+                                    <option value="Active">Active</option>
+                                    <option value="On hold">On hold</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="staff-form-bottom">
+                            <p id="projectFormMessage" class="form-message"></p>
+                            <button type="submit" class="primary-button" id="projectSubmitButton">Create Project</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="panel staff-list-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">PROJECT DIRECTORY</span>
+                            <h2>All Projects</h2>
+                        </div>
+                        <button type="button" class="secondary-button" id="projectRefreshButton">Refresh</button>
+                    </div>
+                    <div class="staff-toolbar">
+                        <input type="search" id="projectSearch" placeholder="Search projects...">
+                        <select id="projectStatusFilter">
+                            <option value="all">All Projects</option>
+                            <option value="Planning">Planning</option>
+                            <option value="Active">Active</option>
+                            <option value="On hold">On hold</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                    <div id="projectMessage" class="staff-message"></div>
+                    <div class="staff-table-wrap">
+                        <table class="staff-table">
+                            <thead>
+                                <tr>
+                                    <th>PROJECT</th>
+                                    <th>CUSTOMER</th>
+                                    <th>LOCATION</th>
+                                    <th>BUDGET</th>
+                                    <th>STATUS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="projectTableBody">
+                                <tr><td colspan="6" class="table-loading">Loading projects...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="projectEmptyState" class="empty-state" hidden>No projects found.</div>
+                </section>
+
+                <section class="panel staff-list-panel" id="projectStagesPanel" hidden>
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">CONSTRUCTION PROGRESS</span>
+                            <h2 id="projectStagesTitle">Project Stages</h2>
+                        </div>
+                        <button type="button" class="secondary-button" id="closeProjectStagesButton">Close</button>
+                    </div>
+                    <div id="projectStagesMessage" class="staff-message"></div>
+                    <div id="projectStagesList"></div>
+                </section>
+            </section>
+
+            <section class="portal-section" data-section-panel="customers" hidden>
+                <div class="section-heading">
+                    <span class="eyebrow">CUSTOMER MANAGEMENT</span>
+                    <h1>Customer Directory</h1>
+                    <p>View customer accounts and manage customer information.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top"><span>Total Customers</span><span class="stat-icon">♙</span></div>
+                        <h2 id="customerTotalCount">0</h2>
+                        <p>Registered customers</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top"><span>Active Customers</span><span class="stat-icon">✓</span></div>
+                        <h2 id="customerActiveCount">0</h2>
+                        <p>Active accounts</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top"><span>Inactive Customers</span><span class="stat-icon">◷</span></div>
+                        <h2 id="customerInactiveCount">0</h2>
+                        <p>Inactive accounts</p>
+                    </div>
+                </div>
+
+                <section class="panel staff-list-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">CUSTOMER DIRECTORY</span>
+                            <h2>All Customers</h2>
+                        </div>
+                        <button type="button" class="secondary-button" id="customerRefreshButton">Refresh</button>
+                    </div>
+
+                    <div class="staff-toolbar">
+                        <input type="search" id="customerSearch" placeholder="Search customers...">
+                        <select id="customerStatusFilter">
+                            <option value="all">All Customers</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                    <div id="customerMessage" class="staff-message"></div>
+
+                    <div class="staff-table-wrap">
+                        <table class="staff-table">
+                            <thead>
+                                <tr>
+                                    <th>CUSTOMER</th>
+                                    <th>USERNAME</th>
+                                    <th>EMAIL</th>
+                                    <th>PHONE</th>
+                                    <th>ADDRESS</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customerTableBody">
+                                <tr><td colspan="6" class="table-loading">Loading customers...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="customerEmptyState" class="empty-state" hidden>No customers found.</div>
+                </section>
+            </section>
+
+            <section class="portal-section" data-section-panel="staff" hidden>
                 <div class="section-heading">
                     <span class="eyebrow">TEAM ADMINISTRATION</span>
                     <h1>Staff Management</h1>
@@ -280,91 +420,65 @@
                 </div>
 
                 <section class="panel staff-form-panel">
-
                     <div class="panel-header">
                         <div>
                             <span class="eyebrow">NEW TEAM MEMBER</span>
                             <h2>Add Staff Member</h2>
                         </div>
                     </div>
-
                     <form id="staffForm">
-
                         <div class="staff-form-grid">
-
                             <div class="form-group">
                                 <label for="staffFullName">Full Name</label>
                                 <input type="text" id="staffFullName" placeholder="Enter full name" required>
                             </div>
-
                             <div class="form-group">
                                 <label for="staffUsername">Username</label>
                                 <input type="text" id="staffUsername" placeholder="Enter username" required>
                             </div>
-
                             <div class="form-group">
                                 <label for="staffEmail">Email Address</label>
                                 <input type="email" id="staffEmail" placeholder="Enter email address" required>
                             </div>
-
                             <div class="form-group">
                                 <label for="staffPhone">Phone Number</label>
                                 <input type="text" id="staffPhone" placeholder="Enter phone number" required>
                             </div>
-
                             <div class="form-group">
                                 <label for="staffDesignation">Designation</label>
                                 <input type="text" id="staffDesignation" placeholder="e.g. Site Engineer" required>
                             </div>
-
                             <div class="form-group">
                                 <label for="staffPassword">Password</label>
                                 <input type="password" id="staffPassword" placeholder="Create password" required>
                             </div>
-
                         </div>
-
                         <div class="staff-form-bottom">
                             <p id="staffFormMessage" class="form-message"></p>
-
-                            <button type="submit" class="primary-button" id="staffSubmitButton">
-                                + Add Staff
-                            </button>
+                            <button type="submit" class="primary-button" id="staffSubmitButton">Add Staff</button>
                         </div>
-
                     </form>
-
                 </section>
 
                 <section class="panel staff-list-panel">
-
                     <div class="panel-header">
                         <div>
                             <span class="eyebrow">YOUR TEAM</span>
                             <h2>Staff Members</h2>
                         </div>
-
-                        <button type="button" class="secondary-button" id="staffRefreshButton">
-                            ↻ Refresh
-                        </button>
+                        <button type="button" class="secondary-button" id="staffRefreshButton">Refresh</button>
                     </div>
-
                     <div class="staff-toolbar">
                         <input type="search" id="staffSearch" placeholder="Search staff members...">
-
                         <select id="staffStatusFilter">
                             <option value="all">All Staff</option>
                             <option value="active">Active</option>
                             <option value="inactive">Inactive</option>
                         </select>
                     </div>
-
                     <div id="staffMessage" class="staff-message"></div>
-
                     <div class="staff-table-wrap">
-
                         <table class="staff-table">
-
                             <thead>
                                 <tr>
                                     <th>STAFF MEMBER</th>
@@ -375,104 +489,486 @@
                                     <th>ACTIONS</th>
                                 </tr>
                             </thead>
-
                             <tbody id="staffTableBody">
-                                <tr>
-                                    <td colspan="6" class="table-loading">Loading staff members...</td>
-                                </tr>
+                                <tr><td colspan="6" class="table-loading">Loading staff members...</td></tr>
                             </tbody>
-
                         </table>
-
                     </div>
-
-                    <div id="staffEmptyState" class="empty-state" hidden>
-                        No staff members found.
-                    </div>
-
+                    <div id="staffEmptyState" class="empty-state" hidden>No staff members found.</div>
                 </section>
-
-            </section>
-
-            <!-- OTHER MANAGEMENT SECTIONS -->
-            <section class="portal-section" data-section-panel="customers" hidden>
-                <div class="section-heading">
-                    <span class="eyebrow">CUSTOMER MANAGEMENT</span>
-                    <h1>Customers</h1>
-                    <p>Manage customer accounts and information.</p>
-                </div>
-                <div class="panel placeholder-panel">
-                    <h2>Customer Management</h2>
-                    <p>Customer management interface will be connected to the existing customer APIs.</p>
-                </div>
-            </section>
-
-            <section class="portal-section" data-section-panel="projects" hidden>
-                <div class="section-heading">
-                    <span class="eyebrow">PROJECT MANAGEMENT</span>
-                    <h1>Projects</h1>
-                    <p>Manage construction projects and their progress.</p>
-                </div>
-                <div class="panel placeholder-panel">
-                    <h2>Project Management</h2>
-                    <p>Project creation, project details and stage management will be connected here.</p>
-                </div>
             </section>
 
             <section class="portal-section" data-section-panel="payments" hidden>
                 <div class="section-heading">
                     <span class="eyebrow">FINANCIAL MANAGEMENT</span>
-                    <h1>Payments</h1>
-                    <p>Monitor customer payment requests and decisions.</p>
+                    <h1>Payment Management</h1>
+                    <p>Create payment requests and monitor customer payment decisions.</p>
                 </div>
-                <div class="panel placeholder-panel">
-                    <h2>Payment Management</h2>
-                    <p>Payment management interface will be connected after verifying the payment APIs.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Payments</span>
+                            <span class="stat-icon">₹</span>
+                        </div>
+                        <h2 id="paymentTotalCount">0</h2>
+                        <p>All payment records</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Pending</span>
+                            <span class="stat-icon">◷</span>
+                        </div>
+                        <h2 id="paymentPendingCount">0</h2>
+                        <p>Awaiting decision</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Approved</span>
+                            <span class="stat-icon">✓</span>
+                        </div>
+                        <h2 id="paymentApprovedCount">0</h2>
+                        <p>Approved payments</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Rejected</span>
+                            <span class="stat-icon">×</span>
+                        </div>
+                        <h2 id="paymentRejectedCount">0</h2>
+                        <p>Rejected payments</p>
+                    </div>
                 </div>
+
+                <section class="panel staff-form-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">NEW PAYMENT REQUEST</span>
+                            <h2>Create Payment Request</h2>
+                        </div>
+                    </div>
+
+                    <form id="paymentForm">
+                        <div class="staff-form-grid">
+                            <div class="form-group">
+                                <label for="paymentProject">Project</label>
+                                <select id="paymentProject" required>
+                                    <option value="">Select project</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="paymentTitle">Payment Title</label>
+                                <input type="text" id="paymentTitle" placeholder="e.g. Foundation work" maxlength="150" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="paymentAmount">Amount (₹)</label>
+                                <input type="number" id="paymentAmount" min="1" step="0.01" placeholder="Enter payment amount" required>
+                            </div>
+                        </div>
+
+                        <div class="staff-form-bottom">
+                            <p id="paymentFormMessage" class="form-message" aria-live="polite"></p>
+                            <button type="submit" class="primary-button" id="paymentSubmitButton">Create Request</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="panel staff-list-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">PAYMENT DIRECTORY</span>
+                            <h2>All Payment Records</h2>
+                        </div>
+                        <button type="button" class="secondary-button" id="paymentRefreshButton">Refresh</button>
+                    </div>
+
+                    <div class="staff-toolbar">
+                        <input type="search" id="paymentSearch" placeholder="Search by project or payment title...">
+                        <select id="paymentStatusFilter">
+                            <option value="all">All Payments</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+
+                    <div id="paymentMessage" class="staff-message" aria-live="polite"></div>
+
+                    <div class="staff-table-wrap">
+                        <table class="staff-table">
+                            <thead>
+                                <tr>
+                                    <th>PAYMENT ID</th>
+                                    <th>PROJECT</th>
+                                    <th>PAYMENT TITLE</th>
+                                    <th>AMOUNT</th>
+                                    <th>STATUS</th>
+                                    <th>REJECTION REASON</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentTableBody">
+                                <tr>
+                                    <td colspan="7" class="table-loading">Loading payment records...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="paymentEmptyState" class="empty-state" hidden>
+                        <h3>No payment records found</h3>
+                        <p>Payment requests will appear here.</p>
+                    </div>
+                </section>
             </section>
 
             <section class="portal-section" data-section-panel="materials" hidden>
                 <div class="section-heading">
-                    <span class="eyebrow">RESOURCE MANAGEMENT</span>
+                    <span class="eyebrow">INVENTORY MANAGEMENT</span>
                     <h1>Materials</h1>
-                    <div class="panel placeholder-panel">
-                        <h2>Material Management</h2>
-                        <p>Material management interface will be connected after verifying the existing APIs.</p>
+                    <p>Manage construction materials across your projects.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Materials</span>
+                        </div>
+                        <h2 id="materialTotalCount">0</h2>
+                        <p>Materials in selected project</p>
                     </div>
                 </div>
+
+                <section class="panel staff-form-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">INVENTORY ENTRY</span>
+                            <h2>Add Material</h2>
+                        </div>
+                    </div>
+
+                    <form id="materialForm">
+                        <div class="staff-form-grid">
+                            <div class="form-group">
+                                <label for="materialProject">Project</label>
+                                <select id="materialProject" required>
+                                    <option value="">Select project</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="materialName">Material Name</label>
+                                <input type="text" id="materialName" placeholder="Enter material name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="materialQuantity">Quantity</label>
+                                <input type="number" id="materialQuantity" min="0.01" step="any" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="materialUnit">Unit</label>
+                                <input type="text" id="materialUnit" placeholder="kg, bags, pieces, etc." required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="materialPrice">Price</label>
+                                <input type="number" id="materialPrice" min="0" step="0.01" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="materialSupplier">Supplier</label>
+                                <input type="text" id="materialSupplier" placeholder="Enter supplier name">
+                            </div>
+                        </div>
+
+                        <div class="staff-form-bottom">
+                            <p id="materialFormMessage" class="form-message"></p>
+                            <button type="submit" class="primary-button" id="materialSubmitButton">
+                                Add Material
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="panel staff-list-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">PROJECT INVENTORY</span>
+                            <h2>Material Records</h2>
+                        </div>
+                        <button type="button" class="secondary-button" id="materialRefreshButton">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div class="staff-toolbar">
+                        <input type="search" id="materialSearch" placeholder="Search materials...">
+                        <select id="materialFilterProject">
+                            <option value="">Select project</option>
+                        </select>
+                    </div>
+
+                    <div id="materialMessage" class="staff-message"></div>
+
+                    <div class="staff-table-wrap">
+                        <table class="staff-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>MATERIAL</th>
+                                    <th>QUANTITY</th>
+                                    <th>UNIT</th>
+                                    <th>PRICE</th>
+                                    <th>SUPPLIER</th>
+                                </tr>
+                            </thead>
+                            <tbody id="materialTableBody">
+                                <tr>
+                                    <td colspan="6" class="table-loading">
+                                        Select a project to view materials.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="materialEmptyState" class="empty-state" hidden>
+                        No materials found.
+                    </div>
+                </section>
             </section>
 
             <section class="portal-section" data-section-panel="images" hidden>
                 <div class="section-heading">
                     <span class="eyebrow">PROJECT GALLERY</span>
                     <h1>Project Images</h1>
-                    <p>View and manage construction project images.</p>
+                    <p>Upload and manage construction photos for your projects.</p>
                 </div>
-                <div class="panel placeholder-panel">
-                    <h2>Project Image Management</h2>
-                    <p>Project image management interface will be connected to the existing APIs.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Project Images</span>
+                            <span class="stat-icon">▧</span>
+                        </div>
+                        <h2 id="imageTotalCount">0</h2>
+                        <p>Uploaded project photos</p>
+                    </div>
                 </div>
+
+                <section class="panel staff-form-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">UPLOAD PROJECT PHOTO</span>
+                            <h2>Add New Image</h2>
+                        </div>
+                    </div>
+
+                    <form id="projectImageForm">
+                        <div class="staff-form-grid">
+                            <div class="form-group">
+                                <label for="imageProject">Select Project</label>
+                                <select id="imageProject" required>
+                                    <option value="">Select project</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="imageTitle">Image Title</label>
+                                <input
+                                    type="text"
+                                    id="imageTitle"
+                                    placeholder="e.g. Foundation Work"
+                                    minlength="2"
+                                    maxlength="120"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group image-file-group">
+                                <label for="projectImageFile">Choose Image</label>
+                                <input
+                                    type="file"
+                                    id="projectImageFile"
+                                    accept=".jpg,.jpeg,.png,.webp,.avif,image/jpeg,image/png,image/webp,image/avif"
+                                    required
+                                >
+                                <small>JPG, JPEG, PNG, WEBP or AVIF. Maximum size: 5 MB.</small>
+                            </div>
+                        </div>
+
+                        <div id="imagePreviewContainer" class="image-preview-container" hidden>
+                            <img id="projectImagePreview" src="" alt="Selected project image preview">
+                        </div>
+
+                        <div class="staff-form-bottom">
+                            <p id="imageFormMessage" class="form-message" aria-live="polite"></p>
+                            <button type="submit" class="primary-button" id="imageSubmitButton">
+                                Upload Image
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="panel staff-list-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">IMAGE DIRECTORY</span>
+                            <h2>Uploaded Project Images</h2>
+                        </div>
+                        <button type="button" class="secondary-button" id="imageRefreshButton">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div class="staff-toolbar">
+                        <input type="search" id="imageSearch" placeholder="Search images or projects...">
+
+                        <select id="imageProjectFilter">
+                            <option value="">All Projects</option>
+                        </select>
+                    </div>
+
+                    <div id="imageMessage" class="staff-message" aria-live="polite"></div>
+
+                    <div id="projectImageGallery" class="project-image-gallery"></div>
+
+                    <div id="imageEmptyState" class="empty-state" hidden>
+                        No project images found.
+                    </div>
+                </section>
             </section>
 
             <section class="portal-section" data-section-panel="complaints" hidden>
                 <div class="section-heading">
                     <span class="eyebrow">CUSTOMER SUPPORT</span>
-                    <h1>Complaints</h1>
-                    <p>Review and manage customer complaints.</p>
+                    <h1>Complaint Management</h1>
+                    <p>Review customer complaints, respond to issues and track resolution status.</p>
                 </div>
-                <div class="panel placeholder-panel">
-                    <h2>Complaint Management</h2>
-                    <p>Complaint management interface will be connected after verifying the existing APIs.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Complaints</span>
+                            <span class="stat-icon">☷</span>
+                        </div>
+                        <h2 id="complaintTotalCount">0</h2>
+                        <p>All customer complaints</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Pending</span>
+                            <span class="stat-icon">◷</span>
+                        </div>
+                        <h2 id="complaintPendingCount">0</h2>
+                        <p>Waiting for review</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>In Progress</span>
+                            <span class="stat-icon">↻</span>
+                        </div>
+                        <h2 id="complaintProgressCount">0</h2>
+                        <p>Currently being handled</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Resolved</span>
+                            <span class="stat-icon">✓</span>
+                        </div>
+                        <h2 id="complaintResolvedCount">0</h2>
+                        <p>Successfully resolved</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Rejected</span>
+                            <span class="stat-icon">×</span>
+                        </div>
+                        <h2 id="complaintRejectedCount">0</h2>
+                        <p>Rejected complaints</p>
+                    </div>
                 </div>
+
+                <section class="panel staff-list-panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">CUSTOMER FEEDBACK</span>
+                            <h2>All Complaints</h2>
+                        </div>
+
+                        <button type="button" class="secondary-button" id="complaintRefreshButton">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div class="staff-toolbar">
+                        <input
+                            type="search"
+                            id="complaintSearch"
+                            placeholder="Search customer, project or complaint..."
+                        >
+
+                        <select id="complaintStatusFilter">
+                            <option value="all">All Complaints</option>
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+
+                    <div id="complaintMessage" class="staff-message" aria-live="polite"></div>
+
+                    <div class="staff-table-wrap">
+                        <table class="staff-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>CUSTOMER</th>
+                                    <th>PROJECT</th>
+                                    <th>COMPLAINT DETAILS</th>
+                                    <th>DATE</th>
+                                    <th>STATUS</th>
+                                    <th>ADMIN RESPONSE</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="complaintTableBody">
+                                <tr>
+                                    <td colspan="7" class="table-loading">
+                                        Loading complaints...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="complaintEmptyState" class="empty-state" hidden>
+                        <h3>No complaints found</h3>
+                        <p>Customer complaints will appear here.</p>
+                    </div>
+                </section>
             </section>
 
+            <footer class="dashboard-footer">
+                <span>BUILDRIGHT CONSTRUCTION MANAGEMENT SYSTEM</span>
+                <span>ADMINISTRATION PANEL</span>
+            </footer>
+
         </div>
-
     </main>
-
 </div>
 
-<script src="/static/js/admin.js?v=11"></script>
-
+<script src="/static/js/admin.js?v=15"></script>
 </body>
 </html>
