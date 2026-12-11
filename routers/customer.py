@@ -142,3 +142,18 @@ def my_payments(
         })
 
     return result
+
+
+
+
+
+@router.get("/me")
+def get_my_profile(
+    user: User = Depends(require_role("customer")),
+    database: Session = Depends(get_database),
+):
+    customer_row = database.query(Customer).filter(Customer.user_id == user.id).first()
+    return {
+        "username": user.username,
+        "full_name": customer_row.full_name if customer_row else user.username,
+    }

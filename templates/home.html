@@ -1,114 +1,351 @@
-{% extends "base.html" %}
 
-{% block title %}Home{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-{% block content %}
-<nav class="topnav">
-    <a href="/" class="brand">BuildRight<span>Constructions</span></a>
-    <div class="nav-links">
+    <title>BuildRight | Architecture & Construction</title>
+
+    <link rel="stylesheet" href="/static/css/home.css?v=3">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">BUILDRIGHT<span>.</span></a>
+
+    <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">Studio</a>
         <a href="#projects">Projects</a>
-        <a href="#process">Process</a>
-        <a href="/login" class="nav-btn">Login</a>
-    </div>
-</nav>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
 
-<section class="hero" id="top">
-    <div class="hero-inner">
-        <p class="eyebrow reveal">Custom house construction</p>
-        <h1 class="reveal">Creating Personal Homes</h1>
-        <span class="hero-divider reveal"></span>
-        <p class="hero-sub reveal">BuildRight Constructions</p>
-        <div class="hero-buttons reveal">
-            <a href="/register" class="btn btn-primary">Start your project</a>
-            <a href="/login" class="btn btn-outline">Login</a>
+    <a href="/login" class="nav-login">Client Login ↗</a>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+    <img
+        src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90"
+        alt="Contemporary luxury architectural residence"
+        class="hero-image"
+    >
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-top-label">
+        <span>ARCHITECTURE</span>
+        <span>DESIGN</span>
+        <span>CONSTRUCTION</span>
+    </div>
+
+    <div class="hero-content">
+        <span class="hero-eyebrow">DESIGNING SPACES. BUILDING FUTURES.</span>
+
+        <h1>
+            The Art of<br>
+            <span>Building Better.</span>
+        </h1>
+
+        <p>
+            Thoughtful architecture, exceptional craftsmanship
+            and spaces designed around the way you live.
+        </p>
+
+        <a href="/login" class="hero-button">
+            START YOUR PROJECT <span>↗</span>
+        </a>
+    </div>
+
+    <div class="hero-bottom">
+        <div class="hero-project">
+            <span class="project-index">01 / 04</span>
+            <span class="project-name">CONTEMPORARY RESIDENCE</span>
+            <span class="project-year">2026</span>
+        </div>
+
+        <div class="hero-scroll">
+            <span>SCROLL TO EXPLORE</span>
+            <span class="scroll-line"></span>
+        </div>
+
+        <div class="hero-location">
+            <span>BUILTRIGHT CONSTRUCTIONS</span>
+            <span>CRAFTED WITH PURPOSE</span>
         </div>
     </div>
-    <a href="#intro" class="scroll-cue" aria-label="Scroll down">&#8964;</a>
+
 </section>
 
-<section class="intro" id="intro">
-    <p class="eyebrow reveal">Since our first project</p>
-    <span class="gold-line reveal"></span>
-    <p class="intro-text reveal">
-        BuildRight Constructions builds custom homes with careful planning, honest communication, and
-        quality workmanship. From the first sketch to the final inspection, every stage of your house is
-        planned, tracked, and shared with you, so you always know where your project stands.
-    </p>
+<section class="about section" id="about">
+
+    <div class="section-label">
+        <span>01</span>
+        <span>THE STUDIO</span>
+    </div>
+
+    <div class="about-layout">
+
+        <div class="about-image">
+            <img
+                src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1100&q=85"
+                alt="Contemporary architectural interior"
+            >
+            <span class="image-caption">DESIGN WITH PURPOSE — BUILT TO LAST</span>
+        </div>
+
+        <div class="about-content">
+            <span class="eyebrow">WHO WE ARE</span>
+
+            <h2>
+                Creating spaces<br>
+                that feel like <span>home.</span>
+            </h2>
+
+            <p>
+                BuildRight brings together thoughtful planning,
+                quality construction and practical design to
+                create spaces that stand the test of time.
+            </p>
+
+            <p>
+                From the first conversation to the final handover,
+                we believe every detail deserves attention.
+            </p>
+
+            <a href="/login" class="text-link">DISCOVER OUR APPROACH ↗</a>
+
+            <div class="about-values">
+                <div>
+                    <h3>01</h3>
+                    <span>Quality</span>
+                </div>
+                <div>
+                    <h3>02</h3>
+                    <span>Transparency</span>
+                </div>
+                <div>
+                    <h3>03</h3>
+                    <span>Excellence</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
 </section>
 
-<section class="projects" id="projects">
-    <p class="eyebrow reveal">Our work</p>
-    <h2 class="section-title reveal">What we have created</h2>
-    <span class="gold-line reveal"></span>
+<section class="projects section" id="projects">
+
+    <div class="section-label">
+        <span>02</span>
+        <span>SELECTED WORK</span>
+    </div>
+
+    <div class="section-title-row">
+        <div>
+            <span class="eyebrow">OUR PORTFOLIO</span>
+            <h2>Spaces that inspire.</h2>
+        </div>
+
+        <p>
+            A collection of residential spaces shaped
+            by thoughtful design and careful execution.
+        </p>
+    </div>
+
     <div class="project-grid">
-        <div class="project-card reveal p1">
-            <div class="project-img"></div>
-            <h3>Valley Vista</h3>
-            <p>Desert residence with pool and open living</p>
-        </div>
-        <div class="project-card reveal p2">
-            <div class="project-img"></div>
-            <h3>Dancing Light</h3>
-            <p>Contemporary home with sculpted roofline</p>
-        </div>
-        <div class="project-card reveal p3">
-            <div class="project-img"></div>
-            <h3>The Craftsman</h3>
-            <p>Traditional family home with timber details</p>
-        </div>
-        <div class="project-card reveal p4">
-            <div class="project-img"></div>
-            <h3>Strata</h3>
-            <p>Modern home built around natural light</p>
-        </div>
+
+        <article class="project-card project-large">
+            <img
+                src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=85"
+                alt="Modern residential architecture"
+            >
+            <div class="project-info">
+                <span>RESIDENTIAL · 2026</span>
+                <h3>The Modern Residence</h3>
+                <span class="project-arrow">↗</span>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <img
+                src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=85"
+                alt="Luxury villa interior"
+            >
+            <div class="project-info">
+                <span>LUXURY VILLA · 2026</span>
+                <h3>Quiet Luxury</h3>
+                <span class="project-arrow">↗</span>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <img
+                src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=85"
+                alt="Contemporary living space"
+            >
+            <div class="project-info">
+                <span>INTERIOR · 2026</span>
+                <h3>Modern Living</h3>
+                <span class="project-arrow">↗</span>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <img
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85"
+                alt="Elegant interior design"
+            >
+            <div class="project-info">
+                <span>INTERIOR · 2026</span>
+                <h3>Elegant Spaces</h3>
+                <span class="project-arrow">↗</span>
+            </div>
+        </article>
+
     </div>
+
 </section>
 
-<section class="quote-band reveal">
-    <blockquote>
-        &ldquo;Throughout the process, the team guided us from beginning to end, with clear suggestions
-        and a solution for every challenge.&rdquo;
-    </blockquote>
-    <p class="quote-by">Happy homeowner</p>
+<section class="services section" id="services">
+
+    <div class="section-label">
+        <span>03</span>
+        <span>WHAT WE DO</span>
+    </div>
+
+    <div class="services-heading">
+        <span class="eyebrow">OUR EXPERTISE</span>
+        <h2>From first sketch<br>to final structure.</h2>
+    </div>
+
+    <div class="service-grid">
+
+        <article class="service-card">
+            <span>01 /</span>
+            <h3>House Construction</h3>
+            <p>Building beautiful, durable homes with quality materials and careful execution.</p>
+            <span class="service-arrow">↗</span>
+        </article>
+
+        <article class="service-card">
+            <span>02 /</span>
+            <h3>Project Planning</h3>
+            <p>Organized project planning, budgeting and management from the beginning.</p>
+            <span class="service-arrow">↗</span>
+        </article>
+
+        <article class="service-card">
+            <span>03 /</span>
+            <h3>Interior Design</h3>
+            <p>Creating comfortable, functional interiors with timeless character.</p>
+            <span class="service-arrow">↗</span>
+        </article>
+
+        <article class="service-card">
+            <span>04 /</span>
+            <h3>Renovation</h3>
+            <p>Reimagining existing spaces through thoughtful improvements and craftsmanship.</p>
+            <span class="service-arrow">↗</span>
+        </article>
+
+    </div>
+
 </section>
 
-<section class="process" id="process">
-    <p class="eyebrow reveal">How it works</p>
-    <h2 class="section-title reveal">Three steps to your new home</h2>
-    <span class="gold-line reveal"></span>
-    <div class="steps">
-        <div class="step reveal p1">
-            <span class="step-num">1</span>
-            <h3>Send an enquiry</h3>
-            <p>Share your requirements, location, and budget.</p>
+<section class="process section">
+
+    <div class="section-label">
+        <span>04</span>
+        <span>OUR APPROACH</span>
+    </div>
+
+    <div class="process-heading">
+        <span class="eyebrow">THE JOURNEY</span>
+        <h2>Good spaces begin<br>with a good process.</h2>
+    </div>
+
+    <div class="process-grid">
+
+        <div class="process-card">
+            <span>01</span>
+            <h3>Consultation</h3>
+            <p>Understanding your vision, needs and expectations.</p>
         </div>
-        <div class="step reveal p2">
-            <span class="step-num">2</span>
-            <h3>Plan and build</h3>
-            <p>We build stage by stage and keep you updated.</p>
+
+        <div class="process-card">
+            <span>02</span>
+            <h3>Planning</h3>
+            <p>Developing the design, budget and project schedule.</p>
         </div>
-        <div class="step reveal p3">
-            <span class="step-num">3</span>
+
+        <div class="process-card">
+            <span>03</span>
+            <h3>Construction</h3>
+            <p>Bringing the design to life with careful execution.</p>
+        </div>
+
+        <div class="process-card">
+            <span>04</span>
             <h3>Handover</h3>
-            <p>Final inspection, documents, and your finished home.</p>
+            <p>Completing the work and delivering your new space.</p>
         </div>
+
     </div>
+
 </section>
 
-<section class="cta-band reveal" id="contact">
-    <p class="eyebrow">Build with us</p>
-    <h2>Ready to start your dream house?</h2>
-    <p>Create a customer account and follow your project from day one.</p>
-    <a href="/register" class="btn btn-primary">Create an account</a>
+<section class="contact-section" id="contact">
+
+    <span class="eyebrow">05 / LET'S CREATE SOMETHING</span>
+
+    <h2>
+        Have a vision?<br>
+        Let's build it.
+    </h2>
+
+    <p>
+        Your next chapter starts with a conversation.
+    </p>
+
+    <a href="/login" class="contact-button">
+        BEGIN YOUR PROJECT ↗
+    </a>
+
 </section>
+
+</main>
 
 <footer class="footer">
-    <div>
-        <strong>BuildRight Constructions</strong>
-        <p>Phone: +91 00000 00000 &nbsp;|&nbsp; Email: info@buildright.local</p>
+
+    <div class="footer-main">
+        <a href="/" class="logo footer-logo">BUILDRIGHT<span>.</span></a>
+
+        <p>
+            Thoughtful spaces. Lasting structures.
+            Built with care and purpose.
+        </p>
+
+        <a href="/login" class="footer-login">CLIENT PORTAL ↗</a>
     </div>
-    <p class="copy">&copy; 2026 BuildRight Constructions. All rights reserved.</p>
+
+    <div class="footer-bottom">
+        <span>© 2026 BUILDRIGHT CONSTRUCTIONS</span>
+        <span>DESIGNED WITH PURPOSE.</span>
+        <a href="#home">BACK TO TOP ↑</a>
+    </div>
+
 </footer>
 
-<script src="/static/js/animations.js"></script>
-{% endblock %}
+<script src="/static/js/home.js?v=2"></script>
+
+</body>
+</html>

@@ -1,52 +1,95 @@
-const form = document.getElementById("login-form");
-const message = document.getElementById("message");
-const expectedRole = form.dataset.expected;
 
-const roleNames = { admin: "an admin", staff: "a staff", customer: "a customer" };
-const dashboards = {
-    admin: "/admin/dashboard-page",
-    staff: "/staff/dashboard",
-    customer: "/customer/dashboard",
-};
+document.addEventListener("DOMContentLoaded", function () {
 
-function showError(text) {
-    message.className = "error";
-    message.textContent = text;
-}
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("loginMessage");
+    const button = document.getElementById("loginButton");
+    const password = document.getElementById("password");
+    const toggle = document.getElementById("togglePassword");
 
-function showSuccess(text) {
-    message.className = "success";
-    message.textContent = text;
-}
+    toggle.addEventListener("click", function () {
+        const visible = password.type === "text";
 
-form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    message.textContent = "";
-
-    const response = await fetch("/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            username: document.getElementById("username").value,
-            password: document.getElementById("password").value,
-        }),
+        password.type = visible ? "password" : "text";
+        toggle.textContent = visible ? "SHOW" : "HIDE";
     });
 
-    const data = await response.json();
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-    if (!response.ok) {
-        showError(data.detail);
-        return;
-    }
+        message.className = "form-message";
+        message.textContent = "";
 
-    if (expectedRole !== "any" && data.role !== expectedRole) {
-        showError(`This account is not ${roleNames[expectedRole]} account. Use the correct login page.`);
-        return;
-    }
+        const username = document.getElementById("username").value.trim();
+        const passwordValue = password.value;
 
-    localStorage.setItem("token", data.access_token);
-    localStorage.setItem("role", data.role);
-    showSuccess("Login successful. Redirecting...");
+        button.disabled = true;
+        button.innerHTML = "SIGNING IN...";
 
-    setTimeout(() => { window.location.href = dashboards[data.role]; }, 800);
+        try {
+            const response = await fetch("/auth/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username,
+                    password: passwordValue
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Login failed. Please try again.");
+            }
+
+            if (!data.access_token || !data.role) {
+                throw new Error("Invalid login response.");
+            }
+
+            localStorage.removeItem("token");
+            localStorage.removeItem("role");
+            localStorage.removeItem("customer_name");
+            sessionStorage.removeItem("token");
+            sessionStorage.removeItem("role");
+            sessionStorage.removeItem("customer_name");
+
+            const storage = document.getElementById("rememberMe").checked
+                ? localStorage
+                : sessionStorage;
+
+            storage.setItem("token", data.access_token);
+            storage.setItem("role", data.role);
+
+            if (data.role === "customer") {
+                storage.setItem("customer_name", username);
+            }
+
+            message.textContent = "Login successful. Redirecting...";
+            message.className = "form-message success";
+
+            const destinations = {
+                admin: "/admin/dashboard-page",
+                staff: "/staff/dashboard",
+                customer: "/customer/dashboard"
+            };
+
+            const destination = destinations[data.role];
+
+            if (!destination) {
+                throw new Error("Unknown account role.");
+            }
+
+            window.location.href = destination;
+
+        } catch (error) {
+            message.textContent = error.message;
+            message.className = "form-message error";
+
+            button.disabled = false;
+            button.innerHTML = 'SIGN IN <span>↗</span>';
+        }
+    });
+
 });

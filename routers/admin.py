@@ -7,6 +7,7 @@ from schemas import StaffCreateRequest, ProjectCreateRequest, StageUpdateRequest
 from utils.dependencies import require_role
 from utils.notifications import create_notification
 from utils.security import hash_password
+from models import User, Staff, Customer, Project, ProjectStage, Payment, Complaint,ProjectAssignment, ProgressUpdate, ProjectImage, Notification
 
 router = APIRouter(prefix="/admin", tags=["Admin"])
 
@@ -157,6 +158,83 @@ def set_staff_status(
     staff_row.user.is_active = active
     database.commit()
     return {"message": "Staff status updated", "is_active": active}
+
+
+
+
+def _user_has_records(database, linked_user_id):
+    checks = [
+        database.query(ProgressUpdate).filter(ProgressUpdate.created_by_id == linked_user_id),
+        database.query(ProjectImage).filter(ProjectImage.uploaded_by_id == linked_user_id),
+        database.query(Payment).filter(Payment.decided_by_id == linked_user_id),
+        database.query(Complaint).filter(Complaint.updated_by_id == linked_user_id),
+    ]
+    return any(query.first() is not None for query in checks)
+
+
+@router.delete("/customers/{customer_id}")
+def delete_customer(
+    customer_id: int,
+    user: User = Depends(require_role("admin")),
+    database: Session = Depends(get_database),
+):
+    customer_row = database.query(Customer).filter(Customer.id == customer_id).first()
+    if not customer_row:
+        raise HTTPException(status_code=404, detail="Customer not found")
+
+    has_projects = database.query(Project).filter(Project.customer_id == customer_id).first() is not None
+    has_complaints = database.query(Complaint).filter(Complaint.customer_id == customer_id).first() is not None
+    if has_projects or has_complaints or _user_has_records(database, customer_row.user_id):
+        raise HTTPException(
+            status_code=409,
+            detail="This customer has projects or records. Deactivate the account instead.",
+        )
+
+    linked_user = customer_row.user
+    database.query(Notification).filter(Notification.user_id == linked_user.id).delete()
+    database.delete(customer_row)
+    database.delete(linked_user)
+    database.commit()
+    return {"message": "Customer deleted"}
+
+
+@router.delete("/staff/{staff_id}")
+def delete_staff(
+    staff_id: int,
+    user: User = Depends(require_role("admin")),
+    database: Session = Depends(get_database),
+):
+    staff_row = database.query(Staff).filter(Staff.id == staff_id).first()
+    if not staff_row:
+        raise HTTPException(status_code=404, detail="Staff not found")
+
+    linked_user = staff_row.user
+    linked_user_id = linked_user.id
+
+    database.query(ProgressUpdate).filter(ProgressUpdate.created_by_id == linked_user_id).update(
+        {"created_by_id": user.id}, synchronize_session=False
+    )
+    database.query(ProjectImage).filter(ProjectImage.uploaded_by_id == linked_user_id).update(
+        {"uploaded_by_id": user.id}, synchronize_session=False
+    )
+    database.query(Payment).filter(Payment.decided_by_id == linked_user_id).update(
+        {"decided_by_id": None}, synchronize_session=False
+    )
+    database.query(Complaint).filter(Complaint.updated_by_id == linked_user_id).update(
+        {"updated_by_id": None}, synchronize_session=False
+    )
+
+    database.query(ProjectAssignment).filter(ProjectAssignment.staff_id == staff_id).delete(
+        synchronize_session=False
+    )
+    database.query(Notification).filter(Notification.user_id == linked_user_id).delete(
+        synchronize_session=False
+    )
+
+    database.delete(staff_row)
+    database.delete(linked_user)
+    database.commit()
+    return {"message": "Staff deleted"}
 
 
 @router.get("/projects")

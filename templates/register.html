@@ -1,51 +1,163 @@
-{% extends "base.html" %}
 
-{% block title %}Register | BuildRight{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-{% block extra_css %}
-<link rel="stylesheet" href="/static/css/auth.css">
-{% endblock %}
+    <title>Create Account | BuildRight</title>
 
-{% block content %}
-<div class="auth-page">
-    <div class="auth-topbar">
-        <a href="/" class="auth-brand">
-            BuildRight
-            <span>Constructions</span>
-        </a>
-        <a href="/" class="auth-back">&larr; Back to home</a>
-    </div>
+    <link rel="stylesheet" href="/static/css/auth.css?v=1">
 
-    <section class="auth-card">
-        <p class="auth-eyebrow">New Customer</p>
-        <h2>Create your account</h2>
-        <p class="auth-subtitle">
-            Register to track your home construction stages, materials, payment requests, and updates.
-        </p>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
 
-        <form id="register-form">
-            <label for="full_name">Full name</label>
-            <input type="text" id="full_name" placeholder="e.g. Aarav Menon" required maxlength="100">
+<body>
 
-            <label for="email">Email</label>
-            <input type="email" id="email" placeholder="you@example.com" required maxlength="100">
+<main class="auth-layout">
 
-            <label for="phone">Phone</label>
-            <input type="text" id="phone" placeholder="+91 90000 00000" required maxlength="20">
+    <section class="auth-visual">
+        <img
+            src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1500&q=90"
+            alt="Beautiful modern home interior"
+        >
 
-            <label for="username">Username</label>
-            <input type="text" id="username" placeholder="Choose a username" required minlength="3" maxlength="50">
+        <div class="visual-overlay"></div>
 
-            <label for="password">Password (at least 6 characters)</label>
-            <input type="password" id="password" placeholder="Create a password" required minlength="6" maxlength="72">
+        <a href="/" class="visual-logo">BUILDRIGHT<span>.</span></a>
 
-            <button type="submit">Create account</button>
-        </form>
+        <div class="visual-content">
+            <span class="visual-label">YOUR SPACE. YOUR STORY.</span>
 
-        <p id="message"></p>
-        <p class="auth-switch">Already registered? <a href="/login">Login</a></p>
+            <h1>Let's create<br>something<br><em>timeless.</em></h1>
+
+            <p>
+                Start your journey towards a thoughtfully
+                designed and beautifully built home.
+            </p>
+        </div>
+
+        <div class="visual-bottom">
+            <span>CRAFTED WITH PURPOSE</span>
+            <span>EST. 2026</span>
+        </div>
     </section>
-</div>
 
-<script src="/static/js/register.js"></script>
-{% endblock %}
+    <section class="auth-panel register-panel">
+
+        <div class="auth-top">
+            <a href="/" class="back-home">← BACK TO HOME</a>
+            <span>CREATE ACCOUNT</span>
+        </div>
+
+        <div class="auth-form-container">
+
+            <span class="form-eyebrow">GET STARTED</span>
+
+            <h2>Create your<br>account.</h2>
+
+            <p class="form-description">
+                Join BuildRight and start planning
+                your dream construction project.
+            </p>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="fullName">FULL NAME</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="full_name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">PHONE NUMBER</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                        autocomplete="tel"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="regUsername">USERNAME</label>
+                    <input
+                        type="text"
+                        id="regUsername"
+                        name="username"
+                        placeholder="Choose a username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">EMAIL ADDRESS</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">PASSWORD</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="regPassword"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button type="button" class="password-toggle" id="togglePassword">
+                            SHOW
+                        </button>
+                    </div>
+                </div>
+
+                <p class="form-message" id="registerMessage" role="alert"></p>
+
+                <button type="submit" class="auth-button" id="registerButton">
+                    CREATE ACCOUNT <span>↗</span>
+                </button>
+
+            </form>
+
+            <div class="auth-divider">
+                <span>ALREADY HAVE AN ACCOUNT?</span>
+            </div>
+
+            <a href="/login" class="register-link">
+                Sign in instead <span>↗</span>
+            </a>
+
+        </div>
+
+        <div class="auth-footer">
+            <span>© 2026 BUILDRIGHT CONSTRUCTIONS</span>
+            <a href="/">WWW.BUILDRIGHT.COM</a>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="/static/js/register.js?v=1"></script>
+
+</body>
+</html>

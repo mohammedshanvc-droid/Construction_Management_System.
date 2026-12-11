@@ -1,43 +1,71 @@
-const form = document.getElementById("register-form");
-const message = document.getElementById("message");
 
-function showError(text) {
-    message.className = "error";
-    message.textContent = text;
-}
+document.addEventListener("DOMContentLoaded", function () {
 
-function showSuccess(text) {
-    message.className = "success";
-    message.textContent = text;
-}
+    const form = document.getElementById("registerForm");
+    const message = document.getElementById("registerMessage");
+    const button = document.getElementById("registerButton");
+    const password = document.getElementById("regPassword");
+    const toggle = document.getElementById("togglePassword");
 
-form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    message.textContent = "";
+    toggle.addEventListener("click", function () {
+        const visible = password.type === "text";
 
-    const response = await fetch("/auth/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            username: document.getElementById("username").value,
-            email: document.getElementById("email").value,
-            password: document.getElementById("password").value,
-            full_name: document.getElementById("full_name").value,
-            phone: document.getElementById("phone").value,
-        }),
+        password.type = visible ? "password" : "text";
+        toggle.textContent = visible ? "SHOW" : "HIDE";
     });
 
-    const data = await response.json();
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-    if (!response.ok) {
-        // Validation errors (422) return a list; other errors return a text message
-        const text = Array.isArray(data.detail)
-            ? data.detail.map((d) => d.msg).join(", ")
-            : data.detail;
-        showError(text);
-        return;
-    }
+        message.className = "form-message";
+        message.textContent = "";
 
-    showSuccess("Account created. Redirecting to login...");
-    setTimeout(() => { window.location.href = "/login"; }, 1500);
+        const fullName = document.getElementById("fullName").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const username = document.getElementById("regUsername").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const passwordValue = password.value;
+
+        button.disabled = true;
+        button.innerHTML = "CREATING ACCOUNT...";
+
+        try {
+            const response = await fetch("/auth/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    full_name: fullName,
+                    phone: phone,
+                    username: username,
+                    email: email,
+                    password: passwordValue
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Registration failed.");
+            }
+
+            message.textContent = "Account created successfully. Redirecting to login...";
+            message.className = "form-message success";
+
+            form.reset();
+
+            setTimeout(function () {
+                window.location.href = "/login";
+            }, 1500);
+
+        } catch (error) {
+            message.textContent = error.message;
+            message.className = "form-message error";
+
+            button.disabled = false;
+            button.innerHTML = 'CREATE ACCOUNT <span>↗</span>';
+        }
+    });
+
 });

@@ -1,42 +1,134 @@
-{% extends "base.html" %}
 
-{% block title %}Login | BuildRight{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-{% block extra_css %}
-<link rel="stylesheet" href="/static/css/auth.css">
-{% endblock %}
+    <title>Login | BuildRight</title>
 
-{% block content %}
-<div class="auth-page">
-    <div class="auth-topbar">
-        <a href="/" class="auth-brand">
-            BuildRight
-            <span>Constructions</span>
-        </a>
-        <a href="/" class="auth-back">&larr; Back to home</a>
-    </div>
+    <link rel="stylesheet" href="/static/css/auth.css?v=1">
 
-    <section class="auth-card">
-        <p class="auth-eyebrow">Portal Access</p>
-        <h2>{{ login_title }}</h2>
-        <p class="auth-subtitle">
-            Sign in with your BuildRight account to view projects, progress updates, payments, and messages.
-        </p>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
 
-        <form id="login-form" data-expected="{{ expected_role }}">
-            <label for="username">Username</label>
-            <input type="text" id="username" placeholder="Enter your username" required>
+<body>
 
-            <label for="password">Password</label>
-            <input type="password" id="password" placeholder="Enter your password" required>
+<main class="auth-layout">
 
-            <button type="submit">Login</button>
-        </form>
+    <section class="auth-visual">
+        <img
+            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1500&q=90"
+            alt="Luxury architectural residence"
+        >
 
-        <p id="message"></p>
-        <p class="auth-switch">New customer? <a href="/register">Create an account</a></p>
+        <div class="visual-overlay"></div>
+
+        <a href="/" class="visual-logo">BUILDRIGHT<span>.</span></a>
+
+        <div class="visual-content">
+            <span class="visual-label">ARCHITECTURE · DESIGN · CONSTRUCTION</span>
+
+            <h1>Every great<br>space begins<br>with a <em>vision.</em></h1>
+
+            <p>
+                Thoughtfully designed spaces.
+                Built with care, quality and purpose.
+            </p>
+        </div>
+
+        <div class="visual-bottom">
+            <span>BUILDING BETTER FUTURES</span>
+            <span>EST. 2026</span>
+        </div>
     </section>
-</div>
 
-<script src="/static/js/login.js"></script>
-{% endblock %}
+    <section class="auth-panel">
+
+        <div class="auth-top">
+            <a href="/" class="back-home">← BACK TO HOME</a>
+            <span>CLIENT PORTAL</span>
+        </div>
+
+        <div class="auth-form-container">
+
+            <span class="form-eyebrow">WELCOME BACK</span>
+
+            <h2>Good to see<br>you again.</h2>
+
+            <p class="form-description">
+                Sign in to access your construction project
+                and stay connected with BuildRight.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="username">USERNAME</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">PASSWORD</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button type="button" class="password-toggle" id="togglePassword">
+                            SHOW
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-option">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                </div>
+
+                <p class="form-message" id="loginMessage" role="alert"></p>
+
+                <button type="submit" class="auth-button" id="loginButton">
+                    SIGN IN <span>↗</span>
+                </button>
+
+            </form>
+
+            <div class="auth-divider">
+                <span>NEW TO BUILDRIGHT?</span>
+            </div>
+
+            <a href="/register" class="register-link">
+                Create an account <span>↗</span>
+            </a>
+
+        </div>
+
+        <div class="auth-footer">
+            <span>© 2026 BUILDRIGHT CONSTRUCTIONS</span>
+            <a href="/">WWW.BUILDRIGHT.COM</a>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="/static/js/login.js?v=1"></script>
+
+</body>
+</html>

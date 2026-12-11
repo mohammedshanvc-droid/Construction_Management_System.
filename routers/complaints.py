@@ -86,7 +86,6 @@ def create_complaint(
     }
 
 
-# Customer views their own complaints
 @router.get("/my")
 def my_complaints(
     user: User = Depends(require_role("customer")),
