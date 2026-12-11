@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments | BuildRight</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/customer_payments.css?v=1">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <a href="/" class="brand">
+            <span class="brand-mark">B.</span>
+            <span>BUILDRIGHT<small>CONSTRUCTION COMPANY</small></span>
+        </a>
+
+        <div class="menu-heading">CUSTOMER MENU</div>
+
+        <nav class="navigation">
+            <a href="/customer/dashboard" class="nav-link"><span class="nav-number">01</span><span>Dashboard</span></a>
+            <a href="/customer/projects-page" class="nav-link"><span class="nav-number">02</span><span>My Projects</span></a>
+            <a href="/customer/payments-page" class="nav-link active"><span class="nav-number">03</span><span>Payments</span></a>
+            <a href="/customer/notifications-page" class="nav-link"><span class="nav-number">04</span><span>Notifications</span></a>
+            <a href="/customer/complaints-page" class="nav-link"><span class="nav-number">05</span><span>Complaints</span></a>
+            <a href="/customer/profile-page" class="nav-link"><span class="nav-number">06</span><span>My Profile</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-label">NEED ASSISTANCE?</div>
+            <p>Our team is here to help with your project.</p>
+            <a href="/customer/complaints-page" class="support-link">Contact support ↗</a>
+        </div>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+            <div class="breadcrumb">CUSTOMER PORTAL <span>/</span> PAYMENTS</div>
+            <div class="topbar-right">
+                <div class="profile-avatar" id="profileInitials">C</div>
+                <div class="profile-details">
+                    <strong id="customerName">Loading...</strong>
+                    <span>Customer</span>
+                </div>
+                <button class="logout-button" id="logoutButton">Log out ↗</button>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <section class="page-heading">
+                <div>
+                    <span class="eyebrow">FINANCIAL OVERVIEW</span>
+                    <h1>My Payments<span>.</span></h1>
+                    <p>Review your construction payment requests and their current status.</p>
+                </div>
+                <div class="payment-reference">
+                    <span>PAYMENT RECORDS</span>
+                    <strong id="totalPayments">—</strong>
+                </div>
+            </section>
+
+            <section class="summary-grid">
+                <article class="summary-card">
+                    <span>TOTAL REQUESTS</span>
+                    <strong id="requestCount">—</strong>
+                    <small>All payment requests</small>
+                </article>
+                <article class="summary-card">
+                    <span>PENDING</span>
+                    <strong id="pendingCount">—</strong>
+                    <small>Awaiting payment confirmation</small>
+                </article>
+                <article class="summary-card">
+                    <span>PAID</span>
+                    <strong id="paidCount">—</strong>
+                    <small>Confirmed payments</small>
+                </article>
+                <article class="summary-card">
+                    <span>REJECTED</span>
+                    <strong id="rejectedCount">—</strong>
+                    <small>Requests not approved</small>
+                </article>
+            </section>
+
+            <section class="payment-total-panel">
+                <div>
+                    <span class="eyebrow">PAYMENT SUMMARY</span>
+                    <h2>Confirmed payments</h2>
+                    <p>Total amount of payment requests marked as paid.</p>
+                </div>
+                <strong id="paidAmount">₹0</strong>
+            </section>
+
+            <section class="payment-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">TRANSACTION OVERVIEW</span>
+                        <h2>Payment history</h2>
+                    </div>
+                    <button class="refresh-button" id="refreshButton">↻ Refresh</button>
+                </div>
+
+                <div class="filters">
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="search" id="searchInput" placeholder="Search payment or project...">
+                    </div>
+                    <select id="statusFilter" aria-label="Filter by payment status">
+                        <option value="all">All statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="paid">Paid</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PAYMENT DETAILS</th>
+                                <th>PROJECT</th>
+                                <th>AMOUNT</th>
+                                <th>STATUS</th>
+                                <th>INFORMATION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentTable">
+                            <tr><td colspan="5" class="loading-state">Loading payment records...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mobile-payments" id="mobilePayments"></div>
+                <div class="empty-state" id="emptyState" hidden>No payment records found.</div>
+            </section>
+
+            <section class="payment-note">
+                <span class="note-icon">i</span>
+                <div>
+                    <strong>Payment information</strong>
+                    <p>Payments are arranged outside this website through the agreed method with the company. Your payment status is updated by authorised staff after confirmation. This portal does not process online payments.</p>
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <span>© 2026 BuildRight Construction Company</span>
+                <span>BUILDING WITH TRUST & PRECISION</span>
+            </footer>
+        </main>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <script src="/static/js/customer_payments.js?v=1"></script>
+</body>
+</html>

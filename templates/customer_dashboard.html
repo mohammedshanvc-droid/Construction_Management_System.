@@ -1,243 +1,488 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customer Dashboard | BuildRight</title>
-   <link rel="stylesheet" href="/static/css/customer.css?v=2">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
+    <title>Customer Portal | BuildRight</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/customer.css?v=10">
+</head>
 <body>
 
-<div class="dashboard-layout">
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <aside class="sidebar" id="sidebar">
+<aside class="sidebar" id="sidebar">
+    <a href="/" class="brand">
+        <span class="brand-mark">B.</span>
+        <span class="brand-name">
+            BUILDRIGHT
+            <small>CONSTRUCTION COMPANY</small>
+        </span>
+    </a>
 
-        <a href="/" class="sidebar-brand">
-            BUILDRIGHT<span>.</span>
-            <small>CONSTRUCTIONS</small>
-        </a>
+    <div class="menu-heading">CUSTOMER MENU</div>
 
-        <div class="sidebar-label">CUSTOMER MENU</div>
+    <nav class="navigation">
+        <button class="nav-link active" data-section="dashboard">
+            <span class="nav-number">01</span>
+            <span>Dashboard</span>
+        </button>
 
-        <nav class="sidebar-nav">
-            <a href="/customer/dashboard" class="sidebar-link active">
-                <span>01</span> Dashboard
-            </a>
+        <button class="nav-link" data-section="projects">
+            <span class="nav-number">02</span>
+            <span>My Projects</span>
+        </button>
 
-            <a href="/customer/projects-page" class="sidebar-link">
-                <span>02</span> My Projects
-            </a>
+        <button class="nav-link" data-section="payments">
+            <span class="nav-number">03</span>
+            <span>Payments</span>
+        </button>
 
-            <a href="/customer/payments-page" class="sidebar-link">
-                <span>03</span> Payments
-            </a>
+        <button class="nav-link" data-section="notifications">
+            <span class="nav-number">04</span>
+            <span>Notifications</span>
+            <span class="nav-count" id="sidebarUnread" hidden>0</span>
+        </button>
 
-            <a href="/customer/notifications-page" class="sidebar-link">
-                <span>04</span> Notifications
-            </a>
+        <button class="nav-link" data-section="complaints">
+            <span class="nav-number">05</span>
+            <span>Complaints</span>
+        </button>
+    </nav>
 
-            <a href="/customer/complaints-page" class="sidebar-link">
-                <span>05</span> Complaints
-            </a>
+    <div class="sidebar-bottom">
+        <div class="support-label">NEED ASSISTANCE?</div>
+        <p>Our team is here to help with your construction project.</p>
+        <button class="support-link" data-section="complaints">
+            Contact support ↗
+        </button>
+    </div>
+</aside>
 
-            <a href="/customer/profile-page" class="sidebar-link">
-                <span>06</span> My Profile
-            </a>
-        </nav>
+<div class="main-area">
+    <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
 
-        <div class="sidebar-bottom">
-            <div class="sidebar-help">
-                <span>NEED ASSISTANCE?</span>
-                <p>Our team is here to help with your project.</p>
-                <a href="/customer/complaints-page">Contact support ↗</a>
+        <div class="breadcrumb">
+            CUSTOMER PORTAL <span>/</span>
+            <strong id="breadcrumbSection">DASHBOARD</strong>
+        </div>
+
+        <div class="topbar-right">
+            <div class="profile-avatar" id="profileInitials">C</div>
+
+            <div class="profile-details">
+                <strong id="customerName">Loading...</strong>
+                <span>Customer Account</span>
             </div>
 
             <button class="logout-button" id="logoutButton">
-                <span>↗</span> Sign Out
+                Log out ↗
             </button>
         </div>
+    </header>
 
-    </aside>
+    <main class="page-content">
 
-    <main class="dashboard-main">
+        <!-- DASHBOARD SECTION -->
+        <section class="portal-section active" id="section-dashboard">
 
-        <header class="dashboard-header">
-            <div class="header-left">
-                <button class="menu-toggle" id="menuToggle">☰</button>
+            <div class="welcome-section">
                 <div>
-                    <span class="header-label">CUSTOMER PORTAL</span>
-                    <p>My Workspace</p>
+                    <span class="eyebrow">YOUR CONSTRUCTION JOURNEY</span>
+                    <h1>Welcome back, <span id="welcomeName">Customer.</span></h1>
+                    <p>Keep track of your projects, payments and construction progress.</p>
+                </div>
+
+                <button class="primary-button" data-section="projects">
+                    Explore my projects <span>↗</span>
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span class="stat-label">TOTAL PROJECTS</span>
+                    <div class="stat-bottom">
+                        <strong id="totalProjects">—</strong>
+                        <span class="stat-symbol">⌂</span>
+                    </div>
+                    <span class="stat-note">Projects registered to you</span>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">ACTIVE PROJECTS</span>
+                    <div class="stat-bottom">
+                        <strong id="activeProjects">—</strong>
+                        <span class="stat-symbol">↗</span>
+                    </div>
+                    <span class="stat-note">Currently in progress</span>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">COMPLETED PROJECTS</span>
+                    <div class="stat-bottom">
+                        <strong id="completedProjects">—</strong>
+                        <span class="stat-symbol">✓</span>
+                    </div>
+                    <span class="stat-note">Successfully completed</span>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">PENDING PAYMENTS</span>
+                    <div class="stat-bottom">
+                        <strong id="pendingPayments">—</strong>
+                        <span class="stat-symbol">₹</span>
+                    </div>
+                    <span class="stat-note">Requests awaiting confirmation</span>
+                </article>
+            </div>
+
+            <div class="content-grid">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">YOUR WORK</span>
+                            <h2>Recent projects</h2>
+                        </div>
+                        <button class="text-link" data-section="projects">View all ↗</button>
+                    </div>
+
+                    <div id="projectList" class="project-list">
+                        <div class="loading-state">Loading your projects...</div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">CONSTRUCTION STATUS</span>
+                            <h2>Project progress</h2>
+                        </div>
+                    </div>
+
+                    <div id="progressList" class="progress-list">
+                        <div class="loading-state">Loading progress...</div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">FINANCIAL OVERVIEW</span>
+                        <h2>Recent payment requests</h2>
+                    </div>
+                    <button class="text-link" data-section="payments">View payments ↗</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PAYMENT DETAILS</th>
+                                <th>PROJECT</th>
+                                <th>AMOUNT</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentList">
+                            <tr><td colspan="4" class="loading-state">Loading payments...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section class="portal-section" id="section-projects" hidden>
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">YOUR CONSTRUCTION WORK</span>
+                    <h1>My Projects</h1>
+                    <p>View your project details, budgets and construction progress.</p>
+                </div>
+                <button class="secondary-button" id="refreshProjects">↻ Refresh</button>
+            </div>
+
+            <div class="stats-grid project-summary-grid">
+                <article class="stat-card">
+                    <span class="stat-label">TOTAL PROJECTS</span>
+                    <div class="stat-bottom"><strong id="projectsTotal">0</strong><span class="stat-symbol">⌂</span></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">ONGOING</span>
+                    <div class="stat-bottom"><strong id="projectsOngoing">0</strong><span class="stat-symbol">↗</span></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">COMPLETED</span>
+                    <div class="stat-bottom"><strong id="projectsCompleted">0</strong><span class="stat-symbol">✓</span></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">NOT STARTED</span>
+                    <div class="stat-bottom"><strong id="projectsPending">0</strong><span class="stat-symbol">○</span></div>
+                </article>
+            </div>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">PROJECT PORTFOLIO</span>
+                        <h2>All projects</h2>
+                    </div>
+                </div>
+
+                <div class="filter-bar">
+                    <input type="search" id="projectSearch" placeholder="Search by project name or location...">
+                    <select id="projectStatusFilter">
+                        <option value="all">All statuses</option>
+                        <option value="ongoing">Ongoing</option>
+                        <option value="completed">Completed</option>
+                        <option value="pending">Not started</option>
+                    </select>
+                </div>
+
+                <div id="projectsContainer" class="projects-grid">
+                    <div class="loading-state">Loading projects...</div>
+                </div>
+
+                <div id="projectsEmpty" class="empty-state" hidden>
+                    No projects match your search.
+                </div>
+            </section>
+        </section>
+
+        <!-- PAYMENTS SECTION -->
+        <section class="portal-section" id="section-payments" hidden>
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">FINANCIAL OVERVIEW</span>
+                    <h1>Payments</h1>
+                    <p>Review payment requests and track their confirmation status.</p>
+                </div>
+                <button class="secondary-button" id="refreshPayments">↻ Refresh</button>
+            </div>
+
+            <div class="stats-grid payment-summary-grid">
+                <article class="stat-card">
+                    <span class="stat-label">TOTAL REQUESTS</span>
+                    <div class="stat-bottom"><strong id="totalPaymentCount">0</strong><span class="stat-symbol">▤</span></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">PENDING</span>
+                    <div class="stat-bottom"><strong id="pendingPaymentCount">0</strong><span class="stat-symbol">◷</span></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">PAID</span>
+                    <div class="stat-bottom"><strong id="paidPaymentCount">0</strong><span class="stat-symbol">✓</span></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">REJECTED</span>
+                    <div class="stat-bottom"><strong id="rejectedPaymentCount">0</strong><span class="stat-symbol">!</span></div>
+                </article>
+            </div>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">PAYMENT HISTORY</span>
+                        <h2>All payment requests</h2>
+                    </div>
+                    <div class="paid-total">
+                        <span>Total paid</span>
+                        <strong id="paidAmount">₹0</strong>
+                    </div>
+                </div>
+
+                <div class="filter-bar">
+                    <input type="search" id="paymentSearch" placeholder="Search payment or project...">
+                    <select id="paymentStatusFilter">
+                        <option value="all">All statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="paid">Paid</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PAYMENT DETAILS</th>
+                                <th>PROJECT</th>
+                                <th>AMOUNT</th>
+                                <th>STATUS</th>
+                                <th>INFORMATION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentsTable">
+                            <tr><td colspan="5" class="loading-state">Loading payments...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="paymentsMobile" class="mobile-payments"></div>
+                <div id="paymentsEmpty" class="empty-state" hidden>No payment requests found.</div>
+            </section>
+
+            <div class="information-note">
+                <strong>Payment information</strong>
+                <p>Payments are completed outside this website using the method agreed with BuildRight. Your payment status is updated by the company after confirmation.</p>
+            </div>
+        </section>
+
+        <!-- NOTIFICATIONS SECTION -->
+        <section class="portal-section" id="section-notifications" hidden>
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">STAY UPDATED</span>
+                    <h1>Your Notifications</h1>
+                    <p>Important updates about your construction projects.</p>
+                </div>
+                <button class="secondary-button" id="refreshNotifications">↻ Refresh</button>
+            </div>
+
+            <div class="stats-grid notification-summary-grid">
+                <article class="stat-card">
+                    <span class="stat-label">TOTAL NOTIFICATIONS</span>
+                    <div class="stat-bottom"><strong id="totalNotificationCount">0</strong><span class="stat-symbol">▤</span></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">UNREAD</span>
+                    <div class="stat-bottom"><strong id="unreadNotificationCount">0</strong><span class="stat-symbol">●</span></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">READ</span>
+                    <div class="stat-bottom"><strong id="readNotificationCount">0</strong><span class="stat-symbol">✓</span></div>
+                </article>
+            </div>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">LATEST UPDATES</span>
+                        <h2>All notifications</h2>
+                    </div>
+                    <button class="secondary-button" id="markAllButton">Mark all as read</button>
+                </div>
+
+                <div class="filter-tabs">
+                    <button class="filter-button active" data-notification-filter="all">All</button>
+                    <button class="filter-button" data-notification-filter="unread">Unread</button>
+                    <button class="filter-button" data-notification-filter="read">Read</button>
+                </div>
+
+                <div id="notificationList" class="notification-list">
+                    <div class="loading-state">Loading notifications...</div>
+                </div>
+
+                <div id="notificationsEmpty" class="empty-state" hidden>
+                    <h3>No notifications found</h3>
+                    <p>You're all caught up. New updates will appear here.</p>
+                </div>
+            </section>
+        </section>
+
+        <!-- COMPLAINTS SECTION -->
+        <section class="portal-section" id="section-complaints" hidden>
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">CUSTOMER SUPPORT</span>
+                    <h1>My Complaints</h1>
+                    <p>Submit and track issues related to your construction projects.</p>
                 </div>
             </div>
 
-            <div class="header-right">
-                <a href="/customer/notifications-page" class="notification-button">
-                    ♧
-                    <span class="notification-dot"></span>
-                </a>
-
-                <div class="profile-mini">
-                    <div class="profile-avatar" id="profileInitials">C</div>
-                    <div>
-                        <strong id="customerName">Customer</strong>
-                        <small>CLIENT ACCOUNT</small>
-                    </div>
-                </div>
+            <div class="stats-grid complaint-summary-grid">
+                <article class="stat-card">
+                    <span class="stat-label">TOTAL COMPLAINTS</span>
+                    <div class="stat-bottom"><strong id="totalComplaintCount">0</strong><span class="stat-symbol">▤</span></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">PENDING</span>
+                    <div class="stat-bottom"><strong id="pendingComplaintCount">0</strong><span class="stat-symbol">◷</span></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">RESOLVED</span>
+                    <div class="stat-bottom"><strong id="resolvedComplaintCount">0</strong><span class="stat-symbol">✓</span></div>
+                </article>
             </div>
-        </header>
 
-        <div class="dashboard-content">
-
-            <section class="welcome-section">
-                <div>
-                    <span class="section-eyebrow">YOUR CONSTRUCTION JOURNEY</span>
-                    <h1>Welcome back, <em id="welcomeName">Customer.</em></h1>
-                    <p>Here's an overview of your projects and recent activities.</p>
-                </div>
-
-                <a href="/customer/projects-page" class="primary-button">
-                    VIEW MY PROJECTS <span>↗</span>
-                </a>
-            </section>
-
-            <section class="overview-grid">
-
-                <article class="overview-card">
-                    <div class="overview-card-top">
-                        <span>TOTAL PROJECTS</span>
-                        <span class="overview-icon">01</span>
-                    </div>
-                    <h2 id="totalProjects">0</h2>
-                    <p>Your registered construction projects</p>
-                </article>
-
-                <article class="overview-card">
-                    <div class="overview-card-top">
-                        <span>ACTIVE PROJECTS</span>
-                        <span class="overview-icon">02</span>
-                    </div>
-                    <h2 id="activeProjects">0</h2>
-                    <p>Projects currently in progress</p>
-                </article>
-
-                <article class="overview-card">
-                    <div class="overview-card-top">
-                        <span>COMPLETED PROJECTS</span>
-                        <span class="overview-icon">03</span>
-                    </div>
-                    <h2 id="completedProjects">0</h2>
-                    <p>Successfully completed projects</p>
-                </article>
-
-                <article class="overview-card">
-                    <div class="overview-card-top">
-                        <span>PENDING PAYMENTS</span>
-                        <span class="overview-icon">04</span>
-                    </div>
-                    <h2 id="pendingPayments">₹0</h2>
-                    <p>Payments awaiting confirmation</p>
-                </article>
-
-            </section>
-
-            <section class="dashboard-section project-section">
-
-                <div class="section-heading-row">
-                    <div>
-                        <span class="section-eyebrow">PROJECT OVERVIEW</span>
-                        <h2>My Projects</h2>
-                    </div>
-
-                    <a href="/customer/projects-page" class="text-action">
-                        VIEW ALL PROJECTS ↗
-                    </a>
-                </div>
-
-                <div class="project-list" id="projectList">
-
-                    <div class="empty-state">
-                        <span>01</span>
-                        <h3>Your projects will appear here</h3>
-                        <p>Once a project is assigned to your account, you can track its progress here.</p>
-                    </div>
-
-                </div>
-
-            </section>
-
-            <section class="dashboard-bottom-grid">
-
-                <div class="dashboard-section progress-section">
-                    <div class="section-heading-row">
+            <div class="content-grid complaint-layout">
+                <section class="panel complaint-form-panel">
+                    <div class="panel-heading">
                         <div>
-                            <span class="section-eyebrow">CONSTRUCTION STATUS</span>
-                            <h2>Project Progress</h2>
+                            <span class="eyebrow">CUSTOMER SUPPORT</span>
+                            <h2>Submit a complaint</h2>
                         </div>
                     </div>
 
-                    <div id="progressList">
-                        <div class="empty-state compact-empty">
-                            <p>Project progress will appear here.</p>
+                    <form id="complaintForm">
+                        <div class="form-group">
+                            <label for="complaintProject">Select project</label>
+                            <select id="complaintProject" required>
+                                <option value="">Select your project</option>
+                            </select>
                         </div>
-                    </div>
-                </div>
 
-                <div class="dashboard-section activity-section">
-                    <div class="section-heading-row">
+                        <div class="form-group">
+                            <label for="complaintTitle">Complaint title</label>
+                            <input type="text" id="complaintTitle" placeholder="Enter complaint title" minlength="3" maxlength="150" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="complaintDescription">Description</label>
+                            <textarea id="complaintDescription" rows="5" placeholder="Describe your issue in detail..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="primary-button submit-button" id="submitComplaintButton">
+                            Submit complaint ↗
+                        </button>
+
+                        <p id="complaintFormMessage" class="form-message" aria-live="polite"></p>
+                    </form>
+                </section>
+
+                <section class="panel complaint-history-panel">
+                    <div class="panel-heading">
                         <div>
-                            <span class="section-eyebrow">LATEST UPDATES</span>
-                            <h2>Recent Activity</h2>
+                            <span class="eyebrow">YOUR SUPPORT RECORD</span>
+                            <h2>Complaint history</h2>
                         </div>
-                        <a href="/customer/notifications-page" class="text-action">VIEW ALL ↗</a>
+                        <button class="text-link" id="refreshComplaints">↻ Refresh</button>
                     </div>
 
-                    <div id="activityList">
-                        <div class="empty-state compact-empty">
-                            <p>No recent activities available.</p>
-                        </div>
+                    <div class="filter-bar">
+                        <select id="complaintStatusFilter">
+                            <option value="all">All complaints</option>
+                            <option value="pending">Pending</option>
+                            <option value="in progress">In Progress</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
                     </div>
-                </div>
 
-            </section>
+                    <div id="complaintList">
+                        <div class="loading-state">Loading complaints...</div>
+                    </div>
 
-            <section class="quick-actions">
-                <div>
-                    <span class="section-eyebrow">CUSTOMER SERVICES</span>
-                    <h2>How can we help you?</h2>
-                </div>
+                    <div id="complaintsEmpty" class="empty-state" hidden>
+                        No complaints found.
+                    </div>
+                </section>
+            </div>
+        </section>
 
-                <div class="quick-action-links">
-                    <a href="/customer/payments-page">
-                        <span>01</span>
-                        <strong>View Payments ↗</strong>
-                    </a>
-
-                    <a href="/customer/complaints-page">
-                        <span>02</span>
-                        <strong>Submit Complaint ↗</strong>
-                    </a>
-
-                    <a href="/customer/notifications-page">
-                        <span>03</span>
-                        <strong>View Updates ↗</strong>
-                    </a>
-                </div>
-            </section>
-
-            <footer class="dashboard-footer">
-                <span>© 2026 BUILDRIGHT CONSTRUCTIONS</span>
-                <span>BUILT WITH CARE. BUILT TO LAST.</span>
-            </footer>
-
-        </div>
-
+        <footer class="dashboard-footer">
+            <span>© 2026 BuildRight Construction Company</span>
+            <span>BUILDING WITH TRUST & PRECISION</span>
+        </footer>
     </main>
-
 </div>
-<script src="/static/js/customer.js?v=4"></script>
 
+<script src="/static/js/customer.js?v=10"></script>
 </body>
 </html>

@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects | BuildRight</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/customer_projects.css?v=1">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <a href="/" class="brand">
+            <span class="brand-mark">B.</span>
+            <span>BUILDRIGHT<small>CONSTRUCTION COMPANY</small></span>
+        </a>
+
+        <div class="menu-heading">CUSTOMER MENU</div>
+
+        <nav class="navigation">
+            <a href="/customer/dashboard" class="nav-link"><span class="nav-number">01</span><span>Dashboard</span></a>
+            <a href="/customer/projects-page" class="nav-link active"><span class="nav-number">02</span><span>My Projects</span></a>
+            <a href="/customer/payments-page" class="nav-link"><span class="nav-number">03</span><span>Payments</span></a>
+            <a href="/customer/notifications-page" class="nav-link"><span class="nav-number">04</span><span>Notifications</span></a>
+            <a href="/customer/complaints-page" class="nav-link"><span class="nav-number">05</span><span>Complaints</span></a>
+            <a href="/customer/profile-page" class="nav-link"><span class="nav-number">06</span><span>My Profile</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-label">NEED ASSISTANCE?</div>
+            <p>Our team is here to help with your project.</p>
+            <a href="/customer/complaints-page" class="support-link">Contact support ↗</a>
+        </div>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+            <div class="breadcrumb">CUSTOMER PORTAL <span>/</span> MY PROJECTS</div>
+            <div class="topbar-right">
+                <div class="profile-avatar" id="profileInitials">C</div>
+                <div class="profile-details">
+                    <strong id="customerName">Loading...</strong>
+                    <span>Customer</span>
+                </div>
+                <button class="logout-button" id="logoutButton">Log out ↗</button>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <section class="page-heading">
+                <div>
+                    <span class="eyebrow">YOUR CONSTRUCTION JOURNEY</span>
+                    <h1>My Projects<span>.</span></h1>
+                    <p>Follow your construction projects and stay updated on every stage.</p>
+                </div>
+                <div class="project-count">
+                    <strong id="projectCount">—</strong>
+                    <span>YOUR PROJECTS</span>
+                </div>
+            </section>
+
+            <section class="filter-section">
+                <div>
+                    <span class="filter-label">PROJECT OVERVIEW</span>
+                    <p>All your registered construction projects in one place.</p>
+                </div>
+                <select id="statusFilter" aria-label="Filter projects by status">
+                    <option value="all">All projects</option>
+                    <option value="active">Active</option>
+                    <option value="completed">Completed</option>
+                    <option value="pending">Pending</option>
+                </select>
+            </section>
+
+            <section id="projectsGrid" class="projects-grid">
+                <div class="loading-state">Loading your projects...</div>
+            </section>
+
+            <section class="empty-state" id="emptyState" hidden>
+                <div class="empty-icon">⌂</div>
+                <h2>No projects found</h2>
+                <p>There are no projects matching this selection.</p>
+            </section>
+
+            <footer class="page-footer">
+                <span>© 2026 BuildRight Construction Company</span>
+                <span>BUILDING WITH TRUST & PRECISION</span>
+            </footer>
+        </main>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <script src="/static/js/customer_projects.js?v=1"></script>
+</body>
+</html>

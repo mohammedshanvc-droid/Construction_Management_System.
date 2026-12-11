@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Complaints | BuildRight</title>
+    <link rel="stylesheet" href="/static/css/customer_complaints.css?v=1">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <h2>BuildRight</h2>
+        <p>CONSTRUCTION</p>
+    </div>
+
+    <p class="menu-title">CUSTOMER MENU</p>
+
+    <nav>
+        <a href="/customer/dashboard">Dashboard</a>
+        <a href="/customer/projects-page">My Projects</a>
+        <a href="/customer/payments-page">Payments</a>
+        <a href="/customer/notifications-page">Notifications</a>
+        <a href="/customer/complaints-page" class="active">Complaints</a>
+        <a href="/customer/profile-page">My Profile</a>
+    </nav>
+
+    <button id="logoutButton" class="logout-button">Logout</button>
+</aside>
+
+<main class="main-content">
+    <header class="topbar">
+        <button id="menuButton" class="menu-button">☰</button>
+
+        <div>
+            <h3>Customer Portal</h3>
+            <p>Complaints</p>
+        </div>
+
+        <div class="profile">
+            <div class="avatar" id="profileInitials">C</div>
+            <span id="customerName">Customer</span>
+        </div>
+    </header>
+
+    <section class="content">
+        <div class="page-heading">
+            <div>
+                <h1>My Complaints</h1>
+                <p>Submit and track your project-related complaints.</p>
+            </div>
+        </div>
+
+        <div class="summary-grid">
+            <div class="summary-card">
+                <p>Total Complaints</p>
+                <h2 id="totalCount">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Pending</p>
+                <h2 id="pendingCount">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Resolved</p>
+                <h2 id="resolvedCount">0</h2>
+            </div>
+        </div>
+
+        <section class="form-section">
+            <h2>Submit a Complaint</h2>
+            <p class="section-description">
+                Explain the issue related to your construction project.
+            </p>
+
+            <form id="complaintForm">
+                <div class="form-group">
+                    <label for="projectSelect">Select Project</label>
+                    <select id="projectSelect" required>
+                        <option value="">Select your project</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintTitle">Complaint Title</label>
+                    <input
+                        type="text"
+                        id="complaintTitle"
+                        placeholder="Enter complaint title"
+                        minlength="3"
+                        maxlength="150"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintDescription">Description</label>
+                    <textarea
+                        id="complaintDescription"
+                        placeholder="Describe your complaint"
+                        rows="5"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" id="submitButton">
+                    Submit Complaint
+                </button>
+
+                <p id="formMessage" class="form-message"></p>
+            </form>
+        </section>
+
+        <section class="complaints-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Complaint History</h2>
+                    <p class="section-description">
+                        View the status and responses to your complaints.
+                    </p>
+                </div>
+
+                <button id="refreshButton" class="refresh-button">
+                    Refresh
+                </button>
+            </div>
+
+            <div class="filter-row">
+                <label for="statusFilter">Filter by status</label>
+                <select id="statusFilter">
+                    <option value="All">All Complaints</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+
+            <div id="complaintList">
+                <p class="loading">Loading complaints...</p>
+            </div>
+
+            <div id="emptyState" class="empty-state" hidden>
+                <h3>No complaints found</h3>
+                <p>Your submitted complaints will appear here.</p>
+            </div>
+        </section>
+    </section>
+</main>
+
+<div class="overlay" id="overlay"></div>
+
+<script src="/static/js/customer_complaints.js?v=1"></script>
+</body>
+</html>

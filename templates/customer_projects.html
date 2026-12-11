@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects | BuildRight</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/customer_projects.css">
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <h2>BUILD<span>RIGHT</span></h2>
+            <p>CONSTRUCTION</p>
+        </div>
+
+        <div class="menu-label">CUSTOMER MENU</div>
+
+        <nav class="navigation">
+            <a href="/customer/dashboard-page">Dashboard</a>
+            <a href="/customer/projects-page" class="active">My Projects</a>
+            <a href="/customer/payments-page">Payments</a>
+            <a href="/customer/notifications-page">Notifications</a>
+            <a href="/customer/complaints-page">Complaints</a>
+            <a href="/customer/profile-page">My Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <div>
+                <p class="topbar-label">CUSTOMER PORTAL</p>
+                <h3>My Projects</h3>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">C</div>
+                <span id="customerName">Customer</span>
+            </div>
+        </header>
+
+        <section class="page-content">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">PROJECT OVERVIEW</p>
+                    <h1>My Projects</h1>
+                    <p class="subtitle">Track your construction projects and monitor their progress.</p>
+                </div>
+            </div>
+
+            <section class="summary-grid">
+                <div class="summary-card">
+                    <p>Total Projects</p>
+                    <h2 id="totalProjects">0</h2>
+                    <span>Projects assigned to you</span>
+                </div>
+
+                <div class="summary-card">
+                    <p>Ongoing Projects</p>
+                    <h2 id="ongoingProjects">0</h2>
+                    <span>Currently in progress</span>
+                </div>
+
+                <div class="summary-card">
+                    <p>Completed Projects</p>
+                    <h2 id="completedProjects">0</h2>
+                    <span>Successfully completed</span>
+                </div>
+
+                <div class="summary-card">
+                    <p>Pending Projects</p>
+                    <h2 id="pendingProjects">0</h2>
+                    <span>Waiting to start</span>
+                </div>
+            </section>
+
+            <section class="projects-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Project Details</h2>
+                        <p>View your project information and construction progress.</p>
+                    </div>
+                </div>
+
+                <div class="filter-row">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search projects...">
+                    </div>
+
+                    <select id="statusFilter">
+                        <option value="all">All Projects</option>
+                        <option value="ongoing">Ongoing</option>
+                        <option value="completed">Completed</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
+
+                <div id="projectsContainer" class="projects-grid">
+                    <div class="loading-message">Loading your projects...</div>
+                </div>
+
+                <div id="emptyMessage" class="empty-message" hidden>
+                    <h3>No projects found</h3>
+                    <p>Your projects will appear here once they are assigned to your account.</p>
+                </div>
+
+                <p id="errorMessage" class="error-message" hidden></p>
+            </section>
+        </section>
+    </main>
+</div>
+
+<script src="/static/js/customer_projects.js"></script>
+</body>
+</html>
