@@ -1,8 +1,5 @@
-document.addEventListener("DOMContentLoaded", () => {
-    // ==========================================
-    // 1. AUTHENTICATION AND SHARED SETTINGS
-    // ==========================================
 
+document.addEventListener("DOMContentLoaded", () => {
     const token =
         localStorage.getItem("token") ||
         sessionStorage.getItem("token") ||
@@ -50,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
             sessionStorage.removeItem(key);
         });
 
-        window.location.href = "/login";
+        window.location.replace("/login");
     }
 
     async function apiRequest(url, options = {}) {
@@ -62,12 +59,12 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
+        const data = await response.json().catch(() => ({}));
+
         if (response.status === 401 || response.status === 403) {
             logout();
             throw new Error("Your session has expired. Please log in again.");
         }
-
-        const data = await response.json().catch(() => ({}));
 
         if (!response.ok) {
             throw new Error(
@@ -163,6 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const element = document.createElement(tag);
 
         if (className) element.className = className;
+
         if (text !== undefined && text !== null) {
             element.textContent = text;
         }
@@ -171,18 +169,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function makeStatusBadge(status) {
-        const badge = createElement(
+        return createElement(
             "span",
             `status-badge ${statusClass(status)}`,
             status || "Unknown"
         );
-
-        return badge;
     }
-
-    // ==========================================
-    // 2. SIDEBAR AND SECTION NAVIGATION
-    // ==========================================
 
     const sidebar = $("sidebar");
     const overlay = $("sidebarOverlay");
@@ -259,28 +251,21 @@ document.addEventListener("DOMContentLoaded", () => {
             case "dashboard":
                 await loadDashboard();
                 break;
-
             case "projects":
                 await loadProjects();
                 break;
-
             case "payments":
                 await loadPayments();
                 break;
-
             case "notifications":
                 await loadNotifications();
                 break;
-
             case "complaints":
                 await loadComplaints();
+                await loadComplaintProjects();
                 break;
         }
     }
-
-    // ==========================================
-    // 3. CUSTOMER PROFILE
-    // ==========================================
 
     async function loadProfile() {
         try {
@@ -310,10 +295,6 @@ document.addEventListener("DOMContentLoaded", () => {
             console.error("Profile error:", error);
         }
     }
-
-    // ==========================================
-    // 4. DASHBOARD
-    // ==========================================
 
     async function loadDashboard() {
         try {
@@ -347,6 +328,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             const paymentList = $("paymentList");
+
             if (paymentList) {
                 paymentList.replaceChildren();
 
@@ -484,10 +466,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // ==========================================
-    // 5. PROJECTS SECTION
-    // ==========================================
-
     async function loadProjects(force = false) {
         if (projectsLoaded && !force) {
             renderProjects();
@@ -498,12 +476,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
             const data = await apiRequest("/customer/projects");
+
             projects = getArray(data, "projects");
             projectsLoaded = true;
 
             renderProjects();
-
-            // Also update dashboard if project data was refreshed.
             renderDashboardProjects();
 
         } catch (error) {
@@ -567,11 +544,11 @@ document.addEventListener("DOMContentLoaded", () => {
         container.replaceChildren();
 
         if (!filtered.length) {
-            $("projectsEmpty").hidden = false;
+            if ($("projectsEmpty")) $("projectsEmpty").hidden = false;
             return;
         }
 
-        $("projectsEmpty").hidden = true;
+        if ($("projectsEmpty")) $("projectsEmpty").hidden = true;
 
         filtered.forEach(project => {
             const card = createElement("article", "project-card");
@@ -602,10 +579,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const progressBar = createElement("div", "project-progress");
             const progressFill = document.createElement("span");
+
             progressFill.style.width = `${progress}%`;
             progressBar.appendChild(progressFill);
 
             const budget = createElement("div", "project-budget");
+
             budget.append(
                 createElement("span", "", "Project budget"),
                 createElement(
@@ -655,10 +634,6 @@ document.addEventListener("DOMContentLoaded", () => {
         loadProjects(true);
     });
 
-    // ==========================================
-    // 6. PAYMENTS SECTION
-    // ==========================================
-
     async function loadPayments(force = false) {
         if (paymentsLoaded && !force) {
             renderPayments();
@@ -669,6 +644,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
             const data = await apiRequest("/customer/payments");
+
             payments = getArray(data, "payments");
             paymentsLoaded = true;
 
@@ -683,17 +659,11 @@ document.addEventListener("DOMContentLoaded", () => {
     function paymentInformation(payment) {
         const status = String(payment.status || "").toLowerCase();
 
-        if (status === "paid") {
-            return "Payment confirmed";
-        }
-
+        if (status === "paid") return "Payment confirmed";
         if (status === "rejected") {
             return payment.rejection_reason || "Payment request rejected";
         }
-
-        if (status === "pending") {
-            return "Awaiting payment confirmation";
-        }
+        if (status === "pending") return "Awaiting payment confirmation";
 
         return "No additional information";
     }
@@ -704,16 +674,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!table || !mobile) return;
 
-        const pending = payments.filter(p =>
-            String(p.status || "").toLowerCase() === "pending"
+        const pending = payments.filter(payment =>
+            String(payment.status || "").toLowerCase() === "pending"
         ).length;
 
-        const paid = payments.filter(p =>
-            String(p.status || "").toLowerCase() === "paid"
+        const paid = payments.filter(payment =>
+            String(payment.status || "").toLowerCase() === "paid"
         );
 
-        const rejected = payments.filter(p =>
-            String(p.status || "").toLowerCase() === "rejected"
+        const rejected = payments.filter(payment =>
+            String(payment.status || "").toLowerCase() === "rejected"
         ).length;
 
         const paidTotal = paid.reduce(
@@ -743,7 +713,9 @@ document.addEventListener("DOMContentLoaded", () => {
         table.replaceChildren();
         mobile.replaceChildren();
 
-        $("paymentsEmpty").hidden = filtered.length !== 0;
+        if ($("paymentsEmpty")) {
+            $("paymentsEmpty").hidden = filtered.length !== 0;
+        }
 
         filtered.forEach(payment => {
             const row = document.createElement("tr");
@@ -811,10 +783,6 @@ document.addEventListener("DOMContentLoaded", () => {
         loadPayments(true);
     });
 
-    // ==========================================
-    // 7. NOTIFICATIONS SECTION
-    // ==========================================
-
     async function loadNotifications(force = false) {
         if (notificationsLoaded && !force) {
             renderNotifications();
@@ -865,19 +833,16 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!container) return;
 
         const filtered = notifications.filter(notification => {
-            if (notificationFilter === "unread") {
-                return !notification.is_read;
-            }
-
-            if (notificationFilter === "read") {
-                return notification.is_read;
-            }
-
+            if (notificationFilter === "unread") return !notification.is_read;
+            if (notificationFilter === "read") return notification.is_read;
             return true;
         });
 
         container.replaceChildren();
-        $("notificationsEmpty").hidden = filtered.length !== 0;
+
+        if ($("notificationsEmpty")) {
+            $("notificationsEmpty").hidden = filtered.length !== 0;
+        }
 
         filtered.forEach(notification => {
             const item = createElement(
@@ -985,10 +950,6 @@ document.addEventListener("DOMContentLoaded", () => {
         loadNotifications(true);
     });
 
-    // ==========================================
-    // 8. COMPLAINTS SECTION
-    // ==========================================
-
     async function loadComplaints(force = false) {
         if (complaintsLoaded && !force) {
             renderComplaints();
@@ -999,13 +960,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
             const data = await apiRequest("/complaints/my");
+
             complaints = getArray(data, "complaints");
             complaintsLoaded = true;
 
             renderComplaints();
 
         } catch (error) {
-            showState("complaintList", error.message, "error-state");
+            console.error("Complaints loading error:", error);
+
+            complaintsLoaded = false;
+
+            showState(
+                "complaintList",
+                error.message || "Unable to load complaints.",
+                "error-state"
+            );
         }
     }
 
@@ -1013,6 +983,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             if (!projectsLoaded) {
                 const data = await apiRequest("/customer/projects");
+
                 projects = getArray(data, "projects");
                 projectsLoaded = true;
             }
@@ -1021,17 +992,21 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!select) return;
 
             const selectedValue = select.value;
+
             select.replaceChildren();
 
             const defaultOption = document.createElement("option");
             defaultOption.value = "";
             defaultOption.textContent = "Select your project";
+
             select.appendChild(defaultOption);
 
             projects.forEach(project => {
                 const option = document.createElement("option");
+
                 option.value = project.id;
                 option.textContent = project.name || `Project ${project.id}`;
+
                 select.appendChild(option);
             });
 
@@ -1070,7 +1045,22 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         container.replaceChildren();
-        $("complaintsEmpty").hidden = filtered.length !== 0;
+
+        if ($("complaintsEmpty")) {
+            $("complaintsEmpty").hidden = filtered.length !== 0;
+        }
+
+        if (!filtered.length) {
+            if (!complaints.length) {
+                showState(
+                    "complaintList",
+                    "You haven't submitted any complaints yet.",
+                    "empty-state"
+                );
+            }
+
+            return;
+        }
 
         filtered.forEach(complaint => {
             const card = createElement("article", "complaint-card");
@@ -1141,16 +1131,22 @@ document.addEventListener("DOMContentLoaded", () => {
         const message = $("complaintFormMessage");
 
         if (!projectId || !title || !description) {
-            message.textContent = "Please complete all fields.";
-            message.className = "form-message error";
+            if (message) {
+                message.textContent = "Please complete all fields.";
+                message.className = "form-message error";
+            }
             return;
         }
 
-        button.disabled = true;
-        button.textContent = "Submitting...";
+        if (button) {
+            button.disabled = true;
+            button.textContent = "Submitting...";
+        }
 
-        message.textContent = "";
-        message.className = "form-message";
+        if (message) {
+            message.textContent = "";
+            message.className = "form-message";
+        }
 
         try {
             await apiRequest("/complaints", {
@@ -1162,24 +1158,30 @@ document.addEventListener("DOMContentLoaded", () => {
                 })
             });
 
-            $("complaintForm").reset();
+            $("complaintForm")?.reset();
 
-            message.textContent = "Your complaint has been submitted successfully.";
-            message.className = "form-message success";
+            if (message) {
+                message.textContent = "Your complaint has been submitted successfully.";
+                message.className = "form-message success";
+            }
 
+            complaintsLoaded = false;
             await loadComplaints(true);
 
         } catch (error) {
-            message.textContent = error.message;
-            message.className = "form-message error";
+            if (message) {
+                message.textContent = error.message;
+                message.className = "form-message error";
+            }
 
         } finally {
-            button.disabled = false;
-            button.textContent = "Submit complaint ↗";
+            if (button) {
+                button.disabled = false;
+                button.textContent = "Submit complaint ↗";
+            }
         }
     });
 
-   
     async function initializePortal() {
         await loadProfile();
         await loadDashboard();
