@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/static/css/customer.css?v=10">
+    <link rel="stylesheet" href="/static/css/customer.css?v=11">
 </head>
 <body>
 
@@ -52,13 +53,18 @@
             <span class="nav-number">05</span>
             <span>Complaints</span>
         </button>
+
+        <button class="nav-link" data-section="images">
+            <span class="nav-number">06</span>
+            <span>Project Images</span>
+        </button>
     </nav>
 
     <div class="sidebar-bottom">
         <div class="support-label">NEED ASSISTANCE?</div>
         <p>Our team is here to help with your construction project.</p>
         <button class="support-link" data-section="complaints">
-            Contact support call @ 7510847452 
+            Contact support call @ 7510847452
         </button>
     </div>
 </aside>
@@ -88,7 +94,6 @@
 
     <main class="page-content">
 
-        <!-- DASHBOARD SECTION -->
         <section class="portal-section active" id="section-dashboard">
 
             <div class="welcome-section">
@@ -197,7 +202,6 @@
             </section>
         </section>
 
-        <!-- PROJECTS SECTION -->
         <section class="portal-section" id="section-projects" hidden>
             <div class="page-heading">
                 <div>
@@ -255,7 +259,6 @@
             </section>
         </section>
 
-        <!-- PAYMENTS SECTION -->
         <section class="portal-section" id="section-payments" hidden>
             <div class="page-heading">
                 <div>
@@ -334,7 +337,6 @@
             </div>
         </section>
 
-        <!-- NOTIFICATIONS SECTION -->
         <section class="portal-section" id="section-notifications" hidden>
             <div class="page-heading">
                 <div>
@@ -475,6 +477,32 @@
             </div>
         </section>
 
+        <section class="portal-section" id="section-images" hidden>
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">YOUR CONSTRUCTION GALLERY</span>
+                    <h1>Project Images</h1>
+                    <p>View photos and updates shared by your construction team.</p>
+                </div>
+                <button class="secondary-button" id="refreshImages">↻ Refresh</button>
+            </div>
+
+            <div class="filter-bar">
+                <select id="imageProjectFilter">
+                    <option value="all">All projects</option>
+                </select>
+            </div>
+
+            <div id="projectImagesContainer" class="projects-grid">
+                <div class="loading-state">Loading project images...</div>
+            </div>
+
+            <div id="projectImagesEmpty" class="empty-state" hidden>
+                <h3>No project images available</h3>
+                <p>Photos uploaded by your construction team will appear here.</p>
+            </div>
+        </section>
+
         <footer class="dashboard-footer">
             <span>© 2026 BuildRight Construction Company</span>
             <span>BUILDING WITH TRUST & PRECISION</span>
@@ -482,6 +510,6 @@
     </main>
 </div>
 
-<script src="/static/js/customer.js?v=10"></script>
+<script src="/static/js/customer.js?v=11"></script>
 </body>
 </html>

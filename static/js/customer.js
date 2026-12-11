@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let payments = [];
     let notifications = [];
     let complaints = [];
+    let projectImages = [];
 
     let notificationFilter = "all";
     let currentSection = "dashboard";
@@ -28,6 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let paymentsLoaded = false;
     let notificationsLoaded = false;
     let complaintsLoaded = false;
+    let imagesLoaded = false;
 
     const $ = id => document.getElementById(id);
 
@@ -79,6 +81,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (Array.isArray(data)) return data;
         if (key && Array.isArray(data?.[key])) return data[key];
         if (Array.isArray(data?.data)) return data.data;
+        if (Array.isArray(data?.images)) return data.images;
+        if (Array.isArray(data?.project_images)) return data.project_images;
         return [];
     }
 
@@ -200,7 +204,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "projects",
             "payments",
             "notifications",
-            "complaints"
+            "complaints",
+            "images"
         ];
 
         if (!validSections.includes(sectionName)) return;
@@ -231,7 +236,8 @@ document.addEventListener("DOMContentLoaded", () => {
             projects: "MY PROJECTS",
             payments: "PAYMENTS",
             notifications: "NOTIFICATIONS",
-            complaints: "COMPLAINTS"
+            complaints: "COMPLAINTS",
+            images: "PROJECT IMAGES"
         };
 
         setText("breadcrumbSection", breadcrumbNames[sectionName]);
@@ -263,6 +269,9 @@ document.addEventListener("DOMContentLoaded", () => {
             case "complaints":
                 await loadComplaints();
                 await loadComplaintProjects();
+                break;
+            case "images":
+                await loadProjectImages();
                 break;
         }
     }
@@ -1180,6 +1189,224 @@ document.addEventListener("DOMContentLoaded", () => {
                 button.textContent = "Submit complaint ↗";
             }
         }
+    });
+
+    function getImageUrl(image) {
+        const value =
+            image.image_url ||
+            image.file_url ||
+            image.url ||
+            image.image_path ||
+            image.file_path ||
+            image.filename ||
+            image.file_name;
+
+        if (!value) return "";
+
+        if (/^https?:\/\//i.test(value) || value.startsWith("/")) {
+            return value;
+        }
+
+        return `/uploads/project_images/${value}`;
+    }
+
+    function getImageTitle(image) {
+        return (
+            image.title ||
+            image.name ||
+            image.description ||
+            "Construction progress"
+        );
+    }
+
+    async function loadProjectImages(force = false) {
+        if (imagesLoaded && !force) {
+            renderProjectImages();
+            return;
+        }
+
+        showState(
+            "projectImagesContainer",
+            "Loading your project images..."
+        );
+
+        try {
+            if (!projectsLoaded) {
+                const projectData = await apiRequest("/customer/projects");
+                projects = getArray(projectData, "projects");
+                projectsLoaded = true;
+            }
+
+            if (!projects.length) {
+                projectImages = [];
+                imagesLoaded = true;
+                updateImageProjectFilter();
+                renderProjectImages();
+                return;
+            }
+
+            const imageResults = await Promise.all(
+                projects.map(async project => {
+                    try {
+                        const data = await apiRequest(
+                            `/project-images/project/${project.id}`
+                        );
+
+                        return getArray(data, "images").map(image => ({
+                            ...image,
+                            project_id: image.project_id ?? project.id,
+                            project_name: project.name || "Project"
+                        }));
+
+                    } catch (error) {
+                        console.error(
+                            `Unable to load images for project ${project.id}:`,
+                            error
+                        );
+
+                        return [];
+                    }
+                })
+            );
+
+            projectImages = imageResults.flat();
+            imagesLoaded = true;
+
+            updateImageProjectFilter();
+            renderProjectImages();
+
+        } catch (error) {
+            console.error("Project images loading error:", error);
+
+            showState(
+                "projectImagesContainer",
+                error.message || "Unable to load project images.",
+                "error-state"
+            );
+        }
+    }
+
+    function updateImageProjectFilter() {
+        const select = $("imageProjectFilter");
+        if (!select) return;
+
+        const selectedValue = select.value;
+
+        select.replaceChildren();
+
+        const allOption = document.createElement("option");
+        allOption.value = "all";
+        allOption.textContent = "All projects";
+        select.appendChild(allOption);
+
+        projects.forEach(project => {
+            const option = document.createElement("option");
+            option.value = String(project.id);
+            option.textContent = project.name || `Project ${project.id}`;
+            select.appendChild(option);
+        });
+
+        if (
+            selectedValue &&
+            [...select.options].some(option => option.value === selectedValue)
+        ) {
+            select.value = selectedValue;
+        }
+    }
+
+    function renderProjectImages() {
+        const container = $("projectImagesContainer");
+        if (!container) return;
+
+        const filter = $("imageProjectFilter")?.value || "all";
+
+        const filtered = projectImages.filter(image => {
+            return filter === "all" ||
+                String(image.project_id) === String(filter);
+        });
+
+        container.replaceChildren();
+
+        if ($("projectImagesEmpty")) {
+            $("projectImagesEmpty").hidden = filtered.length !== 0;
+        }
+
+        if (!filtered.length) {
+            showState(
+                "projectImagesContainer",
+                "No photos have been uploaded for your projects yet.",
+                "empty-state"
+            );
+            return;
+        }
+
+        filtered.forEach(image => {
+            const imageUrl = getImageUrl(image);
+
+            if (!imageUrl) return;
+
+            const card = createElement("article", "project-card image-card");
+
+            const imageLink = document.createElement("a");
+            imageLink.href = imageUrl;
+            imageLink.target = "_blank";
+            imageLink.rel = "noopener noreferrer";
+            imageLink.className = "project-image-link";
+
+            const photo = document.createElement("img");
+            photo.src = imageUrl;
+            photo.alt = getImageTitle(image);
+            photo.loading = "lazy";
+
+            photo.addEventListener("error", () => {
+                photo.alt = "Image could not be loaded";
+                photo.style.display = "none";
+
+                const errorMessage = createElement(
+                    "div",
+                    "empty-state",
+                    "Image could not be loaded"
+                );
+
+                imageLink.replaceChildren(errorMessage);
+            }, { once: true });
+
+            imageLink.appendChild(photo);
+
+            const details = createElement("div", "project-card-meta");
+
+            details.append(
+                createElement("h3", "", getImageTitle(image)),
+                createElement(
+                    "p",
+                    "project-location",
+                    image.project_name || "Your project"
+                ),
+                createElement(
+                    "span",
+                    "notification-date",
+                    formatDate(
+                        image.created_at ||
+                        image.uploaded_at ||
+                        image.created_on
+                    )
+                )
+            );
+
+            card.append(imageLink, details);
+            container.appendChild(card);
+        });
+
+        if (!container.children.length && $("projectImagesEmpty")) {
+            $("projectImagesEmpty").hidden = false;
+        }
+    }
+
+    $("imageProjectFilter")?.addEventListener("change", renderProjectImages);
+
+    $("refreshImages")?.addEventListener("click", () => {
+        imagesLoaded = false;
+        loadProjectImages(true);
     });
 
     async function initializePortal() {
