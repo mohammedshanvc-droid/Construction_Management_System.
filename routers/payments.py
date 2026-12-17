@@ -127,7 +127,8 @@ def decide_payment(
             detail="Only pending payments can be updated",
         )
 
-    if data.status == "Rejected" and not data.rejection_reason:
+    rejection_reason = (data.rejection_reason or "").strip()
+    if data.status == "Rejected" and not rejection_reason:
         raise HTTPException(
             status_code=400,
             detail="Rejection reason is required",
@@ -135,7 +136,7 @@ def decide_payment(
 
     payment.status = data.status
     payment.rejection_reason = (
-        data.rejection_reason if data.status == "Rejected" else None
+        rejection_reason if data.status == "Rejected" else None
     )
     payment.decided_by_id = user.id
 

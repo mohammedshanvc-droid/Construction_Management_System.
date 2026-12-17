@@ -704,9 +704,19 @@ button:disabled {
 
 .form-message,
 .staff-message {
-    color: var(--grey);
+    color: var(--success);
     font-size: 11px;
     line-height: 1.5;
+}
+
+.form-message.error,
+.staff-message.error {
+    color: var(--danger);
+}
+
+.staff-message:not(:empty) {
+    margin-bottom: 14px;
+    font-weight: 500;
 }
 
 .form-message:empty,
@@ -816,6 +826,7 @@ button:disabled {
 .staff-status.active,
 .status-badge.active,
 .status-badge.approved,
+.status-badge.paid,
 .status-badge.completed,
 .status-badge.resolved {
     background: #EAF1EC;
@@ -857,6 +868,136 @@ button:disabled {
 .staff-action-button:hover {
     border-color: var(--beige);
     background: #F7F3EE;
+}
+
+.staff-action-button.delete {
+    border-color: #EAD8D5;
+    background: #FFF7F6;
+    color: var(--danger);
+}
+
+.staff-action-button.delete:hover {
+    border-color: var(--danger);
+    background: #FBECEA;
+}
+
+.staff-action-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.payment-reason-cell {
+    white-space: normal;
+    min-width: 170px;
+    max-width: 280px;
+    line-height: 1.45;
+}
+
+.payment-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 24, 28, 0.58);
+}
+
+.payment-modal-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+.payment-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.payment-modal-header h2 {
+    font-size: 20px;
+    color: var(--ink);
+    margin-top: 4px;
+}
+
+.payment-modal-close {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 8px;
+    background: #F1F3F5;
+    color: var(--ink);
+    font-size: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.payment-modal-summary {
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #FAFAF9;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+.payment-modal-summary strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 2px;
+}
+
+.payment-modal-summary span {
+    color: var(--grey);
+    font-size: 11px;
+}
+
+.payment-modal-textarea {
+    width: 100%;
+    min-height: 88px;
+    padding: 10px 12px;
+    border: 1px solid #DDE1E5;
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    resize: vertical;
+    outline: none;
+}
+
+.payment-modal-textarea:focus {
+    border-color: var(--beige);
+    box-shadow: 0 0 0 3px rgba(182, 154, 120, 0.12);
+}
+
+.payment-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.primary-button.danger-button {
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.primary-button.danger-button:hover {
+    background: #8B4E46;
+    border-color: #8B4E46;
 }
 
 .project-stage-item {

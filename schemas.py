@@ -1,6 +1,6 @@
 from typing import Optional
 from datetime import date
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class RegisterRequest(BaseModel):
@@ -57,8 +57,27 @@ class PaymentCreateRequest(BaseModel):
 
 
 class PaymentDecisionRequest(BaseModel):
-    status: str = Field(pattern="^(Paid|Rejected)$")
+    status: str = Field(pattern="^(Paid|Approved|Rejected)$")
     rejection_reason: Optional[str] = Field(default=None, max_length=255)
+
+    @field_validator("status", mode="before")
+    @classmethod
+    def normalize_status(cls, value: str) -> str:
+        if isinstance(value, str):
+            cleaned = value.strip().lower()
+            if cleaned in ("paid", "approved"):
+                return "Paid"
+            if cleaned == "rejected":
+                return "Rejected"
+        return value
+
+    @field_validator("rejection_reason", mode="before")
+    @classmethod
+    def normalize_rejection_reason(cls, value: Optional[str]) -> Optional[str]:
+        if isinstance(value, str):
+            stripped = value.strip()
+            return stripped or None
+        return value
     
 class ProgressUpdateCreate(BaseModel):
     project_id: int

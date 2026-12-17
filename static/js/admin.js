@@ -163,6 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
             value === "active" ||
             value === "completed" ||
             value === "approved" ||
+            value === "paid" ||
             value === "resolved"
         ) {
             return "active";
@@ -845,7 +846,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 </td>
                 <td>
                     <div class="staff-actions">
-                        <button type="button" class="staff-action-button"
+                        <button type="button"
+                            class="staff-action-button"
+                            data-project-action="assign"
+                            data-project-id="${escapeHTML(project.id)}">
+                            Assign Staff
+                        </button>
+
+                        <button type="button"
+                            class="staff-action-button"
                             data-project-action="stages"
                             data-project-id="${escapeHTML(project.id)}">
                             View Stages
@@ -855,6 +864,398 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
 
             projectTableBody.appendChild(row);
+        });
+    }
+
+    function createAssignmentModal() {
+        const existingModal = getElement("staffAssignmentModal");
+
+        if (existingModal) {
+            existingModal.remove();
+        }
+
+        const modal = document.createElement("div");
+
+        modal.id = "staffAssignmentModal";
+
+        modal.style.cssText = `
+            position:fixed;
+            inset:0;
+            z-index:99999;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:20px;
+            background:rgba(20,24,28,0.58);
+        `;
+
+        modal.innerHTML = `
+            <div style="
+                width:100%;
+                max-width:520px;
+                max-height:85vh;
+                overflow-y:auto;
+                background:#ffffff;
+                border:1px solid #e7eaed;
+                border-radius:16px;
+                padding:24px;
+                box-shadow:0 20px 60px rgba(0,0,0,0.18);
+            ">
+                <div style="
+                    display:flex;
+                    align-items:center;
+                    justify-content:space-between;
+                    gap:16px;
+                    margin-bottom:22px;
+                ">
+                    <div>
+                        <h2 style="
+                            margin:0;
+                            color:#252a30;
+                            font-size:21px;
+                        ">Assign Project Staff</h2>
+                        <p id="assignmentProjectName" style="
+                            margin:6px 0 0;
+                            color:#737b84;
+                            font-size:13px;
+                        ">Manage staff assigned to this project</p>
+                    </div>
+
+                    <button type="button"
+                        id="closeAssignmentModal"
+                        style="
+                            width:36px;
+                            height:36px;
+                            border:0;
+                            border-radius:8px;
+                            background:#f1f3f5;
+                            color:#252a30;
+                            font-size:22px;
+                            cursor:pointer;
+                        ">×</button>
+                </div>
+
+                <label for="assignmentStaffSelect" style="
+                    display:block;
+                    margin-bottom:8px;
+                    color:#737b84;
+                    font-size:13px;
+                ">Select Staff Member</label>
+
+                <select id="assignmentStaffSelect" style="
+                    width:100%;
+                    padding:12px;
+                    border:1px solid #e5e7eb;
+                    border-radius:8px;
+                    background:#ffffff;
+                    color:#252a30;
+                    margin-bottom:12px;
+                ">
+                    <option value="">Loading staff...</option>
+                </select>
+
+                <button type="button"
+                    id="assignStaffButton"
+                    style="
+                        width:100%;
+                        padding:12px;
+                        border:0;
+                        border-radius:8px;
+                        background:#252a30;
+                        color:#ffffff;
+                        cursor:pointer;
+                    ">Assign Staff</button>
+
+                <p id="assignmentMessage" style="
+                    min-height:18px;
+                    margin:12px 0;
+                    color:#527a62;
+                    font-size:13px;
+                "></p>
+
+                <div style="
+                    border-top:1px solid #e7eaed;
+                    margin-top:18px;
+                    padding-top:18px;
+                ">
+                    <h3 style="
+                        margin:0 0 12px;
+                        color:#252a30;
+                        font-size:16px;
+                    ">Assigned Staff</h3>
+
+                    <div id="assignedStaffList">
+                        <p style="color:#737b84;font-size:13px;">
+                            Loading assigned staff...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(modal);
+
+        return modal;
+    }
+
+    async function openStaffAssignment(projectId) {
+        const project = projects.find(item =>
+            String(item.id) === String(projectId)
+        );
+
+        const modal = createAssignmentModal();
+
+        const closeButton = getElement("closeAssignmentModal");
+        const staffSelect = getElement("assignmentStaffSelect");
+        const assignButton = getElement("assignStaffButton");
+        const message = getElement("assignmentMessage");
+        const assignedList = getElement("assignedStaffList");
+        const projectName = getElement("assignmentProjectName");
+
+        if (projectName && project) {
+            projectName.textContent = project.name || "Project";
+        }
+
+        const closeModal = () => modal.remove();
+
+        closeButton.addEventListener("click", closeModal);
+
+        modal.addEventListener("click", event => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        const handleEscape = event => {
+            if (event.key === "Escape" && getElement("staffAssignmentModal")) {
+                closeModal();
+                document.removeEventListener("keydown", handleEscape);
+            }
+        };
+
+        document.addEventListener("keydown", handleEscape);
+
+        let availableStaff = [];
+
+        async function refreshAssignments() {
+            assignedList.innerHTML = `
+                <p style="color:#737b84;font-size:13px;">
+                    Loading assigned staff...
+                </p>
+            `;
+
+            try {
+                const response = await apiRequest(
+                    `/admin/projects/${encodeURIComponent(projectId)}/staff`
+                );
+
+                const assignedStaff = Array.isArray(response)
+                    ? response
+                    : [];
+
+                assignedList.innerHTML = "";
+
+                if (assignedStaff.length === 0) {
+                    assignedList.innerHTML = `
+                        <p style="color:#737b84;font-size:13px;">
+                            No staff assigned to this project yet.
+                        </p>
+                    `;
+                    return;
+                }
+
+                assignedStaff.forEach(staff => {
+                    const item = document.createElement("div");
+
+                    item.style.cssText = `
+                        display:flex;
+                        align-items:center;
+                        justify-content:space-between;
+                        gap:12px;
+                        padding:12px 0;
+                        border-bottom:1px solid #e7eaed;
+                    `;
+
+                    const details = document.createElement("div");
+
+                    details.style.cssText = `
+                        display:flex;
+                        flex-direction:column;
+                        gap:4px;
+                        min-width:0;
+                    `;
+
+                    const name = document.createElement("strong");
+
+                    name.style.cssText = `
+                        color:#252a30;
+                        font-size:14px;
+                    `;
+
+                    name.textContent = staff.full_name || staff.username || "Staff";
+
+                    const designation = document.createElement("span");
+
+                    designation.style.cssText = `
+                        color:#737b84;
+                        font-size:12px;
+                    `;
+
+                    designation.textContent =
+                        staff.designation || staff.username || "";
+
+                    details.appendChild(name);
+                    details.appendChild(designation);
+
+                    const removeButton = document.createElement("button");
+
+                    removeButton.type = "button";
+                    removeButton.textContent = "Remove";
+
+                    removeButton.style.cssText = `
+                        padding:8px 12px;
+                        border:1px solid #ead8d5;
+                        border-radius:7px;
+                        background:#fff7f6;
+                        color:#a35e55;
+                        cursor:pointer;
+                        font-size:12px;
+                        flex-shrink:0;
+                    `;
+
+                    removeButton.addEventListener("click", async () => {
+                        const confirmed = confirm(
+                            `Remove ${staff.full_name || staff.username} from this project?`
+                        );
+
+                        if (!confirmed) return;
+
+                        removeButton.disabled = true;
+                        removeButton.textContent = "Removing...";
+
+                        try {
+                            await apiRequest(
+                                `/admin/projects/${encodeURIComponent(projectId)}/assign-staff/${encodeURIComponent(staff.id)}`,
+                                {
+                                    method: "DELETE"
+                                }
+                            );
+
+                            message.textContent =
+                                "Staff member removed successfully.";
+
+                            await refreshAssignments();
+                        } catch (error) {
+                            message.textContent = error.message;
+                            message.style.color = "#a35e55";
+                            removeButton.disabled = false;
+                            removeButton.textContent = "Remove";
+                        }
+                    });
+
+                    item.appendChild(details);
+                    item.appendChild(removeButton);
+                    assignedList.appendChild(item);
+                });
+            } catch (error) {
+                assignedList.innerHTML = `
+                    <p style="color:#a35e55;font-size:13px;">
+                        ${escapeHTML(error.message)}
+                    </p>
+                `;
+            }
+        }
+
+        try {
+            const [staffResponse, assignedResponse] = await Promise.all([
+                apiRequest("/admin/staff"),
+                apiRequest(
+                    `/admin/projects/${encodeURIComponent(projectId)}/staff`
+                )
+            ]);
+
+            const allStaff = Array.isArray(staffResponse)
+                ? staffResponse
+                : [];
+
+            const assignedStaff = Array.isArray(assignedResponse)
+                ? assignedResponse
+                : [];
+
+            const assignedIds = assignedStaff.map(staff =>
+                String(staff.id)
+            );
+
+            availableStaff = allStaff.filter(staff =>
+                staff.is_active === true &&
+                !assignedIds.includes(String(staff.id))
+            );
+
+            staffSelect.innerHTML = `
+                <option value="">Choose staff member</option>
+            `;
+
+            availableStaff.forEach(staff => {
+                const option = document.createElement("option");
+
+                option.value = staff.id;
+                option.textContent =
+                    `${staff.full_name || staff.username} — ${staff.designation || "Staff"}`;
+
+                staffSelect.appendChild(option);
+            });
+
+            if (availableStaff.length === 0) {
+                staffSelect.innerHTML = `
+                    <option value="">No available staff members</option>
+                `;
+            }
+
+            await refreshAssignments();
+        } catch (error) {
+            staffSelect.innerHTML = `
+                <option value="">Unable to load staff</option>
+            `;
+
+            message.textContent = error.message;
+            message.style.color = "#a35e55";
+
+            console.error("Staff assignment loading error:", error);
+        }
+
+        assignButton.addEventListener("click", async () => {
+            const staffId = staffSelect.value;
+
+            if (!staffId) {
+                message.textContent = "Please select a staff member.";
+                message.style.color = "#a35e55";
+                return;
+            }
+
+            assignButton.disabled = true;
+            assignButton.textContent = "Assigning...";
+            message.textContent = "";
+
+            try {
+                await apiRequest(
+                    `/admin/projects/${encodeURIComponent(projectId)}/assign-staff?staff_id=${encodeURIComponent(staffId)}`,
+                    {
+                        method: "POST"
+                    }
+                );
+
+                message.textContent = "Staff assigned successfully.";
+                message.style.color = "#527a62";
+
+                await openStaffAssignment(projectId);
+                modal.remove();
+            } catch (error) {
+                message.textContent = error.message;
+                message.style.color = "#a35e55";
+            } finally {
+                assignButton.disabled = false;
+                assignButton.textContent = "Assign Staff";
+            }
         });
     }
 
@@ -1004,8 +1405,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!button) return;
 
+            const projectId = button.dataset.projectId;
+
             if (button.dataset.projectAction === "stages") {
-                loadProjectStages(button.dataset.projectId);
+                loadProjectStages(projectId);
+            }
+
+            if (button.dataset.projectAction === "assign") {
+                openStaffAssignment(projectId);
             }
         });
     }
@@ -1117,9 +1524,10 @@ document.addEventListener("DOMContentLoaded", () => {
             paymentPendingCount: payments.filter(payment =>
                 String(payment.status).toLowerCase() === "pending"
             ).length,
-            paymentApprovedCount: payments.filter(payment =>
-                String(payment.status).toLowerCase() === "approved"
-            ).length,
+            paymentApprovedCount: payments.filter(payment => {
+                const status = String(payment.status).toLowerCase();
+                return status === "paid" || status === "approved";
+            }).length,
             paymentRejectedCount: payments.filter(payment =>
                 String(payment.status).toLowerCase() === "rejected"
             ).length
@@ -1202,9 +1610,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const matchesSearch = searchableText.includes(searchValue);
 
+            const paymentStatus = String(payment.status || "").toLowerCase();
+            const filterStatus = statusValue.toLowerCase();
             const matchesStatus =
-                statusValue === "all" ||
-                String(payment.status).toLowerCase() === statusValue.toLowerCase();
+                filterStatus === "all" ||
+                paymentStatus === filterStatus ||
+                (
+                    (filterStatus === "paid" || filterStatus === "approved") &&
+                    (paymentStatus === "paid" || paymentStatus === "approved")
+                );
 
             return matchesSearch && matchesStatus;
         });
@@ -1262,7 +1676,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         ${escapeHTML(payment.status || "Unknown")}
                     </span>
                 </td>
-                <td>${escapeHTML(payment.rejection_reason || "—")}</td>
+                <td class="payment-reason-cell">${escapeHTML(payment.rejection_reason || "—")}</td>
                 <td>${actions}</td>
             `;
 
@@ -1270,7 +1684,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    async function loadPayments() {
+    async function loadPayments({ clearMessage = true } = {}) {
         if (!paymentTableBody || paymentsLoading) return;
 
         paymentsLoading = true;
@@ -1287,7 +1701,9 @@ document.addEventListener("DOMContentLoaded", () => {
             paymentEmptyState.hidden = true;
         }
 
-        showPaymentMessage("");
+        if (clearMessage) {
+            showPaymentMessage("");
+        }
 
         try {
             const response = await apiRequest("/admin/payments");
@@ -1322,9 +1738,16 @@ document.addEventListener("DOMContentLoaded", () => {
             const title = paymentTitle?.value.trim();
             const amount = Number(paymentAmount?.value);
 
-            if (!projectId || !title || !Number.isFinite(amount) || amount <= 0) {
+            if (
+                !projectId ||
+                !title ||
+                title.length < 3 ||
+                title.length > 100 ||
+                !Number.isInteger(amount) ||
+                amount <= 0
+            ) {
                 showPaymentFormMessage(
-                    "Please select a project and enter a valid title and amount.",
+                    "Select a project, enter a title (3-100 characters), and enter a whole amount greater than 0.",
                     true
                 );
                 return;
@@ -1365,48 +1788,199 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    if (paymentTableBody) {
-        paymentTableBody.addEventListener("click", async event => {
-            const button = event.target.closest("[data-payment-action]");
+    const paymentDecisionModal = getElement("paymentDecisionModal");
+    const paymentModalEyebrow = getElement("paymentModalEyebrow");
+    const paymentModalTitle = getElement("paymentModalTitle");
+    const paymentModalSummary = getElement("paymentModalSummary");
+    const paymentDecisionForm = getElement("paymentDecisionForm");
+    const paymentRejectionGroup = getElement("paymentRejectionGroup");
+    const paymentRejectionReason = getElement("paymentRejectionReason");
+    const paymentRejectionCounter = getElement("paymentRejectionCounter");
+    const paymentModalMessage = getElement("paymentModalMessage");
+    const paymentModalClose = getElement("paymentModalClose");
+    const paymentModalCancel = getElement("paymentModalCancel");
+    const paymentModalConfirm = getElement("paymentModalConfirm");
 
-            if (!button) return;
+    let activePaymentDecision = null;
+    let paymentDecisionSubmitting = false;
 
-            const paymentId = button.dataset.paymentId;
-            const action = button.dataset.paymentAction;
+    function showPaymentModalMessage(message, isError = false) {
+        if (!paymentModalMessage) return;
 
-            let decisionData;
+        paymentModalMessage.textContent = message;
+        paymentModalMessage.classList.toggle("error", isError);
+    }
 
-            if (action === "approve") {
-                if (!confirm("Are you sure you want to approve this payment?")) {
-                    return;
-                }
+    function updateRejectionCounter() {
+        if (!paymentRejectionReason || !paymentRejectionCounter) return;
 
-                decisionData = {
-                    status: "Approved"
-                };
+        const length = paymentRejectionReason.value.length;
+        paymentRejectionCounter.textContent = `${length} / 255 characters`;
+    }
+
+    function closePaymentDecisionModal() {
+        if (!paymentDecisionModal || paymentDecisionSubmitting) return;
+
+        paymentDecisionModal.hidden = true;
+        activePaymentDecision = null;
+        showPaymentModalMessage("");
+
+        if (paymentRejectionReason) {
+            paymentRejectionReason.value = "";
+        }
+
+        updateRejectionCounter();
+    }
+
+    function openPaymentDecisionModal(paymentId, action) {
+        const payment = payments.find(
+            item => String(item.id) === String(paymentId)
+        );
+
+        if (!payment || !paymentDecisionModal) return;
+
+        activePaymentDecision = {
+            paymentId: payment.id,
+            action
+        };
+
+        const isReject = action === "reject";
+
+        if (paymentModalEyebrow) {
+            paymentModalEyebrow.textContent = isReject
+                ? "REJECT PAYMENT REQUEST"
+                : "APPROVE PAYMENT REQUEST";
+        }
+
+        if (paymentModalTitle) {
+            paymentModalTitle.textContent = isReject
+                ? "Reject Payment"
+                : "Approve Payment";
+        }
+
+        if (paymentModalSummary) {
+            paymentModalSummary.innerHTML = `
+                <strong>${escapeHTML(payment.title || "Payment request")} — ${escapeHTML(formatCurrency(payment.amount))}</strong>
+                <span>Project: ${escapeHTML(payment.project_name || "—")} • Customer: ${escapeHTML(payment.customer_name || "—")}</span>
+            `;
+        }
+
+        if (paymentRejectionGroup) {
+            paymentRejectionGroup.hidden = !isReject;
+        }
+
+        if (paymentRejectionReason) {
+            paymentRejectionReason.required = isReject;
+            paymentRejectionReason.value = "";
+            updateRejectionCounter();
+        }
+
+        if (paymentModalConfirm) {
+            paymentModalConfirm.textContent = isReject
+                ? "Reject Payment"
+                : "Approve & Mark Paid";
+            paymentModalConfirm.classList.toggle("danger-button", isReject);
+        }
+
+        showPaymentModalMessage(
+            isReject
+                ? ""
+                : "Confirm that this payment has been received and should be marked as Paid."
+        );
+
+        paymentDecisionModal.hidden = false;
+
+        if (isReject && paymentRejectionReason) {
+            paymentRejectionReason.focus();
+        } else if (paymentModalConfirm) {
+            paymentModalConfirm.focus();
+        }
+    }
+
+    if (paymentRejectionReason) {
+        paymentRejectionReason.addEventListener("input", () => {
+            updateRejectionCounter();
+            if (paymentModalMessage?.classList.contains("error")) {
+                showPaymentModalMessage("");
             }
+        });
+    }
 
-            if (action === "reject") {
-                const reason = prompt(
-                    "Enter the reason for rejecting this payment:"
+    if (paymentModalClose) {
+        paymentModalClose.addEventListener("click", closePaymentDecisionModal);
+    }
+
+    if (paymentModalCancel) {
+        paymentModalCancel.addEventListener("click", closePaymentDecisionModal);
+    }
+
+    if (paymentDecisionModal) {
+        paymentDecisionModal.addEventListener("click", event => {
+            if (event.target === paymentDecisionModal) {
+                closePaymentDecisionModal();
+            }
+        });
+    }
+
+    document.addEventListener("keydown", event => {
+        if (
+            event.key === "Escape" &&
+            paymentDecisionModal &&
+            !paymentDecisionModal.hidden
+        ) {
+            closePaymentDecisionModal();
+        }
+    });
+
+    if (paymentDecisionForm) {
+        paymentDecisionForm.addEventListener("submit", async event => {
+            event.preventDefault();
+
+            if (!activePaymentDecision || paymentDecisionSubmitting) return;
+
+            const { paymentId, action } = activePaymentDecision;
+            const isReject = action === "reject";
+            const reason = paymentRejectionReason
+                ? paymentRejectionReason.value.trim()
+                : "";
+
+            if (isReject && !reason) {
+                showPaymentModalMessage(
+                    "Please enter a rejection reason.",
+                    true
                 );
-
-                if (reason === null) return;
-
-                if (!reason.trim()) {
-                    alert("Rejection reason is required.");
-                    return;
+                if (paymentRejectionReason) {
+                    paymentRejectionReason.focus();
                 }
-
-                decisionData = {
-                    status: "Rejected",
-                    rejection_reason: reason.trim()
-                };
+                return;
             }
 
-            if (!decisionData) return;
+            if (isReject && reason.length > 255) {
+                showPaymentModalMessage(
+                    "Rejection reason must be 255 characters or fewer.",
+                    true
+                );
+                return;
+            }
 
-            button.disabled = true;
+            const decisionData = isReject
+                ? { status: "Rejected", rejection_reason: reason }
+                : { status: "Paid" };
+
+            paymentDecisionSubmitting = true;
+
+            if (paymentModalConfirm) {
+                paymentModalConfirm.disabled = true;
+                paymentModalConfirm.textContent = isReject
+                    ? "Rejecting..."
+                    : "Approving...";
+            }
+
+            if (paymentModalCancel) {
+                paymentModalCancel.disabled = true;
+            }
+
+            let decisionSucceeded = false;
 
             try {
                 await apiRequest(
@@ -1416,18 +1990,51 @@ document.addEventListener("DOMContentLoaded", () => {
                         body: JSON.stringify(decisionData)
                     }
                 );
-
-                showPaymentMessage(
-                    `Payment ${decisionData.status.toLowerCase()} successfully.`
-                );
-
-                await loadPayments();
-                await loadAdminStats();
+                decisionSucceeded = true;
             } catch (error) {
-                showPaymentMessage(error.message, true);
+                showPaymentModalMessage(error.message, true);
                 console.error("Payment decision error:", error);
             } finally {
-                button.disabled = false;
+                paymentDecisionSubmitting = false;
+
+                if (paymentModalConfirm) {
+                    paymentModalConfirm.disabled = false;
+                    paymentModalConfirm.textContent = isReject
+                        ? "Reject Payment"
+                        : "Approve & Mark Paid";
+                }
+
+                if (paymentModalCancel) {
+                    paymentModalCancel.disabled = false;
+                }
+            }
+
+            if (decisionSucceeded) {
+                closePaymentDecisionModal();
+
+                showPaymentMessage(
+                    isReject
+                        ? "Payment rejected successfully."
+                        : "Payment approved and marked as Paid."
+                );
+
+                await loadPayments({ clearMessage: false });
+                await loadAdminStats();
+            }
+        });
+    }
+
+    if (paymentTableBody) {
+        paymentTableBody.addEventListener("click", event => {
+            const button = event.target.closest("[data-payment-action]");
+
+            if (!button) return;
+
+            const paymentId = button.dataset.paymentId;
+            const action = button.dataset.paymentAction;
+
+            if (action === "approve" || action === "reject") {
+                openPaymentDecisionModal(paymentId, action);
             }
         });
     }

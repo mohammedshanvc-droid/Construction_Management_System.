@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/css/admin.css?v=15">
+    <link rel="stylesheet" href="/static/css/admin.css?v=16">
 </head>
 <body>
 
@@ -526,11 +526,11 @@
 
                     <div class="stat-card">
                         <div class="stat-top">
-                            <span>Approved</span>
+                            <span>Paid</span>
                             <span class="stat-icon">✓</span>
                         </div>
                         <h2 id="paymentApprovedCount">0</h2>
-                        <p>Approved payments</p>
+                        <p>Confirmed paid payments</p>
                     </div>
 
                     <div class="stat-card">
@@ -562,12 +562,12 @@
 
                             <div class="form-group">
                                 <label for="paymentTitle">Payment Title</label>
-                                <input type="text" id="paymentTitle" placeholder="e.g. Foundation work" maxlength="150" required>
+                                <input type="text" id="paymentTitle" placeholder="e.g. Foundation work" minlength="3" maxlength="100" required>
                             </div>
 
                             <div class="form-group">
                                 <label for="paymentAmount">Amount (₹)</label>
-                                <input type="number" id="paymentAmount" min="1" step="0.01" placeholder="Enter payment amount" required>
+                                <input type="number" id="paymentAmount" min="1" step="1" placeholder="Enter payment amount" required>
                             </div>
                         </div>
 
@@ -592,7 +592,7 @@
                         <select id="paymentStatusFilter">
                             <option value="all">All Payments</option>
                             <option value="Pending">Pending</option>
-                            <option value="Approved">Approved</option>
+                            <option value="Paid">Paid</option>
                             <option value="Rejected">Rejected</option>
                         </select>
                     </div>
@@ -969,6 +969,41 @@
     </main>
 </div>
 
-<script src="/static/js/admin.js?v=15"></script>
+<div id="paymentDecisionModal" class="payment-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle" hidden>
+    <div class="payment-modal-card">
+        <div class="payment-modal-header">
+            <div>
+                <span class="eyebrow" id="paymentModalEyebrow">PAYMENT DECISION</span>
+                <h2 id="paymentModalTitle">Review Payment</h2>
+            </div>
+            <button type="button" class="payment-modal-close" id="paymentModalClose" aria-label="Close modal">×</button>
+        </div>
+
+        <div class="payment-modal-summary" id="paymentModalSummary"></div>
+
+        <form id="paymentDecisionForm" novalidate>
+            <div class="form-group" id="paymentRejectionGroup" hidden>
+                <label for="paymentRejectionReason">Rejection Reason</label>
+                <textarea
+                    id="paymentRejectionReason"
+                    class="payment-modal-textarea"
+                    rows="3"
+                    maxlength="255"
+                    placeholder="Enter the reason for rejecting this payment..."
+                ></textarea>
+                <small id="paymentRejectionCounter">0 / 255 characters</small>
+            </div>
+
+            <p id="paymentModalMessage" class="form-message" aria-live="polite"></p>
+
+            <div class="payment-modal-actions">
+                <button type="button" class="secondary-button" id="paymentModalCancel">Cancel</button>
+                <button type="submit" class="primary-button" id="paymentModalConfirm">Confirm</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/static/js/admin.js?v=16"></script>
 </body>
 </html>

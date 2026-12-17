@@ -345,3 +345,103 @@ def update_stage(
     )
     database.commit()
     return {"message": "Stage updated", "status": stage.status}
+
+
+@router.get("/projects/{project_id}/staff")
+def get_project_staff(
+    project_id: int,
+    user: User = Depends(require_role("admin")),
+    database: Session = Depends(get_database),
+):
+    project = database.query(Project).filter(Project.id == project_id).first()
+
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+
+    assignments = (
+        database.query(ProjectAssignment)
+        .filter(ProjectAssignment.project_id == project_id)
+        .all()
+    )
+
+    return [
+        {
+            "id": assignment.staff.id,
+            "full_name": assignment.staff.full_name,
+            "username": assignment.staff.user.username,
+            "designation": assignment.staff.designation,
+        }
+        for assignment in assignments
+    ]
+
+
+@router.post("/projects/{project_id}/assign-staff")
+def assign_staff_to_project(
+    project_id: int,
+    staff_id: int,
+    user: User = Depends(require_role("admin")),
+    database: Session = Depends(get_database),
+):
+    project = database.query(Project).filter(Project.id == project_id).first()
+
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+
+    staff = database.query(Staff).filter(Staff.id == staff_id).first()
+
+    if not staff:
+        raise HTTPException(status_code=404, detail="Staff not found")
+
+    if not staff.user.is_active:
+        raise HTTPException(status_code=400, detail="This staff account is inactive")
+
+    existing = database.query(ProjectAssignment).filter(
+        ProjectAssignment.project_id == project_id,
+        ProjectAssignment.staff_id == staff_id,
+    ).first()
+
+    if existing:
+        raise HTTPException(status_code=409, detail="Staff is already assigned to this project")
+
+    assignment = ProjectAssignment(
+        project_id=project_id,
+        staff_id=staff_id,
+    )
+
+    database.add(assignment)
+
+    create_notification(
+        database,
+        staff.user_id,
+        "New Project Assigned",
+        f"You have been assigned to the project '{project.name}'.",
+    )
+
+    database.commit()
+
+    return {
+        "message": "Staff assigned successfully",
+        "project_id": project_id,
+        "staff_id": staff_id,
+    }
+
+
+@router.delete("/projects/{project_id}/assign-staff/{staff_id}")
+def remove_staff_from_project(
+    project_id: int,
+    staff_id: int,
+    user: User = Depends(require_role("admin")),
+    database: Session = Depends(get_database),
+):
+    assignment = database.query(ProjectAssignment).filter(
+        ProjectAssignment.project_id == project_id,
+        ProjectAssignment.staff_id == staff_id,
+    ).first()
+
+    if not assignment:
+        raise HTTPException(status_code=404, detail="Staff assignment not found")
+
+    database.delete(assignment)
+    database.commit()
+
+    return {"message": "Staff removed from project successfully"}
